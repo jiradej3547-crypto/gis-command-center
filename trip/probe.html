@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><title>r</title><pre id=o style="white-space:pre-wrap;font:12px monospace"></pre><script type=module>
-const P=x=>o.textContent+=x+'\n';window.cbx=0;
-const feed=await new Promise(r=>{window.cbx=r;const s=document.createElement('script');s.src='https://camera.longdo.com/feed/?command=json&callback=cbx';document.head.append(s)});
-const l=feed.filter(c=>c.hls_url&&/PER-6-0(13|02)|PER-4-015|PER-6-0(0|1)\d/.test(c.title)).slice(0,9);P('n '+l.length+' tzoff '+new Date().toISOString());
-const pts=b=>{const d=new Uint8Array(b);for(let i=0;i+188<=d.length;i+=188){if(d[i]!==0x47||!(d[i+1]&0x40))continue;let p=i+4;if(d[i+3]&0x20)p+=1+d[p];if(d[p]===0&&d[p+1]===0&&d[p+2]===1&&(d[p+3]&0xf0)===0xe0&&(d[p+7]&0x80))return((d[p+9]>>1&7)*2**30+(d[p+10]<<22)+((d[p+11]>>1)<<15)+(d[p+12]<<7)+(d[p+13]>>1))/90000}return null};
-for(const c of l){P('## '+c.title+' '+c.latitude+','+c.longitude+' '+JSON.stringify(c).slice(0,500));try{let u=c.hls_url,r=await fetch(u,{cache:'no-store'}),t=await r.text();if(/STREAM-INF/.test(t)){P(t.trim());u=new URL(t.split('\n').find(x=>x&&x[0]!='#'),r.url).href;r=await fetch(u,{cache:'no-store'});t=await r.text()}
-P('now '+new Date().toISOString()+' LM '+r.headers.get('last-modified')+' url '+u);P(t.trim());const s=t.split(/\r?\n/).filter(x=>x&&x[0]!='#').map(x=>new URL(x,r.url).href),L=s[s.length-1];const n=+(L.match(/_(\d+)\.ts/)||[])[1];
-for(const back of [0,1,2,5,10,20,40,80,200,600]){const v=L.replace(/_\d+\.ts/,`_${n-back}.ts`),a=await fetch(v).catch(e=>null);const b=a?.ok?await a.arrayBuffer():null;P(' -'+back+' '+(a?.status)+' LM '+(a?.headers.get('last-modified'))+' '+(b?b.byteLength+' pts '+pts(b):''))}}catch(e){P('ERR '+e)}}
-P('finished')</script>
