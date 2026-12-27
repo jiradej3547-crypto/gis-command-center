@@ -750,7 +750,7 @@ const mids = () => pinOn() ? [...(std() ? [] : vias.map(v => [v.p])), [pin.p, pi
 const unpack = q => { const o = []; let i = 0, a = 0, b = 0; const n = () => { let r = 0, h = 0, c; do { c = q.charCodeAt(i++) - 63; r |= (c & 31) << h; h += 5; } while (c >= 32); return r & 1 ? ~(r >> 1) : r >> 1; }; while (i < q.length) { a += n(); b += n(); o.push([b / 1e6, a / 1e6]); } return o; };
 const roadName = l => { l = (l || []).filter(n => !/^AH/.test(n)); const n = l.find(n => /^\d+$/.test(n)), t = l.find(n => !/^\d+$/.test(n)); return n ? 'ทล.' + n : t || ''; };
 // หาเส้นทางจากแผนที่ OpenStreetMap ด้วย Valhalla ส่วนรถติดสดถามจาก Longdo ทีหลัง
-const TT = () => mem.get('tt', ''); let source = '';
+const DEFAULT_TT = '3MaXbVZp3NH5WhhByy2C2TPlrigIRYTS', TT = () => mem.get('tt', '') || DEFAULT_TT; let source = '';
 const TTM = { KEEP_RIGHT:23, BEAR_RIGHT:9, TURN_RIGHT:10, SHARP_RIGHT:11, KEEP_LEFT:24, BEAR_LEFT:16, TURN_LEFT:15, SHARP_LEFT:14, MAKE_UTURN:12, TRY_MAKE_UTURN:12, ENTER_MOTORWAY:40, ENTER_FREEWAY:40, ENTER_HIGHWAY:40, ENTRANCE_RAMP:40, TAKE_EXIT:41, MOTORWAY_EXIT_LEFT:21, MOTORWAY_EXIT_RIGHT:20, SWITCH_PARALLEL_ROAD:42, SWITCH_MAIN_ROAD:43, ROUNDABOUT_CROSS:26, ROUNDABOUT_LEFT:26, ROUNDABOUT_RIGHT:26, ROUNDABOUT_BACK:26, ARRIVE:4, ARRIVE_RIGHT:5, ARRIVE_LEFT:6 };
 async function tomtom() {
   const m = pinOn() ? mids() : std() ? (preset === 'kp' ? mids().slice(-1) : []) : mids(), q = new URLSearchParams({ key: TT(), traffic: 'true', routeType: mode === 'Distance' ? 'short' : 'fastest', sectionType: 'traffic', instructionsType: 'coded' });
