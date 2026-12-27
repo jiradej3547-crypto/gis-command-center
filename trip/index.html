@@ -73,7 +73,8 @@ ol{padding-left:22px;margin:6px 0}
 .ni{flex:none!important;width:40px;height:40px;border-radius:50%;background:var(--tint);color:var(--link);display:grid;place-items:center}
 .pt{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pt svg{color:var(--link)}.pt small{color:var(--soft);text-align:end;line-height:1.4}
 .top{transition:transform .25s}.clean .top{transform:translateY(-120%)}
-.clean .fab button:not(#hide):not(#me){display:none}
+.clean .fab button:not(#hide):not(#me):not(#comp){display:none}
+#go{position:fixed;z-index:15;left:12px;bottom:calc(var(--sheet) + 26px);height:52px;padding:0 22px 0 16px;border-radius:26px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;background:var(--blue);color:#fff;box-shadow:0 2px 8px #0005;transition:bottom .25s}#go.end{background:var(--bg);color:var(--ink);font-size:15px;height:44px;padding:0 16px 0 12px}#comp svg{width:28px;height:28px;stroke:none}
 .suncar{position:absolute;left:50%;bottom:0;width:54px;height:54px;margin-left:-27px}#tiles .sunny small{font-size:12px}#tiles strong{color:var(--ink);margin-left:3px}
 .pin.j{width:14px;height:14px;background:#fff;border:4px solid #5b6066}.pin.j3{border-color:#d93025}
 .pin.a{width:18px;height:18px;border:5px solid #1967d2}.pin.b{background:#d93025;color:#fff}.pin.v{background:#5b6066;color:#fff;font:600 14px "Noto Sans Thai",sans-serif}.pin.f{background:#137a43;color:#fff}.pin.e{background:#ffcf33;color:#3a2a00}
@@ -94,20 +95,22 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
 #view p{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:20px;text-align:center}
 .sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border-bottom:1px solid var(--line);text-align:start}.sw::after{content:"";flex:none;width:50px;height:30px;border-radius:15px;background:radial-gradient(circle at 15px 50%,#fff 11px,#0000 11.5px) #8d9298}.sw[aria-pressed=true]::after{background:radial-gradient(circle at 35px 50%,#fff 11px,#0000 11.5px) #137a43}
 #toast{position:fixed;z-index:60;left:50%;top:180px;transform:translateX(-50%);background:#2b2d30;color:#fff;padding:10px 18px;border-radius:22px;width:max-content;max-width:90vw;text-align:center}
-@media(min-width:800px){.top{right:auto;width:420px}#sheet{left:10px;right:auto;width:400px;border-radius:20px;bottom:10px;height:min(var(--sheet),calc(100vh - 210px))}.fab{bottom:24px}#pick{right:auto;width:420px}}
+@media(min-width:800px){.top{right:auto;width:420px}#sheet{left:10px;right:auto;width:400px;border-radius:20px;bottom:10px;height:min(var(--sheet),calc(100vh - 210px))}.fab{bottom:24px}#go{left:424px;bottom:26px}#pick{right:auto;width:420px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div class="top"><div id="stops"></div><div id="chips"></div></div>
-<div id="turn" hidden aria-live="polite"><svg viewBox="0 0 24 24" id="turnI"></svg><div><b id="turnD"></b><span id="turnT"></span></div><button id="turnX" aria-label="หยุดตามรถ">×</button></div>
+<div id="turn" hidden aria-live="polite"><svg viewBox="0 0 24 24" id="turnI"></svg><div><b id="turnD"></b><span id="turnT"></span></div><button id="turnX" aria-label="จบเดินทาง">×</button></div>
 
+<button id="go"></button>
 <div class="fab">
+  <button id="comp" hidden aria-label="สลับหน้ารถขึ้นบนกับทิศเหนือขึ้นบน"><svg viewBox="0 0 24 24"><path d="M12 2l4 10H8z" fill="#d93025"/><path d="M12 22l4-10H8z" fill="#9aa0a6"/></svg></button>
   <button id="fit" aria-label="ดูทั้งเส้นทาง" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="hide" aria-label="ซ่อนแถบ ดูแผนที่เต็มจอ" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <button id="lay" aria-label="ตั้งค่าแผนที่"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
-  <button id="me" aria-label="ไปที่ตำแหน่งฉันและตามรถ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <button id="me" aria-label="ไปที่ตำแหน่งฉัน"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 </div>
 
 <div id="bub" hidden></div>
@@ -123,7 +126,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
         <div id="tiles" hidden></div>
       </div>
       <p class="soft sm" id="arr"></p>
-      <div class="acts"><a class="btn main" id="nav" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg>นำทาง</a><button class="btn" id="ahead"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/></svg>เช็กรถจากกล้อง</button></div>
+      <div class="acts"><a class="btn" id="nav" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg>Google Maps</a><button class="btn" id="ahead"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/></svg>เช็กรถจากกล้อง</button></div>
       <button class="btn wide" id="share">แชร์เวลาถึงให้คนที่รอ</button>
       <div id="key" style="margin-top:14px"><span><i class="c0"></i>ไหลดี</span><span><i class="c1"></i>ชะลอ</span><span><i class="c2"></i>ติด</span><span><i class="c3"></i>ติดหนัก</span><span><i class="cx"></i>กำลังเช็กหรือไม่มีข้อมูล</span></div>
       <section class="blk"><h3>เลือกเส้นทาง</h3><div id="ways"></div></section>
@@ -132,7 +135,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
       <section class="blk"><h3>ช่วงที่รถช้า</h3><div id="jams"></div></section>
       <section class="blk"><h3>ตั้งค่าเส้นทาง</h3><div class="opt" id="preset"></div><div class="opt" id="mode"><button data-m="Traffic">เร็วที่สุด</button><button data-m="Distance">สั้นที่สุด</button><button id="toll">เลี่ยงทางเก็บเงิน</button></div>
       <button class="btn wide" id="again">เช็กรถติดใหม่ตอนนี้</button></section>
-      <p class="soft sm">แถบสีเทียบความเร็วเฉลี่ยตอนนี้กับตอนถนนโล่ง จาก TomTom หรือ Longdo Map ช่วงละ 5–15 กม. จุดติดสั้นๆ อาจไม่ขึ้น เวลาไม่รวมพัก เส้นทางจาก OpenStreetMap โดย Valhalla ฝนจาก Open-Meteo ปุ่มนำทางเปิด Google Maps ซึ่งอาจเลือกทางต่างไปถ้ามีทางเร็วกว่า</p>
+      <p class="soft sm">แถบสีเทียบความเร็วเฉลี่ยตอนนี้กับตอนถนนโล่ง จาก TomTom หรือ Longdo Map ช่วงละ 5–15 กม. จุดติดสั้นๆ อาจไม่ขึ้น เวลาไม่รวมพัก เส้นทางจาก OpenStreetMap โดย Valhalla ฝนจาก Open-Meteo ปุ่ม Google Maps เปิดแอปแยก ซึ่งอาจเลือกทางต่างไปถ้ามีทางเร็วกว่า</p>
     </div>
     <div id="v-cam" hidden></div><div id="v-fuel" hidden></div><div id="v-event" hidden></div><div id="v-stop" hidden></div><div id="v-sos" hidden></div>
   </div>
@@ -316,7 +319,7 @@ function drawPins() {   // แสดงเฉพาะของที่อย�
   if (view === 'fuel') fuelList().forEach(({ f }) => add([f[0], f[1]], 'f', 'fuel', () => toast(f[2])));
 }
 function setTraffic(v) { if (trafficOn === v) return; trafficOn = v; $('s-traffic').setAttribute('aria-pressed', v); if (ready) map.Layers[v ? 'add' : 'remove'](longdo.Layers.TRAFFIC); }
-function goto(p, z) { setFollow(false); $('fit').hidden = false; fold(false); if (!ready) return toast('แผนที่กำลังโหลด'); map.zoom(z, false); map.location(aim(p, z), true); }
+function goto(p, z) { if (follow) away(12, true); else $('fit').hidden = false; fold(false); if (!ready) return toast('แผนที่กำลังโหลด'); map.zoom(z, false); map.location(aim(p, z), true); }
 
 /* ---------- แผงล่าง ---------- */
 let open = false; const setSheet = h => document.documentElement.style.setProperty('--sheet', h + 'px');
@@ -902,7 +905,7 @@ const hideBub = () => { clearTimeout(scrubT); $('bub').hidden = $('pinS').hidden
 let clean = false; function setClean(v) { clean = v; document.body.classList.toggle('clean', v); $('hide').classList.toggle('on', v); $('hide').setAttribute('aria-pressed', v); mini = v; fold(false); }
 $('hide').onclick = () => { if (view !== 'route' && !clean) show('route'); setClean(!clean); };
 function aim(p, z) {   // จัดให้จุดอยู่กลางส่วนของแผนที่ที่มองเห็น ไม่โดนแผงบัง
-  const Z = z ?? map.zoom(), sh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheet')) || 0, T = clean ? ($('turn').hidden ? 20 : 110) : 180, B = innerWidth >= 800 ? 0 : sh, y = T + (innerHeight - B - T) * .6, dy = y - innerHeight / 2; return pt([p[0], p[1] + dy * 156543.03 * Math.cos(p[1] * Math.PI / 180) / 2 ** Z / 111320]);
+  const Z = z ?? map.zoom(), sh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheet')) || 0, T = follow ? 110 : clean ? 20 : 180, B = innerWidth >= 800 ? 0 : sh, y = T + (innerHeight - B - T) * (follow ? .74 : .6), m = (y - innerHeight / 2) * 156543.03 * Math.cos(p[1] * Math.PI / 180) / 2 ** Z / 111320, b = -rot * Math.PI / 180; return pt([p[0] + m * Math.sin(b) / Math.cos(p[1] * Math.PI / 180), p[1] + m * Math.cos(b)]);
 }
 async function shareEta() {
   const p = here(), t = `กำลังไป${end.name || 'ปลายทาง'} น่าจะถึงราว ${clock(Date.now() + leftSecs * 1000)} น. เหลืออีก ${far(len() - meS())}${town(p) ? ` ตอนนี้อยู่แถว${town(p)}` : ''}`, u = me ? `https://www.google.com/maps?q=${me[1].toFixed(5)},${me[0].toFixed(5)}` : '';
@@ -968,7 +971,7 @@ function longdoRoute() {   // สำรอง ถ้าเซิร์ฟเว�
   [start.p, ...mids().map(m => m[0]), end.p].forEach(p => map.Route.add(mark(p, '<i></i>'))); map.Route.search();
   clearTimeout(calcTimer); calcTimer = setTimeout(() => total || noRoute(), 20000);
 }
-function noRoute() { clearTimeout(calcTimer); if (total) return; $('eta').textContent = 'คำนวณไม่ได้'; $('arr').textContent = 'กดนำทาง หรือดึงแผงขึ้นแล้วกดเช็กใหม่'; }
+function noRoute() { clearTimeout(calcTimer); if (total) return; $('eta').textContent = 'คำนวณไม่ได้'; $('arr').textContent = 'กดปุ่ม Google Maps หรือดึงแผงขึ้นแล้วกดเช็กใหม่'; }
 function done() {
   const s = +map.Route.interval(), m = +map.Route.distance(); if (!s || !m) return; clearTimeout(calcTimer); let l = [], c = 0, st = [];
   try { const o = map.Route.exportRouteLine(), a = o.location ? o.location() : o; l = [].concat(a).filter(q => q && isFinite(q.lon)).map(q => [q.lon, q.lat]); st = [].concat(map.Route.guide()).flatMap(g => g.guide || []).map(q => ({ from: c, to: c += q.distance / 1000, name: q.name })); } catch {}
@@ -993,11 +996,11 @@ function remain() {
   $('eta').innerHTML = `<b>${dur(s)}</b><b>ถึง ${clock(Date.now() + s * 1000)} น.</b>`; $('arr').textContent = [go ? '' : 'เวลาถึงคิดจากออกตอนนี้', late > 240 ? `รถติดทำให้ช้าลง ${dur(late)}` : ''].filter(Boolean).join(' · '); drawInfo(); peek();
 }
 function fit() {
-  $('fit').hidden = true; if (!ready) return; const p = line.length ? line : [start.p, end.p, ...mids().map(m => m[0])]; let x0 = 999, x1 = -999, y0 = 999, y1 = -999; for (const q of p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  $('fit').hidden = !follow; if (!ready) return; if (follow) { away(15, true); setRot(0); } const p = line.length ? line : [start.p, end.p, ...mids().map(m => m[0])]; let x0 = 999, x1 = -999, y0 = 999, y1 = -999; for (const q of p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
   const wide = innerWidth >= 800, w = Math.max(.02, x1 - x0), t = Math.max(.02, y1 - y0), T = wide ? 30 : 190, B = wide ? 30 : low() + 20, f = t / Math.max(120, innerHeight - T - B);
   map.bound({ minLon: x0 - w * (wide ? .9 : .1), maxLon: x1 + w * .1, minLat: y0 - B * f, maxLat: y1 + T * f });
 }
-$('again').onclick = async () => { fold(false); if (start.me && await locate()) start.p = me; forced = true; route(); }; $('fit').onclick = () => { setFollow(false); fit(); };
+$('again').onclick = async () => { fold(false); if (start.me && await locate()) start.p = me; forced = true; route(); }; $('fit').onclick = () => fit();
 
 /* ---------- เลือกสถานที่ ---------- */
 const NAMES = { start: 'ต้นทาง', end: 'ปลายทาง' };
@@ -1026,7 +1029,7 @@ $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(search, 450);
 $('hits').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.d) return put([CHON, SUKHO][b.dataset.d]); const d = places[b.dataset.i]; put({ name: d.name, p: [+d.lon, +d.lat] }); };
 
 /* ---------- ตำแหน่งฉัน ---------- */
-let lookUntil = 0, sideCount = 0, offCount = 0, lastRoute = Date.now(), fix = null, meEl = null, shownP = null, lastDraw = 0, autoFollowed = false;
+let lookUntil = 0, sideCount = 0, offCount = 0, lastRoute = Date.now(), fix = null, meEl = null, shownP = null, lastDraw = 0, autoFollowed = false, rot = 0, faceH = null, userZ = false, wantZ = 16, jumped = false, camKey = '', northUp = mem.get('north', false);
 const turnTo = (a, b) => Math.atan2((b[0]-a[0]) * Math.cos(b[1]*Math.PI/180), b[1]-a[1]) * 180 / Math.PI;
 function moved(c, ts = Date.now()) {
   const p = [c.longitude, c.latitude], now = Date.now(), was = me, gap = fix ? (now - fix.t) / 1000 : 0;
@@ -1036,37 +1039,59 @@ function moved(c, ts = Date.now()) {
   me = p; base(); const on = mePos && mePos.off < .06 && start.me; fix = { t: now, p, s: on ? mePos.s : null };
   $('pos').textContent = `${me[1].toFixed(5)}, ${me[0].toFixed(5)} แม่นยำราว ${Math.round(c.accuracy)} ม.`;
   if (now - lastDraw > 3000) { lastDraw = now; redraw(); } else remain(); drawTurn(); drawInfo(); glide(); trimLine(); pastAlt(); watchCam(ts);
-  if (!autoFollowed && speedNow > 5 && start.me && line.length && view === 'route' && !$('cam').open) { autoFollowed = true; setClean(true); toast('ตามรถให้แล้ว กดรูปตาเพื่อแสดงแถบอีกครั้ง'); goto(me, 15); setFollow(true); }   // รถออกตัวแล้ว ตามให้เอง
+  if (!autoFollowed && speedNow > 5 && start.me && line.length && view === 'route' && !$('cam').open) { startTrip(true); }   // รถออกตัวแล้ว ตามให้เอง
   if (start.me && line.length && c.accuracy < 60) { const away = snap2(me).off; if (speedNow > 14 && away > .028 && away < .08) sideCount++; else sideCount = 0; if (sideCount > 5 && now - lastRoute > 60000) { lastRoute = now; sideCount = 0; start.p = me; route(true); }   // วิ่งทางหลักแต่เส้นอยู่ทางคู่ขนาน
     offCount = away > .08 ? offCount + 1 : 0; if (offCount > 3 && now - lastRoute > 15000) { lastRoute = now; offCount = 0; start.p = me; toast('ออกนอกเส้นทาง คำนวณให้ใหม่'); route(true); } }
 }
 // ขยับรถลื่นๆ ระหว่างรอพิกัดถัดไป ถ้าอยู่บนเส้นทางให้เกาะถนน
 function glide() {
   if (!ready || !fix) return; const dt = Math.min(4, (Date.now() - fix.t) / 1000); let p = fix.p, h = head;
-  if (fix.s !== null && line.length) { const s = Math.min(len(), fix.s + speedNow * dt / 1000); p = at(s); if (speedNow > 1) h = turnTo(at(Math.max(0, s - .01)), at(Math.min(len(), s + .02))); }
-  if (shownP && km(shownP, p) < .3) p = [shownP[0] + (p[0] - shownP[0]) * .5, shownP[1] + (p[1] - shownP[1]) * .5]; if (shownP && km(shownP, p) < .0005 && meEl) return; shownP = p;
+  if (fix.s !== null && line.length) { const s = Math.min(len(), fix.s + speedNow * dt / 1000); p = at(s); h = speedNow > 1 || faceH === null ? turnTo(at(Math.max(0, s - .01)), at(Math.min(len(), s + .03))) : faceH; }
+  faceH = h;
+  if (shownP && km(shownP, p) < .3) p = [shownP[0] + (p[0] - shownP[0]) * .5, shownP[1] + (p[1] - shownP[1]) * .5]; if (shownP && km(shownP, p) < .0005 && meEl && !follow) return; shownP = p;
   if (!meMark) { meMark = mark(p, `<div class="me">${CAR}</div>`, { weight: longdo.OverlayWeight?.Top }); map.Overlays.add(meMark); }
   else if (meMark.move) meMark.move(pt(p), false); else { drop(meMark); meMark = mark(p, `<div class="me">${CAR}</div>`, { weight: longdo.OverlayWeight?.Top }); map.Overlays.add(meMark); }
-  meEl = document.querySelector('#map .me'); if (meEl) meEl.style.transform = `rotate(${Math.round(h)}deg)`; if (follow && Date.now() > lookUntil) map.location(aim(p), false);
+  meEl = document.querySelector('#map .me'); if (follow && Date.now() > lookUntil) lockCam(p, h); if (meEl) meEl.style.transform = `rotate(${Math.round(h + rot)}deg)`;   // Longdo หมุนหมุดกลับให้ตั้งตรงเอง จึงต้องบวกมุมแผนที่
 }
-setInterval(() => { if (!document.hidden && fix && speedNow > .5) glide(); }, 200);
+/* โหมดเดินทาง: รถอยู่ที่เดิมบนจอ หน้ารถหันขึ้น แผนที่เลื่อนและหมุนแทน */
+function setRot(a) { rot = Math.round(((a + 540) % 360 - 180) * 10) / 10; try { map.rotate((rot + 360) % 360); } catch {} $('comp').firstElementChild.style.transform = `rotate(${rot}deg)`; }
+function lockCam(p, h) {
+  if (jumped) { jumped = userZ = false; } if ($('go').dataset.m !== 'end') drawGo();
+  const d = (((northUp ? 0 : -h) - rot) % 360 + 540) % 360 - 180; if (Math.abs(d) > 1) setRot(rot + (Math.abs(d) < 3 ? d : d * .4));
+  if (!userZ) { const n = mePos && steps.find(q => TURN[q.type] && q.from > mePos.s + .01), z = n && n.from - mePos.s < .35 ? 17 : speedNow > 22 ? 15 : speedNow > 18 && wantZ === 15 ? 15 : 16; wantZ = z; if (Math.abs(map.zoom() - z) > .01) map.zoom(z, false); }
+  const c = aim(p), k = `${c.lon.toFixed(6)},${c.lat.toFixed(6)}`; if (k !== camKey) { camKey = k; map.location(c, false); }
+}
+function away(sec, jump) { lookUntil = Date.now() + sec * 1000; camKey = ''; if (jump) jumped = true; if ($('go').dataset.m !== 'back') drawGo(); }
+function back() { lookUntil = 0; camKey = ''; jumped = true; glide(); drawGo(); }
+function drawGo() {
+  const m = !follow ? 'start' : Date.now() < lookUntil ? 'back' : 'end', b = $('go'); b.dataset.m = m; b.className = m === 'end' ? 'end' : ''; $('comp').hidden = !follow; if (follow) $('fit').hidden = false;
+  b.innerHTML = { start: '<svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg>เริ่มเดินทาง', back: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>กลับมาที่รถ', end: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>จบเดินทาง' }[m];
+}
+async function startTrip(auto) {
+  if (!ready) return toast('แผนที่กำลังโหลด'); if (!auto && !await locate()) return; autoFollowed = true; if (!start.me) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); }
+  if (view !== 'route') show('route'); lookUntil = 0; camKey = ''; jumped = true; setFollow(true); setClean(true); mem.set('trip', Date.now()); glide(); drawGo(); toast(northUp ? 'ล็อกรถไว้บนจอแล้ว' : 'ล็อกรถไว้บนจอแล้ว หน้ารถหันขึ้นด้านบน');
+}
+$('go').onclick = () => { const m = $('go').dataset.m; if (m === 'start') startTrip(); else if (m === 'back') back(); else setFollow(false); };
+$('comp').onclick = () => { northUp = !northUp; mem.set('north', northUp); toast(northUp ? 'ทิศเหนืออยู่ด้านบน' : 'หน้ารถหันขึ้นด้านบน'); if (Date.now() < lookUntil) back(); };
+drawGo();
+setInterval(() => { if (!document.hidden && fix && (follow || speedNow > .5)) glide(); }, 200);
 function startWatch() { if (!navigator.geolocation) return; if (watch !== null) navigator.geolocation.clearWatch(watch); watch = navigator.geolocation.watchPosition(p => moved(p.coords, p.timestamp), () => {}, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 }); }
 document.addEventListener('visibilitychange', async () => { if (document.hidden) return; if (watch !== null) startWatch(); if (shot.on) navigator.wakeLock?.request('screen').then(l => shotLock = l, () => {}); if (follow) try { lock = await navigator.wakeLock?.request('screen'); } catch {} });   // กลับมาเปิดหน้า ให้ขอพิกัดใหม่ทันที
 const UP = '<path d="M12 21V5M6 11l6-6 6 6"/>', RT = '<path d="M6 21v-8a3 3 0 0 1 3-3h10M14 5l5 5-5 5"/>', LT = '<path d="M18 21v-8a3 3 0 0 0-3-3H5M10 5l-5 5 5 5"/>', KR = '<path d="M8 21v-7l9-9M10 5h7v7"/>', KL = '<path d="M16 21v-7L7 5M14 5H7v7"/>', UT = '<path d="M17 21V9a5 5 0 0 0-10 0v8M3 13l4 4 4-4"/>';
 const TURN = { 9:['เบี่ยงขวา',KR], 10:['เลี้ยวขวา',RT], 11:['เลี้ยวขวา',RT], 12:['กลับรถ',UT], 13:['กลับรถ',UT], 14:['เลี้ยวซ้าย',LT], 15:['เลี้ยวซ้าย',LT], 16:['เบี่ยงซ้าย',KL], 18:['เข้าทางแยกขวา',KR], 19:['เข้าทางแยกซ้าย',KL], 20:['ออกทางขวา',KR], 21:['ออกทางซ้าย',KL], 23:['ชิดขวา',KR], 24:['ชิดซ้าย',KL], 26:['เข้าวงเวียน',UP], 40:['ขึ้นทางหลัก',UP], 41:['ออกจากทางหลัก',KL], 42:['เข้าทางคู่ขนาน',KL], 43:['เข้าทางหลัก',KR], 4:['ถึงปลายทาง',UP], 5:['ถึงปลายทาง ด้านขวา',UP], 6:['ถึงปลายทาง ด้านซ้าย',UP] };
 function drawTurn() {
   const n = follow && mePos && mePos.off < .3 && start.me ? steps.find(q => TURN[q.type] && q.from > mePos.s + .01) : null; $('turn').hidden = !n; document.body.classList.toggle('guiding', !!n); if (!n) return;
-  $('turnI').innerHTML = TURN[n.type][1]; $('turnD').textContent = far(n.from - mePos.s); $('turnT').textContent = TURN[n.type][0] + (n.name && n.type > 6 ? ' เข้า ' + n.name : '') + (speedNow > 1 ? ` · ${Math.round(speedNow * 3.6)} กม./ชม.` : '');
+  $('turnI').innerHTML = TURN[n.type][1]; $('turnD').textContent = far(n.from - mePos.s); $('turnT').textContent = TURN[n.type][0] + (n.name && n.type > 6 ? ' เข้า ' + n.name : '');
 }
 $('turnX').onclick = () => setFollow(false);
 const noGps = () => toast('ใช้ตำแหน่งไม่ได้ เปิด GPS และอนุญาตในเบราว์เซอร์');
 function locate(quiet) { return new Promise(r => { const bad = () => { quiet || noGps(); r(false); }; navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { moved(p.coords, p.timestamp); startWatch(); r(true); }, bad, { enableHighAccuracy: true, timeout: 12000, maximumAge: 3000 }) : bad(); }); }
 let lock; async function setFollow(v) {
-  if (follow === v) return; follow = v; $('me').classList.toggle('on', v); drawTurn(); if (!v) { lock?.release?.(); lock = null; return; }
+  if (follow === v) return; follow = v; $('me').classList.toggle('on', v); drawTurn(); drawGo(); if (!v) { lock?.release?.(); lock = null; mem.set('trip', 0); setRot(0); if (meEl && faceH !== null) meEl.style.transform = `rotate(${Math.round(faceH)}deg)`; setClean(false); if (me && ready) map.location(aim(shownP || me), false); return; }
   if (watch === null) startWatch();
   try { lock = await navigator.wakeLock?.request('screen'); } catch {}
 }
-$('me').onclick = async () => { if (follow && Date.now() < lookUntil) { lookUntil = 0; return glide(); } if (follow) { setFollow(false); return toast('หยุดเลื่อนแผนที่ตามรถ'); } if (!await locate()) return; if (!start.me) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); } setClean(true); goto(me, 15); setFollow(true); toast('ตามรถแล้ว กดรูปตาเพื่อแสดงแถบอีกครั้ง'); };
+$('me').onclick = async () => { if (follow) return back(); if (!await locate()) return; if (!start.me) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); } goto(me, 15); };
 $('copy').onclick = async () => { if (!await locate()) return; const t = `ฉันอยู่ที่นี่ https://www.google.com/maps?q=${me[1]},${me[0]}`; try { await navigator.clipboard.writeText(t); toast('คัดลอกแล้ว วางในแชตได้เลย'); } catch { $('pos').textContent = t; } };
 
 /* ---------- ข้อมูลสด ---------- */
@@ -1095,10 +1120,10 @@ $('s-traffic').setAttribute('aria-pressed', false); $('s-night').setAttribute('a
 const bind = (n, f) => { try { map.Event.bind(n, f); } catch {} };
 async function boot() {
   if (ready) return; ready = true; if (mem.get('dark', false)) setNight(true); else if (sat) setBase();
-  bind('guideComplete', done); bind('guideError', noRoute); bind('drag', () => { if (follow) lookUntil = Date.now() + 10000; }); bind('overlayClick', o => { (hit.get(o) || altHit.get(o))?.(); return false; });
+  bind('guideComplete', done); bind('guideError', noRoute); bind('drag', () => { if (follow) away(10); }); bind('zoom', () => { if (follow && Math.abs(map.zoom() - wantZ) > .01) userZ = true; }); bind('overlayClick', o => { (hit.get(o) || altHit.get(o))?.(); return false; });
   try { map.Ui.Crosshair.visible(false); } catch {}
   loadCams(); loadEvents(); route(); fit();
-  if (await locate(true)) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); fit(); if (shot.on) shotOn(true); }
+  if (await locate(true)) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); fit(); if (shot.on) shotOn(true); if (Date.now() - mem.get('trip', 0) < 432e5) startTrip(true); }
   setInterval(() => { if (!document.hidden) loadEvents(); }, 12e4); setInterval(refresh, 12e4);
   setInterval(() => { if (!document.hidden && !$('cam').open && !scanning) { if (start.me && me) start.p = me; route(true); } }, 6e5);
 }
