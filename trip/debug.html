@@ -564,28 +564,17 @@ script(`https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`).then(init, 
 <div id="dbg" style="position:fixed;inset:0;z-index:99;background:#fff;color:#000;overflow:auto;font-size:12px;overflow-wrap:anywhere"></div><script type="module">
 const P=x=>{const e=document.createElement('p');e.textContent=x;document.getElementById('dbg').append(e)};
 addEventListener('unhandledrejection',e=>P('ERR '+e.reason));
-const raw=await new Promise((ok,no)=>{window.rawcb=ok;const s=document.createElement('script');s.src='https://camera.longdo.com/feed/?command=json&callback=rawcb';s.onerror=no;document.head.append(s)});
-const all=(Array.isArray(raw)?raw:Object.values(raw)).filter(d=>d&&d.hls_url);
-P('fields '+JSON.stringify(all[0]).replace(/key=[^&"]+/g,'key=*').slice(0,900));
-const pick=['PER-6-013','PER-4-011','PER-11-018','PER-6-002','PER-16-011','PER-12-112'].flatMap(k=>all.filter(d=>d.title.includes(k)));
-const pl=async u=>{let r=await fetch(u,{cache:'no-store'}),t=await r.text();const l=t.split('\n').find(x=>x&&x[0]!='#');if(/STREAM-INF/.test(t)){r=await fetch(new URL(l,r.url),{cache:'no-store'});t=await r.text()}return{st:r.status,seq:(t.match(/MEDIA-SEQUENCE:(\d+)/)||[])[1],last:t.trim().split('\n').pop().slice(-40),dt:(t.match(/PROGRAM-DATE-TIME:(.*)/g)||[]).pop(),n:(t.match(/EXTINF/g)||[]).length,dur:(t.match(/TARGETDURATION:(\d+)/)||[])[1],end:/ENDLIST/.test(t)}};
-const one=async d=>{try{const a=await pl(d.hls_url);await new Promise(r=>setTimeout(r,14000));const b=await pl(d.hls_url);return (a.last!=b.last?'LIVE ':'FROZEN ')+d.title+' '+JSON.stringify(b)}catch(e){return 'DEAD '+d.title+' '+e}};
-(await Promise.all(pick.map(one))).forEach(P);
-
-(async()=>{while(!line.length)await new Promise(r=>setTimeout(r,500));
-const ev=await jsonp('https://event.longdo.com/feed/json');const by={};ev.forEach(e=>{const k=e.type+'|'+(e.icon||'')+'|'+(e.title||'').slice(0,22);by[k]=(by[k]||0)+1});P('events '+ev.length+' '+JSON.stringify(by).slice(0,2500));P('ev0 '+JSON.stringify(ev[0]).slice(0,700));
-const L=len(),q=[];for(let x=0;x<=L;x+=2)q.push(at(x).slice().reverse().map(v=>v.toFixed(4)).join());
-const ar=r=>'(around:'+r+','+q.join()+')';
-const Q='[out:json][timeout:50];(node["barrier"="toll_booth"]'+ar(700)+';node["highway"="speed_camera"]'+ar(700)+';nwr["highway"~"^(rest_area|services)$"]'+ar(900)+';nwr["amenity"="fuel"]'+ar(700)+';nwr["amenity"="hospital"]'+ar(3000)+';nwr["amenity"="police"]'+ar(900)+';node["highway"="checkpoint"]'+ar(700)+';node["police"="checkpoint"]'+ar(700)+';node["amenity"="charging_station"]'+ar(900)+';);out center tags;';
-for(const h of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'])try{const t=performance.now();const r=await fetch(h,{method:'POST',body:'data='+encodeURIComponent(Q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});const tx=await r.text();let j;try{j=JSON.parse(tx)}catch{P(h+' '+r.status+' '+tx.replace(/<[^>]+>/g,' ').slice(0,200));continue}
-const c={};j.elements.forEach(e=>{const k=e.tags.barrier||e.tags.police||e.tags.amenity||e.tags.highway;(c[k]=c[k]||[]).push((e.tags['name:th']||e.tags.name||e.tags.brand||'-').slice(0,24))});P(h+' '+Math.round(performance.now()-t)+'ms total '+j.elements.length+' '+Object.entries(c).map(([k,v])=>k+':'+v.length+' ['+v.slice(0,8).join(',')+']').join(' ; '));break}catch(e){P(h+' '+e)}
-try{const pts=[0,.25,.5,.75,1].map(f=>at(L*f));const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[1].toFixed(3))+'&longitude='+pts.map(p=>p[0].toFixed(3))+'&hourly=precipitation,precipitation_probability,visibility,weather_code&forecast_days=2&timezone=Asia%2FBangkok');const j=await r.json();P('meteo '+r.status+' n='+j.length+' '+JSON.stringify(j[2].hourly).slice(0,300))}catch(e){P('meteo '+e)}
-P('POI done')})();
-P('model loading');
-try{const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5');
-const imgs=pick.map(d=>[d.title,d.imgurl||d.image||d.thumbnail||d.vdourl]).filter(x=>x[1]);P('imgs '+imgs.map(x=>x[1]).slice(0,3).join(' ').replace(/key=[^&]+/g,'key=*'));
-for(const m of ['onnx-community/dfine_n_coco-ONNX','onnx-community/dfine_s_coco-ONNX']){let t=performance.now();const det=await T.pipeline('object-detection',m,{dtype:'fp32'});P(m+' loaded '+Math.round(performance.now()-t));
-for(const [n,u] of imgs.slice(0,4))try{t=performance.now();const im=await T.RawImage.read(u);const o=(await det(im,{threshold:.3})).filter(x=>['car','truck','bus','motorcycle'].includes(x.label));P(m.split('/')[1]+' '+n+' '+im.width+'x'+im.height+' n='+o.length+' >.4='+o.filter(x=>x.score>.4).length+' >.5='+o.filter(x=>x.score>.5).length+' '+Math.round(performance.now()-t)+'ms');
-const c=im.toCanvas(),g=c.getContext('2d');g.strokeStyle='#fe0';g.lineWidth=1;o.filter(x=>x.score>.35).forEach(({box:b})=>g.strokeRect(b.xmin,b.ymin,b.xmax-b.xmin,b.ymax-b.ymin));const cc=document.createElement('canvas');cc.width=c.width;cc.height=c.height;cc.getContext('2d').drawImage(c,0,0);cc.style.width='240px';document.getElementById('dbg').append(cc)}catch(e){P(n+' '+e)}}}catch(e){P('model '+e)}
+const raw=await jsonp('https://camera.longdo.com/feed/?command=json');const all=raw.filter(d=>d&&d.hls_url);
+try{
+const core=(await import('https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js')).default;
+const ff=await core({locateFile:f=>'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/'+f});let lg=[];ff.setLogger(x=>lg.push(x.message));P('ffmpeg ok');
+const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5');const det=await T.pipeline('object-detection','onnx-community/dfine_n_coco-ONNX',{dtype:'fp32'});P('det ok');
+for(const k of ['PER-6-013 มุ่งหน้า','PER-4-011 ทิศทางมุ่งหน้า จ.อ่าง','PER-11-018 ทิศทางมุ่งหน้าเข้า','PER-6-002 มุ่งหน้า','PER-16-011'])try{
+const d=all.find(d=>d.title.includes(k));let r=await fetch(d.hls_url),t=await r.text(),u=r.url;if(/STREAM-INF/.test(t)){r=await fetch(new URL(t.split('\n').find(x=>x&&x[0]!='#'),u));t=await r.text();u=r.url}
+const seg=t.split('\n').filter(x=>x&&x[0]!='#').pop().trim();const b=new Uint8Array(await(await fetch(new URL(seg,u))).arrayBuffer());ff.FS.writeFile('a.ts',b);lg=[];
+ff.setTimeout(-1);ff.exec('-i','a.ts','-vf','fps=2,scale=640:-1','-frames:v','8','f%d.jpg');ff.reset();const fi=lg.filter(x=>/Video:/.test(x))[0]||'';P(d.title+' bytes '+b.length+' '+fi.slice(0,160));
+for(const n of [2,3]){const jp=ff.FS.readFile('f'+n+'.jpg');const im=await T.RawImage.fromBlob(new Blob([jp],{type:'image/jpeg'}));const t0=performance.now();const o=(await det(im,{threshold:.3})).filter(x=>['car','truck','bus','motorcycle'].includes(x.label));const ms=Math.round(performance.now()-t0);
+const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im.toCanvas(),0,0);g.strokeStyle='#fe0';g.lineWidth=2;g.font='12px sans-serif';g.fillStyle='#fe0';o.forEach(({box:b,score})=>{g.strokeRect(b.xmin,b.ymin,b.xmax-b.xmin,b.ymax-b.ymin);g.fillText(score.toFixed(2),b.xmin,b.ymin)});g.fillText(k+' '+o.length+' '+ms+'ms',10,20);c.style.width='245px';document.getElementById('dbg').append(c)}
+}catch(e){P(k+' '+e+' '+lg.slice(-2))}}catch(e){P('FF '+e)}
 P('finished');</script></body>
 </html>
