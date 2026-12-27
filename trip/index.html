@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แผนที่เดินทาง ชลบุรี–สุโขทัย</title>
+<style>
+html,body{height:100%;margin:0;font:16px/1.4 sans-serif}
+body{display:flex;flex-direction:column}
+#map{flex:1;min-height:0}
+nav{display:flex;gap:8px;padding:8px;overflow-x:auto;background:#0b47a8}
+nav>*{flex:none;min-height:44px;padding:0 14px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font:inherit;display:flex;align-items:center;text-decoration:none}
+nav .on{background:#fff;color:#0b47a8}
+nav .sos{background:#c81e1e}
+.pin{padding:4px 8px;border:2px solid #fff;border-radius:14px;color:#fff;font:bold 13px sans-serif;white-space:nowrap}
+#setup{flex:1;padding:24px 16px;max-width:480px;margin:0 auto;width:100%;box-sizing:border-box}
+#setup input,#setup button{width:100%;box-sizing:border-box;min-height:48px;font:inherit;padding:0 12px;margin-top:12px;border-radius:8px;border:2px solid #0b47a8}
+#setup button{background:#0b47a8;color:#fff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav>
+  <button id="me">ตำแหน่งฉัน</button>
+  <button id="traffic" class="on">จราจร</button>
+  <button id="cams" class="on">กล้อง</button>
+  <button id="events" class="on">อุบัติเหตุ</button>
+  <button id="fuel" class="on">ปั๊ม</button>
+  <button id="rekey">เปลี่ยนคีย์</button>
+  <a class="sos" href="tel:1193">1193 ทางหลวง</a>
+  <a class="sos" href="tel:1669">1669 ฉุกเฉิน</a>
+</nav>
+<form id="setup" hidden>
+  <h1>ใส่คีย์ Longdo Map</h1>
+  <p id="msg">ทำครั้งเดียว คีย์เก็บไว้ในเครื่องนี้เท่านั้น</p>
+  <p>ขอคีย์ฟรีที่ <a href="https://api.longdo.com/console" target="_blank" rel="noopener">Longdo Console</a> ช่อง Authorized Domains ใส่ <b id="host"></b></p>
+  <label for="key">คีย์</label><input id="key" autocomplete="off" required>
+  <button>เปิดแผนที่</button>
+</form>
+<div id="map"></div>
+<script>
+const DEFAULT_KEY = 'eedfdffe4fb8980eec7bd8694aa5dc43';  // เปลี่ยนคีย์ตรงนี้ หรือกดปุ่ม "เปลี่ยนคีย์" ในหน้าเว็บ
+const $ = id => document.getElementById(id);
+
+// เส้นทาง: ชลบุรี > วงแหวนตะวันออก > นครสวรรค์ > กำแพงเพชร > สุโขทัย
+const ROUTE = [[100.9833,13.3619],[100.7002,13.9501],[100.1200,15.6001],[99.4871,16.4872],[99.8264,17.0057]];
+
+const FUEL = [
+  [100.6122,14.2665,'ปตท. บางปะอิน','ทล.32'],
+  [100.5202,14.5020,'ปตท. บางปะหัน','ทล.32 ขาขึ้น'],
+  [100.4893,14.5745,'ปตท. มหาราช','LPG และ EV'],
+  [100.3084,15.0815,'บางจาก อินทร์บุรี','EV'],
+  [99.9426,15.8158,'ปตท. หนองกระโดน','EV'],
+  [99.7036,16.2099,'บางจาก คลองขลุง','ขาขึ้น มี EV'],
+  [99.4956,16.4703,'ปตท. นครชุม','NGV และ EV']
+];
+
+function pin(lon, lat, title, detail, color) {
+  return new longdo.Marker({ lon, lat }, {
+    title, detail,
+    icon: { html: `<div class="pin" style="background:${color}">${title}</div>`, offset: { x: 20, y: 14 } }
+  });
+}
+
+function toggle(id, show, hide) {
+  $(id).onclick = () => ($(id).classList.toggle('on') ? show : hide)();
+}
+
+function init() {
+  if (!window.longdo) return setup('โหลดแผนที่ไม่ได้ ตรวจคีย์ โดเมนที่ลงทะเบียน และอินเทอร์เน็ต');
+  const map = new longdo.Map({
+    placeholder: $('map'), location: { lon: 100.45, lat: 14.9 }, zoom: 7, lastView: false, language: 'th'
+  });
+  map.Event.bind(longdo.EventName?.Ready || 'ready', () => {
+    const { TRAFFIC } = longdo.Layers, { cameras, events } = longdo.Overlays;
+    map.Layers.add(TRAFFIC);      // จราจรสด
+    map.Overlays.load(cameras);   // กล้องวงจรปิด
+    map.Overlays.load(events);    // อุบัติเหตุ ปิดถนน
+
+    const fuel = FUEL.map(([lon, lat, t, d]) => pin(lon, lat, t,
+      `${d}<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}">นำทาง</a>`, '#0b6e4f'));
+    fuel.forEach(m => map.Overlays.add(m));
+
+    toggle('traffic', () => map.Layers.add(TRAFFIC), () => map.Layers.remove(TRAFFIC));
+    toggle('cams', () => map.Overlays.load(cameras), () => map.Overlays.unload(cameras));
+    toggle('events', () => map.Overlays.load(events), () => map.Overlays.unload(events));
+    toggle('fuel', () => fuel.forEach(m => map.Overlays.add(m)), () => fuel.forEach(m => map.Overlays.remove(m)));
+    $('me').onclick = () => { map.location(longdo.LocationMode.Geolocation); map.zoom(13); };
+
+    ROUTE.forEach(([lon, lat]) => map.Route.add({ lon, lat }));
+    map.Route.search();
+  });
+}
+
+const store = {
+  get() { try { return localStorage.getItem('longdoKey'); } catch { return null; } },
+  set(k) { try { localStorage.setItem('longdoKey', k); } catch {} }
+};
+function setup(msg) {
+  $('map').hidden = true; $('setup').hidden = false; $('host').textContent = location.hostname;
+  if (msg) $('msg').textContent = msg;
+}
+function start(key) {
+  $('setup').hidden = true; $('map').hidden = false;
+  const s = document.createElement('script');
+  s.src = 'https://api.longdo.com/map3/?key=' + encodeURIComponent(key);
+  s.onload = init; s.onerror = init;
+  document.head.append(s);
+}
+$('setup').onsubmit = e => { e.preventDefault(); store.set($('key').value.trim()); location.reload(); };
+$('rekey').onclick = () => setup();
+start(store.get() || DEFAULT_KEY);
+</script>
+</body>
+</html>
