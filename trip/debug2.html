@@ -7,7 +7,7 @@
     const s0 = this.side(p), s1 = this.side(q); if (k.done || s0 * s1 > 0 || s0 === s1 || (s0 > s1 ? 1 : -1) !== this.dir) return false;
     const f = s0 / (s0 - s1), u = this.along([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]), L = Math.hypot(this.l[2] - this.l[0], this.l[3] - this.l[1]), w = k.b[2];
     if (u < -w * .15 || u > L + w * .15) return false; k.done = true;
-    if (this.ev.some(e => Math.abs(e.t - t) < .7 && Math.abs(e.u - u) < Math.min(e.w, w) * .5)) return false;
+    if (this.ev.some(e => Math.abs(e.t - t) < .4 && Math.abs(e.u - u) < Math.min(e.w, w) * .35)) return false;
     this.ev.push({ t, u, w }); this.ev = this.ev.filter(e => t - e.t < 5); k.no = ++this.n; return true;
   }
   step(dets, t) {
@@ -24,7 +24,7 @@
     this.tr = this.tr.filter(k => { if (t - k.t < .9) return true; if (k.hits > 2 && !k.done && this.moves(k)) { const q = [k.p[0] + k.v[0] * .4, k.p[1] + k.v[1] * .4]; if (this.hit(k, k.p, q, k.t + .2)) out.push(k); } return false; });   // หายไปก่อนถึงเส้นนิดเดียว
     return out;
   }
-  moves(k) { const c = Math.hypot(this.l[2] - this.l[0], this.l[3] - this.l[1]); return c > 0 && (this.side(k.a) - this.side(k.p)) * this.dir > Math.min(k.b[2], k.b[3]) * .3 && k.b[0] + k.b[2] < this.W * .995 || (this.side(k.a) - this.side(k.p)) * this.dir > k.b[3] * .8; }   // ต้องเคลื่อนตามทิศที่นับจริง
+  moves(k) { return (this.side(k.a) - this.side(k.p)) * this.dir > Math.min(k.b[2], k.b[3]) * .3 && k.b[0] > this.W * .012 && k.b[0] + k.b[2] < this.W * .988; }   // ต้องเคลื่อนตามทิศที่นับจริง และไม่ใช่รถที่โผล่แค่ขอบภาพ
   upd(k, d, t, out) {
     const g = Math.max(.02, t - k.t), v = [(d.p[0] - k.p[0]) / g, (d.p[1] - k.p[1]) / g], z = (Math.sqrt(d.b[2] * d.b[3] / (k.b[2] * k.b[3])) - 1) / g, old = k.p, m = k.hits > 1 ? .5 : 1; k.v = [k.v[0] * (1 - m) + v[0] * m, k.v[1] * (1 - m) + v[1] * m]; k.g = k.g * (1 - m) + z * m; k.b = d.b; k.p = d.p; k.t = t; k.hits++;
     if (k.hits === 2) k.v2 = v; if (!k.done && this.side(old) * this.side(d.p) <= 0) k.x = [old, d.p, t];   // จำจุดที่ข้ามไว้ นับเมื่อแน่ใจว่าเป็นรถที่เคลื่อนจริง
