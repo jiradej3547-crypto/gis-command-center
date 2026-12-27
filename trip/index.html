@@ -224,7 +224,7 @@ function camList(kind) {
   return kind === 'route' ? l.filter(o => o.x.road && o.x.d > -.05).sort((a, b) => a.x.d - b.x.d) : l.map(o => ({ c: o.c, x: { d: km(here(), o.c.p), road: false } })).sort((a, b) => a.x.d - b.x.d).slice(0, 30);
 }
 function level(n, stuck) { return stuck ? ['h', 'รถแทบไม่ขยับ'] : n >= 15 ? ['h', 'รถเยอะมาก'] : n >= 7 ? ['m', 'รถปานกลาง'] : ['l', 'รถน้อย']; }
-const result = c => c.res ? `<span class="tag ${level(c.res.n, c.res.stuck)[0]}">${level(c.res.n, c.res.stuck)[1]} · เห็น ${c.res.n} คัน</span> <span class="note">${clock(c.res.t)} น.</span>` : '';
+const result = c => c.res && !c.res.n ? `<span class="tag">AI ไม่เห็นรถ ดูภาพประกอบ</span> <span class="note">${clock(c.res.t)} น.</span>` : c.res ? `<span class="tag ${level(c.res.n, c.res.stuck)[0]}">${level(c.res.n, c.res.stuck)[1]} · อย่างน้อย ${c.res.n} คัน</span> <span class="note">${clock(c.res.t)} น.</span>` : '';
 function drawCams() {
   press('camSort', camSort, 'v'); const l = camList(camSort);
   $('camNote').textContent = !cams.length ? 'กำลังโหลดรายชื่อกล้อง' : camSort === 'route' ? (l.length ? `มี ${l.length} กล้องข้างหน้า ระยะตามถนนจาก${me ? 'ตำแหน่งคุณ' : 'ต้นทาง'}` : 'ไม่พบกล้องบนเส้นทางข้างหน้า ลองดูแบบใกล้ฉัน') : `ระยะเส้นตรงจาก${me ? 'ตำแหน่งคุณ' : 'ต้นทาง กดปุ่มตำแหน่งเพื่อวัดจากตัวคุณ'}`;
@@ -381,7 +381,7 @@ async function detect(src, W, H) {
   const tiles = [[0, 0, W, H]]; for (const y of [0, .3, .5]) for (const x of [0, .25, .5]) tiles.push([x * W, y * H, W / 2, H / 2]);
   for (const [x, y, w, h] of tiles) {
     c.width = 512; c.height = Math.round(512 * h / w); g.drawImage(src, x, y, w, h, 0, 0, c.width, c.height); const k = w / 512;
-    for (const o of await m.detect(c, 40, .35)) { if (!VEH[o.class]) continue; const [bx, by, bw, bh] = o.bbox; if (bw * k > W * .6) continue; all.push({ s: o.score, b: [x + bx * k, y + by * k, bw * k, bh * k] }); }
+    for (const o of await m.detect(c, 40, .3)) { if (!VEH[o.class]) continue; const [bx, by, bw, bh] = o.bbox; if (bw * k > W * .6) continue; all.push({ s: o.score, b: [x + bx * k, y + by * k, bw * k, bh * k] }); }
     await sleep(0);
   }
   return all.sort((a, b) => b.s - a.s).reduce((l, o) => l.some(q => iou(q.b, o.b) > .5) ? l : [...l, o], []).map(o => o.b);
@@ -395,7 +395,7 @@ async function countOn(v, cv) {
 }
 $('count').onclick = async () => {
   const c = cur; $('count').disabled = true; $('count').textContent = model ? 'กำลังนับ' : 'กำลังโหลด AI ครั้งแรก';
-  try { c.res = await countOn($('vid'), $('box')); if (cur === c) $('camC').innerHTML = result(c) + '<p class="note">กรอบเหลืองคือรถที่ AI เห็น ภาพหยุดไว้ตอนนับ เป็นค่าประมาณ อาจนับรถสองฝั่งรวมกัน</p>'; drawCams(); }
+  try { c.res = await countOn($('vid'), $('box')); if (cur === c) $('camC').innerHTML = result(c) + '<p class="note">กรอบเหลืองคือรถที่ AI เห็น ภาพหยุดไว้ตอนนับ AI มักนับขาด โดยเฉพาะรถไกล และอาจรวมรถสองฝั่ง</p>'; drawCams(); }
   catch (e) { console.error(e); if (cur === c) $('camC').innerHTML = '<p class="note">นับไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่</p>'; }
   $('count').disabled = false; $('count').textContent = 'นับรถอีกครั้ง';
 };
@@ -411,7 +411,7 @@ $('ahead').onclick = async () => {
     let r; try { await play(v, c.url); c.res = await countOn(v); good++; r = result(c); } catch (e) { console.error(e); r = '<span class="note">กล้องนี้เปิดไม่ได้</span>'; }
     out.push(`<div class="row">${distCell(x)}<div><b>${esc(c.title)}</b>${r}</div><button class="mini" data-c="${esc(c.id)}">ดูภาพ</button></div>`);
   }
-  stopVideo(v); if (list.length) show(good ? 'ค่าประมาณจากภาพกล้อง อาจนับรถสองฝั่งรวมกัน ดูสีจราจรบนแผนที่ประกอบ' : 'เปิดกล้องข้างหน้าไม่ได้เลย ดูสีจราจรบนแผนที่แทน'); drawCams(); $('ahead').disabled = false;
+  stopVideo(v); if (list.length) show(good ? 'AI มักนับขาด และอาจรวมรถสองฝั่ง ดูสีจราจรบนแผนที่ประกอบ' : 'เปิดกล้องข้างหน้าไม่ได้เลย ดูสีจราจรบนแผนที่แทน'); drawCams(); $('ahead').disabled = false;
 };
 
 /* ---------- ข้อมูลสด ---------- */
