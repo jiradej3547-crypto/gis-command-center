@@ -1,0 +1,66 @@
+<!DOCTYPE html><meta charset="utf-8"><title>r</title><body style="margin:0;font:12px sans-serif"><div id="t"></div><div id="g" style="display:flex;flex-wrap:wrap"></div><script>class Counter {
+  constructor(l, dir, W, H) { this.set(l, dir, W, H); this.tr = []; this.n = 0; this.t0 = null; this.t = 0; this.id = 0; this.ev = []; }
+  set(l, dir, W, H) { this.W = W; this.H = H; this.l = [l[0] * W, l[1] * H, l[2] * W, l[3] * H]; if (this.l[0] > this.l[2]) this.l = [this.l[2], this.l[3], this.l[0], this.l[1]]; this.dir = dir; }
+  side(p) { const [a, b, c, d] = this.l; return ((c - a) * (p[1] - b) - (d - b) * (p[0] - a)) / Math.hypot(c - a, d - b); }   // + อยู่ใต้เส้น (ใกล้กล้อง)
+  along(p) { const [a, b, c, d] = this.l; return ((p[0] - a) * (c - a) + (p[1] - b) * (d - b)) / Math.hypot(c - a, d - b); }
+  hit(k, p, q, t) {   // เส้นทางของรถตัดเส้นนับไหม ทิศถูกไหม และไม่ใช่คันที่เพิ่งนับไป
+    const s0 = this.side(p), s1 = this.side(q); if (k.done || s0 * s1 > 0 || s0 === s1 || (s0 > s1 ? 1 : -1) !== this.dir) return false;
+    const f = s0 / (s0 - s1), u = this.along([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]), L = Math.hypot(this.l[2] - this.l[0], this.l[3] - this.l[1]), w = k.b[2];
+    if (u < -w * .15 || u > L + w * .15) return false; k.done = true;
+    if (this.ev.some(e => Math.abs(e.t - t) < .7 && Math.abs(e.u - u) < Math.min(e.w, w) * .5)) return false;
+    this.ev.push({ t, u, w }); this.ev = this.ev.filter(e => t - e.t < 5); k.no = ++this.n; return true;
+  }
+  step(dets, t) {
+    if (this.t0 === null) this.t0 = t; const dt = Math.max(.02, t - this.t); this.t = t; const out = [], ds = dets.map(d => ({ ...d, p: [d.b[0] + d.b[2] / 2, d.b[1] + d.b[3]] }));
+    for (const k of this.tr) { const g = t - k.t, z = Math.min(1.6, Math.max(.6, 1 + k.g * g)); k.pb = [k.b[0] + k.b[2] / 2 + k.v[0] * g - k.b[2] * z / 2, k.b[1] + k.b[3] + k.v[1] * g - k.b[3] * z, k.b[2] * z, k.b[3] * z]; }
+    const iou = (a, b) => { const w = Math.min(a[0]+a[2], b[0]+b[2]) - Math.max(a[0], b[0]), h = Math.min(a[1]+a[3], b[1]+b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h / (a[2]*a[3] + b[2]*b[3] - w * h) : 0; };
+    const used = new Set, got = new Set;
+    const pass = (lo, hi) => { const c = []; for (const k of this.tr) { if (got.has(k)) continue; for (const d of ds) { if (used.has(d) || d.s < lo || d.s >= hi) continue;
+        const o = iou(k.pb, d.b), sz = Math.sqrt(Math.max(1, Math.min(k.b[2] * k.b[3], d.b[2] * d.b[3]))), r = Math.sqrt(d.b[2] * d.b[3] / (k.b[2] * k.b[3])), dx = d.b[0] + d.b[2] / 2 - (k.pb[0] + k.pb[2] / 2), dy = d.b[1] + d.b[3] / 2 - (k.pb[1] + k.pb[3] / 2), q = Math.hypot(dx, dy) / sz;
+        if (r < .4 || r > 2.5) continue; const far = k.hits > 1 ? .9 : 1.8; if (o < .12 && q > far) continue; c.push([q * .6 + (1 - o) + Math.abs(Math.log(r)) * .6, k, d]); } }
+      for (const [, k, d] of c.sort((a, b) => a[0] - b[0])) { if (got.has(k) || used.has(d)) continue; got.add(k); used.add(d); this.upd(k, d, t, out); } };
+    pass(.45, 2); pass(0, .45);
+    for (const d of ds) if (!used.has(d) && d.s >= .45 && !this.tr.some(k => got.has(k) && iou(k.b, d.b) > .55)) this.tr.push({ id: ++this.id, b: d.b, p: d.p, a: d.p, v: [0, 0], g: 0, t, t0: t, hits: 1, gap: dt, done: false });
+    this.tr = this.tr.filter(k => { if (t - k.t < .9) return true; if (k.hits > 2 && !k.done && this.moves(k)) { const q = [k.p[0] + k.v[0] * .4, k.p[1] + k.v[1] * .4]; if (this.hit(k, k.p, q, k.t + .2)) out.push(k); } return false; });   // หายไปก่อนถึงเส้นนิดเดียว
+    return out;
+  }
+  moves(k) { return Math.hypot(k.p[0] - k.a[0], k.p[1] - k.a[1]) > k.b[2] * .35; }
+  upd(k, d, t, out) {
+    const g = Math.max(.02, t - k.t), v = [(d.p[0] - k.p[0]) / g, (d.p[1] - k.p[1]) / g], z = (Math.sqrt(d.b[2] * d.b[3] / (k.b[2] * k.b[3])) - 1) / g, old = k.p, m = k.hits > 1 ? .5 : 1; k.v = [k.v[0] * (1 - m) + v[0] * m, k.v[1] * (1 - m) + v[1] * m]; k.g = k.g * (1 - m) + z * m; k.b = d.b; k.p = d.p; k.t = t; k.hits++;
+    if (k.hits === 2) k.v2 = v; if (!k.done && this.side(old) * this.side(d.p) <= 0) k.x = [old, d.p, t];   // จำจุดที่ข้ามไว้ นับเมื่อแน่ใจว่าเป็นรถที่เคลื่อนจริง
+    if (k.done || k.hits < 2 || !this.moves(k)) return;
+    if (k.x && this.hit(k, ...k.x)) return void out.push(k); k.x = null;
+    if (!k.born) { k.born = true; const s = this.side(k.a) * this.dir, far = k.b[2] * .9; if (s < 0 && -s < far) { const T = Math.min(.5, Math.max(k.gap, .3)), a0 = [k.a[0] - k.v2[0] * T, k.a[1] - k.v2[1] * T]; if (this.hit(k, a0, k.a, k.t0)) out.push(k); } }   // เห็นครั้งแรกหลังเส้นพอดี
+  }
+  get sec() { return this.t0 === null ? 0 : this.t - this.t0; }
+  get rate() { return this.sec > 1 ? this.n / this.sec * 60 : 0; }
+  get stuck() { const l = this.tr.filter(k => k.t - k.t0 > 3 && this.side(k.p) * this.dir > -k.b[2] * 3); return l.length >= 4 && l.filter(k => Math.hypot(k.p[0] - k.a[0], k.p[1] - k.a[1]) < k.b[2] * .5).length / l.length > .6; }
+}
+class Old {
+  constructor(l, dir, W, H) { this.set(l, dir, W, H); this.tr = []; this.n = 0; this.t0 = null; this.t = 0; }
+  set(l, dir, W, H) { this.l = [l[0] * W, l[1] * H, l[2] * W, l[3] * H]; if (this.l[0] > this.l[2]) this.l = [this.l[2], this.l[3], this.l[0], this.l[1]]; this.dir = dir; }
+  side(p) { const [a, b, c, d] = this.l; return ((c - a) * (p[1] - b) - (d - b) * (p[0] - a)) / Math.hypot(c - a, d - b); }   // + อยู่ใต้เส้น (ใกล้กล้อง)
+  within(p, q) { const [a, b, c, d] = this.l, L = (c - a) ** 2 + (d - b) ** 2, m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], u = ((m[0] - a) * (c - a) + (m[1] - b) * (d - b)) / L; return u >= 0 && u <= 1; }
+  step(boxes, t) {
+    if (this.t0 === null) this.t0 = t; const dt = Math.max(.02, t - this.t); this.t = t; const free = boxes.map(b => ({ b, p: [b[0] + b[2] / 2, b[1] + b[3]] })), hitNow = [];
+    for (const k of this.tr) k.q = [k.p[0] + k.v[0] * (t - k.t), k.p[1] + k.v[1] * (t - k.t)];
+    const pairs = []; this.tr.forEach((k, i) => free.forEach((f, j) => { const size = Math.max(f.b[2], k.b[2]), d = Math.hypot(f.p[0] - k.q[0], f.p[1] - k.q[1]) / size, r = f.b[2] / k.b[2]; const up = k.p[1] - f.p[1], ok = k.hits > 1 ? d < 1.1 && r > .45 && r < 2.2 : d < 2.2 && r > .3 && r < 3.3 && (d < .6 || Math.abs(up) > Math.abs(f.p[0] - k.p[0]) * .35 && (r < 1) === (up > 0)); if (ok) pairs.push([d + Math.abs(Math.log(r)) * .5, i, j]); }));
+    const ui = new Set, uj = new Set;
+    for (const [, i, j] of pairs.sort((a, b) => a[0] - b[0])) { if (ui.has(i) || uj.has(j)) continue; ui.add(i); uj.add(j); const k = this.tr[i], f = free[j], g = t - k.t || dt, v = [(f.p[0] - k.p[0]) / g, (f.p[1] - k.p[1]) / g];
+      const s0 = this.side(k.p), s1 = this.side(f.p); if (k.hits === 1 && !k.done && s0 * s1 > 0) { const b0 = [k.p[0] - v[0] * k.gap, k.p[1] - v[1] * k.gap], sb = this.side(b0); if (sb * s0 < 0 && k.gap < .4 && this.within(b0, k.p) && (sb > s0 ? 1 : -1) === this.dir) { k.done = true; this.n++; hitNow.push(f.b); } }   // โผล่มาหลังเส้นพอดี
+      if (!k.done && s0 * s1 <= 0 && s0 !== s1 && this.within(k.p, f.p) && (s0 > s1 ? 1 : -1) === this.dir) { k.done = true; this.n++; hitNow.push(f.b); }
+      k.v = k.hits > 1 ? [k.v[0] * .5 + v[0] * .5, k.v[1] * .5 + v[1] * .5] : v; k.p = f.p; k.b = f.b; k.t = t; k.hits++; }
+    free.forEach((f, j) => uj.has(j) || this.tr.push({ p: f.p, p0: f.p, b: f.b, v: [0, 0], t, t0: t, gap: dt, hits: 1 })); this.tr = this.tr.filter(k => t - k.t < 1); return hitNow;
+  }
+  get sec() { return this.t0 === null ? 0 : this.t - this.t0; }
+  get rate() { return this.sec > 1 ? this.n / this.sec * 60 : 0; }
+  get stuck() { const l = this.tr.filter(k => k.t - k.t0 > 3 && this.side(k.p) > -k.b[2] * 3); return l.length >= 4 && l.filter(k => Math.hypot(k.p[0] - k.p0[0], k.p[1] - k.p0[1]) < k.b[2] * .5).length / l.length > .6; }
+}
+
+(async()=>{const P=x=>{const e=document.createElement('p');e.style.margin='2px';e.textContent=x;t.append(e)},qs=new URLSearchParams(location.search);
+const db=await new Promise(r=>{const q=indexedDB.open('dbgv',1);q.onsuccess=()=>r(q.result);q.onupgradeneeded=()=>q.result.createObjectStore('s')});const R=await new Promise(r=>{const q=db.transaction('s').objectStore('s').get(qs.get('id'));q.onsuccess=()=>r(q.result)});if(!R)return P('none finished');
+const Y=+qs.get('y')||.56,l=[.03,Y,.97,Y],nms=(L)=>{const o=[];for(const d of [...L].sort((a,b)=>b[4]-a[4])){if(d[2]*d[3]>R.W*R.H*.7)continue;if(!o.some(q=>{const w=Math.min(d[0]+d[2],q[0]+q[2])-Math.max(d[0],q[0]),h=Math.min(d[1]+d[3],q[1]+q[3])-Math.max(d[1],q[1]);if(w<=0||h<=0)return 0;const i=w*h;return i/(d[2]*d[3]+q[2]*q[3]-i)>.5||i/Math.min(d[2]*d[3],q[2]*q[3])>.8}))o.push(d)}return o};
+P(R.title+' '+R.jpg.length+' frames '+R.fps);
+for(const m of Object.keys(R.det)){for(const st of [1,2,3]){const C=new Counter(l,1,R.W,R.H),O=new Old(l,1,R.W,R.H);R.det[m].forEach((f,i)=>{if(i%st)return;C.step(nms(f).map(d=>({b:d.slice(0,4),s:d[4]})),i/R.fps);O.step(nms(f).filter(d=>d[4]>.35&&d[2]<R.W*.6&&/car|truck|bus|motor/.test(d[5])).map(d=>d.slice(0,4)),i/R.fps)});P(m+' fps '+(R.fps/st).toFixed(1)+' NEW '+C.n+' OLD '+O.n)}}
+const m=qs.get('m')||'fp32',C=new Counter(l,1,R.W,R.H),ims=await Promise.all(R.jpg.map(s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s})));
+R.det[m].forEach((f,i)=>{const hit=C.step(nms(f).map(d=>({b:d.slice(0,4),s:d[4]})),i/R.fps);if(!(hit.length||i%(+qs.get('e')||4)==0))return;const c=document.createElement('canvas');c.width=380;c.height=214;const g=c.getContext('2d');g.drawImage(ims[i],0,0,380,214);const k=380/R.W;g.strokeStyle='#fd0';g.lineWidth=1;g.beginPath();g.moveTo(l[0]*380,Y*214);g.lineTo(l[2]*380,Y*214);g.stroke();for(const q of C.tr){if(q.t!=C.t)continue;g.strokeStyle=hit.includes(q)?'#f0f':q.done?'#0f0':'#fff';g.lineWidth=hit.includes(q)?3:1;g.strokeRect(...q.b.map(v=>v*k));g.fillStyle=g.strokeStyle;g.font='bold 11px sans-serif';g.fillText(q.no?'#'+q.no:q.id,q.b[0]*k,q.b[1]*k-2)}g.fillStyle='#0ff';g.fillText('f'+i+(hit.length?' HIT '+hit.map(h=>h.no):''),4,208);window.g.append(c)});P('finished')})()</script>
