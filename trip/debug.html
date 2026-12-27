@@ -540,11 +540,12 @@ const V=async(name,locs,opt={})=>{await sleep(1500);try{const r=await fetch('htt
 for(const t of [j.trip,...(j.alternates||[]).map(a=>a.trip)])P(name+' legs'+t.legs.length+' '+t.summary.length.toFixed(0)+'km '+Math.round(t.summary.time/60)+'m toll'+t.summary.has_toll+': '+t.legs.flatMap(l=>l.maneuvers).map(m=>m.type+':'+(m.street_names||m.begin_street_names||[]).slice(0,2).join('/')+' '+m.length.toFixed(1)).join(' > '))}catch(e){P(name+' '+e)}};
 const L=(p,x={})=>({lon:p[0],lat:p[1],...x}),T=(p,h)=>L(p,{type:'through',heading:h,heading_tolerance:60,radius:400});
 const C=L(CHON.p),S=L(SUKHO.p);
-await V('plain',[C,S],{alternates:2});
-await V('kp',[C,T([100.7002,13.9501],0),T([99.72,16.21],320),S]);
-await V('pl',[C,T([100.7002,13.9501],0),T([100.35,16.10],10),L([100.2601,16.8264],{type:'through',radius:3000}),S]);
-await V('notoll',[C,S],{costing_options:{auto:{use_tolls:0}}});
-await V('short',[C,S],{costing_options:{auto:{shortest:true}}});
+const dec=q=>{const o=[];let i=0,a=0,b=0;const n=()=>{let r=0,h=0,c;do{c=q.charCodeAt(i++)-63;r|=(c&31)<<h;h+=5}while(c>=32);return r&1?~(r>>1):r>>1};while(i<q.length){a+=n();b+=n();o.push([b/1e6,a/1e6])}return o};
+const raw=async(l,o={})=>{await sleep(1500);const j=await(await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',body:JSON.stringify({locations:l,costing:'auto',...o})})).json();return j.trip.legs.flatMap(l=>dec(l.shape))};
+const X=(l,la,n)=>{for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i];if((a[1]-la)*(b[1]-la)<=0&&b[1]>a[1]){const t=(la-a[1])/(b[1]-a[1]),p=[+(a[0]+t*(b[0]-a[0])).toFixed(5),la],h=Math.round((Math.atan2((b[0]-a[0])*Math.cos(la/57.3),b[1]-a[1])*57.3+360)%360);P(n+' '+p+' h'+h);return T(p,h)}}P(n+' none')};
+try{const a=await raw([C,S],{costing_options:{auto:{shortest:true}}}),b=await raw([C,T([99.72,16.21],320),S]);
+const R=X(a,13.88,'ring'),Q=X(b,16.72,'r101');X(b,16.3,'r1');await V('kp2',[C,R,Q,S]);await V('kp3',[C,Q,S]);await V('pl2',[C,R,S]);}catch(e){P(''+e)}
+P('near '+cams.map(c=>({c,x:reach(c.p,.6)})).filter(o=>o.x.road).map(o=>o.x.d.toFixed(0)+' '+(snap2(o.c.p).off*1000|0)+'m '+o.c.title).join(' ; '));
 P('camlist '+camList().map(o=>o.x.d.toFixed(0)+' f'+o.f+' '+o.c.title).join(' ; '));
 P('dropped '+cams.map(c=>({c,x:reach(c.p,.15)})).filter(o=>o.x.road&&!facing(o.c,o.x.s)).map(o=>o.x.d.toFixed(0)+' '+o.c.title).join(' ; '));P('finished')},12000)</script></body>
 </html>
