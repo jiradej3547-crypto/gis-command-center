@@ -323,7 +323,7 @@ const from = () => me ? 'ตำแหน่งคุณ' : 'ต้นทาง';
 // เฉพาะกล้องบนเส้นทางข้างหน้า และหันฝั่งที่เราวิ่ง ("มุ่งหน้า X" ต้องเป็นเมืองที่ยังไม่ผ่าน) จุดเดียวกันเก็บตัวเดียว
 function facing(c, s) {   // 2 = หันทางเรา 1 = ไม่ระบุ 0 = หันฝั่งสวน
   const m = c.title.match(/(?:มุ่งหน้า|ขาเข้า|ขาออก)\s*(.*)/); if (!m) return 1;
-  const t = [['กรุงเทพ', 100.60, 13.80], ...TOWN].filter(t => m[1].includes(t[0])).sort((a, b) => b[0].length - a[0].length)[0]; if (!t) return 1;
+  const t = [['กรุงเทพ', 100.60, 13.80], ...TOWN].filter(t => m[1].includes(t[0])).sort((a, b) => b[0].length - a[0].length)[0]; if (!t || /[ตอ]\./.test(m[1]) && m[1].includes('จ.' + t[0])) return 1;
   if (km(c.p, [t[1], t[2]]) < 6) { const q = snapAt([t[1], t[2]]); return q.s > s ? 2 : 1; }
   const a = at(Math.max(0, s - .4)), b = at(Math.min(len(), s + .4)); return (b[0]-a[0]) * (t[1]-c.p[0]) + (b[1]-a[1]) * (t[2]-c.p[1]) > 0 ? 2 : 0;
 }
@@ -385,7 +385,7 @@ async function play(v, url) {
   stopVideo(v);
   if (!window.Hls) try { await script('https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'); } catch {}
   await new Promise((ok, no) => {
-    const t = setTimeout(() => no(new Error('กล้องไม่ตอบ')), 15000), good = () => { clearTimeout(t); ok(); }, bad = () => { clearTimeout(t); no(new Error('เปิดภาพไม่ได้')); };
+    const t = setTimeout(() => no(new Error('กล้องไม่ตอบ')), 35000), good = () => { clearTimeout(t); ok(); }, bad = () => { clearTimeout(t); no(new Error('เปิดภาพไม่ได้')); };
     v.onloadeddata = async () => { for (let i = 0; i < 28 && ahead(v) < 8; i++) await sleep(250); good(); }; v.onerror = bad;
     if (window.Hls?.isSupported()) { v.hls = new Hls({ ...relay(), maxBufferLength: 90, liveSyncDuration: 17, backBufferLength: 15, manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 10, fragLoadingMaxRetry: 10, levelLoadingRetryDelay: 500, fragLoadingRetryDelay: 500 }); v.hls.on(Hls.Events.ERROR, (_, d) => { if (!d.fatal) return; if (!v.readyState) return bad(); d.type === Hls.ErrorTypes.MEDIA_ERROR ? v.hls.recoverMediaError() : v.hls.startLoad(); }); v.hls.loadSource(url); v.hls.attachMedia(v); }
     else { v.crossOrigin = 'anonymous'; v.src = url; }
@@ -410,8 +410,8 @@ function guard(v, c) {
 async function tailOf(u) { let r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(12000) }), t = await r.text(); if (!r.ok) throw 0; if (/STREAM-INF/.test(t)) { r = await fetch(new URL(t.split('\n').find(x => x && x[0] !== '#'), r.url), { cache: 'no-store', signal: AbortSignal.timeout(12000) }); t = await r.text(); if (!r.ok) throw 0; } const z = t.trim().split('\n').pop(); if (!z || z[0] === '#') throw 0; return z; }
 let health = 0;
 async function checkCams() {
-  const id = ++health, l = camList().flatMap(o => o.alt ? [o.c, o.alt] : [o.c]), get = () => Promise.all(l.map(c => tailOf(c.url).catch(() => null))); if (!l.length) return;
-  const a = await get(); await sleep(26000); if (id !== health) return; const b = await get(); l.forEach((c, i) => c.dead = !a[i] && !b[i] ? 'เปิดไม่ได้' : a[i] && a[i] === b[i] ? 'ภาพค้าง' : ''); draw(); drawPins();
+  const id = ++health, l = camList().flatMap(o => o.alt ? [o.c, o.alt] : [o.c]), get = () => Promise.all(l.map(c => tailOf(c.url).catch(e => e === 0 ? '' : null))); if (!l.length) return;
+  const a = await get(); await sleep(26000); if (id !== health) return; const b = await get(); l.forEach((c, i) => c.dead = a[i] === '' && b[i] === '' ? 'เปิดไม่ได้' : a[i] && a[i] === b[i] ? 'ภาพค้าง' : ''); draw(); drawPins();
 }
 $('camX').onclick = () => $('cam').close(); $('cam').onclose = () => { document.body.append($('toast')); shrink(); $('tally').hidden = true; cur = null; counting = 0; clearInterval($('vid').guard); $('vid').guard = null; stopVideo($('vid')); };
 /* ---------- นับรถที่วิ่งข้ามเส้น ---------- */
@@ -501,12 +501,14 @@ async function openCam(c) {
   $('camC').innerHTML = result(c); $('vmsg').hidden = false; $('vmsg').textContent = 'กำลังโหลดวิดีโอเก็บไว้ก่อน จะได้ไม่สะดุด'; $('view').style.background = ''; $('live').textContent = ''; $('count').disabled = true; $('count').textContent = 'เริ่มนับรถ'; counting = 0; $('box').hidden = true;
   $('camF').append($('toast')); if (!$('cam').open) $('cam').showModal();
   if (c.dead) $('vmsg').textContent = 'กล้องนี้ปิดอยู่ กำลังลองอีกครั้ง';
-  const quick = (async () => { for (let i = 0; ; i++) try { await tailOf(c.url); return new Promise(() => {}); } catch (e) { if (e?.name) return new Promise(() => {}); if (i) throw new Error('กล้องปิด'); await sleep(1200); } })();   // ต้นทางไม่ส่งภาพ รู้ผลใน 2-3 วินาที ไม่ต้องรอหมดเวลา
+  const quick = (async () => { for (let i = 0; ; i++) try { await tailOf(c.url); return new Promise(() => {}); } catch (e) { if (e !== 0) return new Promise(() => {}); if (i) throw new Error('กล้องปิด'); await sleep(1200); } })();   // ต้นทางไม่ส่งภาพ รู้ผลใน 2-3 วินาที ไม่ต้องรอหมดเวลา
+  const slow = setTimeout(() => { if (cur === c && !$('vmsg').hidden) $('vmsg').textContent = 'เน็ตช้า ยังโหลดอยู่'; }, 9000);
   try { await Promise.race([play($('vid'), c.url), quick]); if (cur !== c) return; c.dead = ''; $('vmsg').hidden = true; $('live').textContent = 'สด'; $('count').disabled = false; $('box').hidden = false; $('box').width = $('vid').videoWidth; $('box').height = $('vid').videoHeight; drawLine(); guard($('vid'), c); }
-  catch {
-    c.dead = 'เปิดไม่ได้'; draw(); drawPins(); if (cur !== c) return; stopVideo($('vid')); const l = camList().filter(o => !o.c.dead && o.c !== c), n = l.find(o => o.f && o.x.d > x.d) || l.find(o => o.f) || l[0];
-    $('vmsg').innerHTML = `<span>กล้องนี้ปิดอยู่ ต้นทางไม่ส่งภาพมา${n ? `<br><button class="btn main" style="margin:12px auto 0">ดูกล้องที่เปิดได้ อีก ${far(n.x.d)}</button>` : ''}</span>`; const b = $('vmsg').querySelector('button'); if (b) b.onclick = () => openCam(n.c);
-  }
+  catch (e) {
+    const off = e.message === 'กล้องปิด'; if (off) { c.dead = 'เปิดไม่ได้'; draw(); drawPins(); } if (cur !== c) return; stopVideo($('vid')); const l = camList().filter(o => !o.c.dead && o.c !== c), n = l.find(o => o.f && o.x.d > x.d) || l.find(o => o.f) || l[0];
+    $('vmsg').innerHTML = `<span>${off ? 'กล้องนี้ปิดอยู่ ต้นทางไม่ส่งภาพมา' : 'โหลดภาพไม่ทัน เน็ตอาจช้าหรือหลุด'}<br><button class="btn" data-r style="margin:12px auto 0">ลองอีกครั้ง</button>${n ? `<button class="btn main" data-n style="margin:8px auto 0">ดูกล้องอื่น อีก ${far(n.x.d)}</button>` : ''}</span>`;
+    $('vmsg').onclick = e => { if (e.target.closest('[data-r]')) openCam(c); else if (e.target.closest('[data-n]')) openCam(n.c); };
+  } finally { clearTimeout(slow); }
 }
 let counting = 0, shown = [];
 function drawLine() {
