@@ -476,10 +476,11 @@ script(`https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`).then(init, 
 </script>
 <div id="dbg" style="position:fixed;inset:0;z-index:99;background:#fff;color:#000;overflow:auto;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere"></div><script>
 setTimeout(async()=>{const P=x=>{const d=document.createElement('p');d.textContent=x;$('dbg').append(d)};
-let g=map.Route.guide();P('guide n='+(g&&g.length)+' keys='+(g&&g[0]?Object.keys(g[0]):''));try{P(JSON.stringify(g).slice(0,1500))}catch(e){P(''+e)}
-try{const r=g[0];if(r&&r.guide){P('steps='+r.guide.length+' '+JSON.stringify(r.guide.slice(0,6)));P(r.guide.map(q=>Math.round(q.distance/1000)+'km@'+Math.round(q.distance/q.interval*3.6)).join(' '))}}catch(e){P(''+e)}
-P('TRAFFIC '+JSON.stringify(longdo.Layers.TRAFFIC));P('props '+Object.getOwnPropertyNames(longdo.Layers.TRAFFIC).join());
-const u=[...new Set(performance.getEntriesByType('resource').map(e=>e.name))].filter(n=>/traffic/i.test(n)&&/png|tile|x=/i.test(n)).slice(-3);
-const im=[...document.querySelectorAll('#map img')].map(i=>i.src);P('imgs '+[...new Set(im.map(x=>x.replace(/key=[^&]+/,'key=*').replace(/\d+/g,'N')))].join('\n'));
-for(const q of [...new Set([...u,...im.filter(x=>/traffic|proj/i.test(x)).slice(0,2),...im.slice(0,2)])]){try{const r=await fetch(q);P(q.replace(/key=[^&]+/,'key=*')+' -> '+r.status+' '+r.headers.get('content-type'))}catch(e){P(q.replace(/key=[^&]+/,'key=*')+' -> '+e)}}
-P('finished')},13000)</script></body></html>
+P('line type '+(typeof line)+' '+(typeof line!=='undefined'&&line?line.length+' '+JSON.stringify(line[0]):''));
+const k=(()=>{try{return localStorage.getItem('trip.key')||DEFAULT_KEY}catch(e){return DEFAULT_KEY}})();
+const pts=(window.map.Overlays,line);const hv=(a,b)=>{const r=Math.PI/180,x=(b.lon-a.lon)*r*Math.cos((a.lat+b.lat)/2*r),y=(b.lat-a.lat)*r;return 6371*Math.hypot(x,y)};
+const cuts=[pts[0]];let acc=0;for(let i=1;i<pts.length;i++){acc+=hv(pts[i-1],pts[i]);if(acc>=15){cuts.push(pts[i]);acc=0}}cuts.push(pts[pts.length-1]);P('cuts '+cuts.length);
+const q=async(a,b,mode)=>{const u='https://api.longdo.com/RouteService/json/route/guide?flon='+a.lon+'&flat='+a.lat+'&tlon='+b.lon+'&tlat='+b.lat+'&mode='+mode+'&type=25&locale=th&key='+k;try{const r=await fetch(u);const t=await r.text();try{const d=JSON.parse(t).data;const g=d[0];return Math.round(g.distance/1000)+'km '+Math.round(g.interval/60)+'m '+Math.round(g.distance/g.interval*3.6)+'kmh'}catch(e){return r.status+t.slice(0,80)}}catch(e){return ''+e}};
+for(let i=0;i<cuts.length-1;i++){const r=await Promise.all(['t','c','d'].map(m=>q(cuts[i],cuts[i+1],m)));let os='';if(i%2==0)try{const o=await(await fetch('https://router.project-osrm.org/route/v1/driving/'+cuts[i].lon+','+cuts[i].lat+';'+cuts[i+1].lon+','+cuts[i+1].lat+'?overview=false')).json();const z=o.routes[0];os=Math.round(z.distance/1000)+'km '+Math.round(z.distance/z.duration*3.6)+'kmh'}catch(e){os=''+e}
+P(i*15+' t:'+r[0]+' c:'+r[1]+' d:'+r[2]+' osrm:'+os)}
+P('finished')},14000)</script></body></html>
