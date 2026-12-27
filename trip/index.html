@@ -84,6 +84,7 @@ ol{padding-left:22px;margin:6px 0}
 .pt{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pt svg{color:var(--link)}.pt small{color:var(--soft);text-align:end;line-height:1.4}
 .top{transition:transform .25s}.clean .top{transform:translateY(-120%)}
 .trip #me{display:none}.clean .fab button:not(#hide):not(#me):not(#comp):not(#d3){display:none}
+.vr{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--soft)}.vr input{flex:1;height:32px;accent-color:var(--blue)}#vS{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--fill);color:var(--ink);font:inherit;padding:0 12px}#talk .hd #talkV{margin-left:auto;width:auto;height:44px;padding:0 12px;font-size:15px;font-weight:600;color:var(--link)}#talk .hd #talkX{margin-left:0}
 #mic{position:fixed;z-index:15;left:12px;bottom:calc(var(--sheet) + 90px);width:52px;height:52px;border-radius:50%;background:var(--bg);color:var(--link);box-shadow:0 2px 8px #0005;display:grid;place-items:center;transition:bottom .25s}
 #talk{position:fixed;z-index:50;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-width:460px;background:var(--bg);color:var(--ink);border-radius:22px;box-shadow:0 4px 24px #0007;padding:14px 16px}#talk .hd{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px}#talk .hd button{margin-left:auto;width:44px;height:44px;font-size:24px}
 #talkB{font-size:18px;font-weight:600;line-height:1.5;min-height:54px;max-height:30vh;overflow:auto}#talkU{color:var(--link);min-height:26px;margin-top:4px}#talkQ{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#talkQ button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--tint);color:var(--link);font-weight:600}
@@ -121,7 +122,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
 <div id="alert" role="status" hidden></div>
 <button id="go"></button>
 <button id="mic" aria-label="พูดคุยกับระบบนำทาง"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-<section id="talk" hidden aria-label="โหมดพูดคุย"><div class="hd"><span id="talkS">ระบบนำทาง</span><button id="talkX" aria-label="ปิดโหมดพูดคุย">×</button></div><div id="talkB" aria-live="polite"></div><div id="talkU"></div><div id="talkQ"></div><form id="talkF"><input id="talkI" autocomplete="off" placeholder="หรือพิมพ์ตรงนี้" aria-label="พิมพ์แทนการพูด"><button type="button" id="talkM" aria-label="แตะเพื่อพูด"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form></section>
+<section id="talk" hidden aria-label="โหมดพูดคุย"><div class="hd"><span id="talkS">ระบบนำทาง</span><button id="talkV">เปลี่ยนเสียง</button><button id="talkX" aria-label="ปิดโหมดพูดคุย">×</button></div><div id="talkB" aria-live="polite"></div><div id="talkU"></div><div id="talkQ"></div><form id="talkF"><input id="talkI" autocomplete="off" placeholder="หรือพิมพ์ตรงนี้" aria-label="พิมพ์แทนการพูด"><button type="button" id="talkM" aria-label="แตะเพื่อพูด"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form></section>
 <div class="fab">
   <button id="comp" hidden aria-label="สลับหน้ารถขึ้นบนกับทิศเหนือขึ้นบน"><svg viewBox="0 0 24 24"><path d="M12 2l4 10H8z" fill="#d93025"/><path d="M12 22l4-10H8z" fill="#9aa0a6"/></svg></button>
   <button id="d3" hidden aria-label="สลับมุมมองเอียงกับมองจากด้านบน"></button>
@@ -166,7 +167,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
   <div class="quick"><button data-e="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>ตำแหน่งฉันตอนนี้</button><button data-e="pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12.500A7 7 0 0 0 5 9.500C5 15 12 22 12 22z"/><circle cx="12" cy="9.500" r="2"/></svg>ปักหมุดบนแผนที่</button></div><div id="hits"></div></dialog>
 <dialog id="cam"><div id="camF"><div id="view"><video id="vid" muted playsinline autoplay></video><canvas id="box"></canvas><p id="vmsg"></p><span id="live"></span><span id="tally" hidden></span><button id="rot" aria-label="หมุนจอ"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/></svg></button><button id="big" aria-label="ขยายเต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="b"><h3 id="camT"></h3><p id="camD" class="soft sm"></p><div id="camC" aria-live="polite" style="margin-top:8px"></div><p class="soft sm">ลากเส้นเหลืองให้ขวางเลนที่จะไป กรอบเขียวมีเลข = นับแล้ว กรอบขาว = เห็นแล้ว รอข้ามเส้น</p><div class="acts" id="camA"><button class="btn" id="camX">ปิด</button><button class="btn" id="alt" hidden>อีกฝั่ง</button><button class="btn" id="flip">สลับฝั่ง</button><button class="btn main" id="count">เริ่มนับรถ</button></div></div></div></dialog>
 <span id="esri" hidden>ภาพ: Esri, Maxar, Earthstar Geographics</span>
-<dialog id="layers"><div class="vh"><h2>แผนที่</h2><button id="layX" aria-label="ปิด">×</button></div><div class="opt" id="base"><button data-b="map">แผนที่</button><button data-b="sat">ภาพดาวเทียม</button></div><button class="sw" id="s-traffic">สีจราจรของทุกถนน</button><button class="sw" id="s-night">โหมดกลางคืน</button><button class="sw" id="s-voice">เสียงบอกทางและเตือน</button><h3 style="margin-top:16px">รถติดและเส้นทางจาก TomTom</h3><p class="soft sm" id="ttS"></p><input id="ttK" autocomplete="off" aria-label="คีย์ TomTom" placeholder="วางคีย์ TomTom"><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://my.tomtom.com/keys">ขอคีย์ฟรี</a><button class="btn main" id="ttB">บันทึกคีย์</button></div><button class="mini" id="rekey" style="margin-top:14px">เปลี่ยนคีย์ Longdo</button></dialog>
+<dialog id="layers"><div class="vh"><h2>แผนที่</h2><button id="layX" aria-label="ปิด">×</button></div><div class="opt" id="base"><button data-b="map">แผนที่</button><button data-b="sat">ภาพดาวเทียม</button></div><button class="sw" id="s-traffic">สีจราจรของทุกถนน</button><button class="sw" id="s-night">โหมดกลางคืน</button><button class="sw" id="s-voice">เสียงบอกทางและเตือน</button><h3 style="margin-top:16px" id="vHead">เสียงพูด</h3><div class="opt" id="vG"><button data-g="m">ผู้ชาย (ครับ)</button><button data-g="f">ผู้หญิง (ค่ะ)</button></div><label class="vr">ทุ้ม<input type="range" id="vP" min="0.5" max="1.5" step="0.05" aria-label="ระดับเสียงทุ้มหรือสูง">สูง</label><label class="vr">ช้า<input type="range" id="vR" min="0.7" max="1.4" step="0.05" aria-label="ความเร็วเสียงพูด">เร็ว</label><select id="vS" hidden aria-label="เลือกเสียงในเครื่อง"></select><button class="btn wide" id="vT" type="button">ลองฟัง</button><p class="soft sm" id="vN"></p><h3 style="margin-top:16px">รถติดและเส้นทางจาก TomTom</h3><p class="soft sm" id="ttS"></p><input id="ttK" autocomplete="off" aria-label="คีย์ TomTom" placeholder="วางคีย์ TomTom"><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://my.tomtom.com/keys">ขอคีย์ฟรี</a><button class="btn main" id="ttB">บันทึกคีย์</button></div><button class="mini" id="rekey" style="margin-top:14px">เปลี่ยนคีย์ Longdo</button></dialog>
 <dialog id="setup"><form method="dialog" id="kform"><h2>คีย์ Longdo Map</h2><p id="kmsg">คีย์ใหม่จะเก็บไว้ในเครื่องนี้เท่านั้น</p><p class="soft sm">ใน Longdo Console ช่อง Authorized Domains ต้องมี <b id="host"></b></p><input id="key2" autocomplete="off" aria-label="คีย์"><button class="btn main wide">บันทึกและเปิดแผนที่</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -1105,10 +1106,24 @@ function spdCams() {
 }
 let voice = mem.get('voice', true), told = {}, offAt = 0;
 let sayQ = 0;
+let vs = { g: 'm', p: .75, r: 1, n: '', ...mem.get('vs', {}) };
+const thai = () => { try { return speechSynthesis.getVoices().filter(v => /^th/i.test(v.lang)); } catch { return []; } }, MAN = /niwat|\bmale|ชาย/i, WOMAN = /premwadee|achara|kanya|narisa|female|หญิง/i;
+const pickVoice = () => { const l = thai(); return l.find(v => v.name === vs.n) || l.find(v => (vs.g === 'm' ? MAN : WOMAN).test(v.name) && !(vs.g === 'm' && WOMAN.test(v.name))) || l[0]; };
+const pol = t => vs.g === 'm' ? t : t.replace(/(ไหม|อะไร|ไหน|ไหนดี|อะไรดี|นะ|ไง)ครับ/g, '$1คะ').replace(/ครับ/g, 'ค่ะ').replace(/(^|\s|ให้|แต่)ผม(?=ระบบ|เรียก|ยัง|ไม่|จะ|ช่วย)/g, '$1ดิฉัน');
+function setVs(o) { Object.assign(vs, o); mem.set('vs', vs); drawVs(); }
+function drawVs() {
+  $('vG').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === vs.g)); $('vP').value = vs.p; $('vR').value = vs.r; const l = thai();
+  $('vS').hidden = l.length < 2; $('vS').innerHTML = '<option value="">เลือกเสียงให้อัตโนมัติ</option>' + l.map(v => `<option ${v.name === vs.n ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)}</option>`).join('');
+  $('vN').textContent = !window.speechSynthesis ? 'เบราว์เซอร์นี้พูดไม่ได้' : l.length ? `เครื่องนี้มีเสียงไทย ${l.length} เสียง${l.length < 2 ? ' ปรับความทุ้มช่วยได้ เสียงอื่นต้องเพิ่มในตั้งค่ามือถือ' : ''}` : 'ยังไม่พบเสียงภาษาไทยในเครื่อง';
+}
+const tryVs = () => say(pol('สวัสดีครับ ผมระบบนำทาง อีก 500 เมตร เลี้ยวซ้ายครับ'), { talk: true, now: true });
+try { speechSynthesis.addEventListener('voiceschanged', drawVs); } catch {}
+$('vG').onclick = e => { const g = e.target.dataset.g; if (g) { setVs({ g, p: g === 'm' ? .75 : 1.1, n: '' }); tryVs(); } }; $('vP').onchange = e => { setVs({ p: +e.target.value }); tryVs(); }; $('vR').onchange = e => { setVs({ r: +e.target.value }); tryVs(); }; $('vS').onchange = e => { setVs({ n: e.target.value }); tryVs(); }; $('vT').onclick = tryVs; drawVs();
 function say(t, o = {}) {   // คืน Promise เมื่อพูดจบ  o.talk = บทสนทนา  o.now = สำคัญ แทรกได้
   if (!o.talk && !voice || !window.speechSynthesis) return Promise.resolve(); if (talkOn && !o.talk && !o.now) return Promise.resolve(); if (o.now && talkOn) stopEar(true);
-  return new Promise(ok => { const id = ++sayQ; let done = false; const end = () => { if (!done) { done = true; clearTimeout(k); ok(); } }, k = setTimeout(end, 2500 + t.length * 130);
-    try { const u = new SpeechSynthesisUtterance(t); u.lang = 'th-TH'; const v = speechSynthesis.getVoices().find(v => /^th/i.test(v.lang)); if (v) u.voice = v; u.onend = u.onerror = end; if (o.now || o.talk) speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { end(); } });
+  t = pol(t); return new Promise(ok => { const id = ++sayQ; let done = false; const end = () => { if (!done) { done = true; clearTimeout(k); ok(); } }, k = setTimeout(end, 2500 + t.length * 130);
+    try { const u = new SpeechSynthesisUtterance(t), v = pickVoice(); u.lang = 'th-TH'; if (v) u.voice = v; u.pitch = vs.p; u.rate = vs.r; u.onend = u.onerror = end; const go = () => id === sayQ || !(o.now || o.talk) ? speechSynthesis.speak(u) : end();
+      if ((o.now || o.talk) && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); setTimeout(go, 90); } else go(); } catch { end(); } });   // Android ทิ้งประโยคใหม่ถ้าสั่งพูดทันทีหลังสั่งหยุด
 }
 /* คำพูด */
 const sFar = d => d < .95 ? Math.max(50, Math.round(d * 20) * 50) + ' เมตร' : (d < 9.5 ? String(Math.round(d * 10) / 10) : Math.round(d)) + ' กิโลเมตร', sDur = x => { const m = Math.max(1, Math.round(x / 60)), h = Math.floor(m / 60); return (h ? h + ' ชั่วโมง ' : '') + (m % 60 || !h ? m % 60 + ' นาที' : ''); };
@@ -1117,10 +1132,11 @@ const nextTurn = () => mePos ? steps.find(q => TURN[q.type] && q.type > 6 && q.f
 /* เสียงบอกทางตามระยะ */
 let gTold = {}, gLast = '';
 function guide() {
+  if (!follow && gLast) gLast = '';
   if (!follow || !line.length || !mePos || mePos.off > .1 || speedNow < 1) return; const m = mePos.s, n = nextTurn(), key = s => at(s).map(v => v.toFixed(3)).join();
   if (n) { const d = n.from - m, k = key(n.from), far1 = speedNow > 16 ? 2 : .8, lv = d < Math.max(.07, speedNow * .007) ? 3 : d < (speedNow > 16 ? .6 : .3) ? 2 : d < far1 ? 1 : 0;
-    if (!lv && gLast !== k && d > 3) { gLast = k; return say(`ตรงไปอีก ${sFar(d)}`); }
-    if (lv > (gTold[k] || 0)) { gTold[k] = lv; gLast = k; return say(lv === 3 ? sTurn(n) : `อีก ${sFar(d)} ${sTurn(n)}`, { now: lv > 1 }); } }
+    if (talkOn && lv < 2) return; if (!lv && gLast !== k && d > 3) { gLast = k; return say(`ตรงไปอีก ${sFar(d)}`); }
+    if (lv > (gTold[k] || 0) && !(talkOn && lv < 2)) { gTold[k] = lv; gLast = k; return say(lv === 3 ? sTurn(n) : `อีก ${sFar(d)} ${sTurn(n)}`, { now: lv > 1 }); } }
   const j = jams().find(j => j.lv > 1 && j.a > m && j.a - m < 5 && j.b - j.a > .3); if (j && !gTold['j' + key(j.a).slice(0, 5)]) { gTold['j' + key(j.a).slice(0, 5)] = 1; return say(`ข้างหน้าอีก ${sFar(j.a - m)} ${LV[j.lv].replace(/^ติด/, 'รถติด')} ยาว ${sFar(j.b - j.a)}`); }
   const l = lights()[0]; if (l && l - m < .5 && l - m > .15 && (!n || Math.abs(n.from - l) > .15) && !gTold['l' + key(l)]) { gTold['l' + key(l)] = 1; say(`อีก ${sFar(l - m)} มีแยกไฟแดง`); }
 }
@@ -1135,12 +1151,12 @@ function hear() {   // เปิดไมค์หนึ่งรอบ
 }
 function reply(t) { t = t.trim(); if (!t || !answer) return; $('talkU').textContent = t; const a = answer; answer = null; stopEar(true); a(t); }
 async function askYou(t, chips = [], quiet) {   // พูด แล้วรอคำตอบ
-  const id = talkId; $('talkB').textContent = t; $('talkU').textContent = ''; $('talkS').textContent = 'ระบบนำทาง'; $('talkQ').innerHTML = chips.map(c => `<button type="button">${esc(c)}</button>`).join('');
+  const id = talkId; t = pol(t); $('talkB').textContent = t; $('talkU').textContent = ''; $('talkS').textContent = 'ระบบนำทาง'; $('talkQ').innerHTML = chips.map(c => `<button type="button">${esc(c)}</button>`).join('');
   const p = new Promise(ok => { answer = ok; answer.quiet = quiet; }); say(t, { talk: true }).then(() => { if (id === talkId && answer) { if (!hear()) $('talkS').textContent = SR ? 'แตะไมค์เพื่อพูด' : 'เบราว์เซอร์นี้ฟังเสียงไม่ได้ พิมพ์หรือแตะคำตอบ'; } });
   const r = await p; if (id !== talkId) throw 'stop'; return r;
 }
-async function tell(t) { const id = talkId; $('talkB').textContent = t; $('talkQ').innerHTML = ''; await say(t, { talk: true }); if (id !== talkId) throw 'stop'; }
-function endTalk() { talkId++; talkOn = false; answer = null; stopEar(true); $('talk').hidden = true; try { speechSynthesis?.cancel(); } catch {} }
+async function tell(t) { t = pol(t); const id = talkId; $('talkB').textContent = t; $('talkQ').innerHTML = ''; await say(t, { talk: true }); if (id !== talkId) throw 'stop'; }
+function endTalk() { if (talkOn && follow && voice) toast('เสียงบอกทางยังเปิดอยู่ กดไมค์เมื่ออยากถาม'); talkId++; talkOn = false; answer = null; stopEar(true); $('talk').hidden = true; try { speechSynthesis?.cancel(); } catch {} }
 const TAIL = /(ครับผม|ครับ|คับ|ค่ะ|คะ|จ้ะ|จ้า|นะ|หน่อย|ที)+$/, cleanT = t => { let p; t = t.trim(); do { p = t; t = t.replace(TAIL, '').trim(); } while (p !== t); return t; };
 const isNo = t => /ไม่|เปลี่ยน|ยกเลิก|ที่อื่น|ผิด/.test(t), isYes = t => !isNo(t) && /ใช่|ครับ|ค่ะ|คะ|โอเค|ok|ได้|เอา|ไป|เริ่ม|ถูก|ตกลง|เลย|จ้า|อือ|เออ/i.test(t);
 const nameOf = t => cleanT(t).replace(/^(สวัสดี(ครับ|ค่ะ)?\s*)?(ผม|ฉัน|ดิฉัน|หนู|เรา|กู|พี่)?\s*(ชื่อ(ว่า|เล่นว่า|เล่น)?|เรียก(ผม|ฉัน)?ว่า)?\s*/, '').replace(/^คุณ/, '').replace(/(ก็ได้|ก็พอ)$/, '').trim().slice(0, 24);
@@ -1164,7 +1180,7 @@ async function go2() {   // บอกระยะ แล้วถามเริ
   if (!start.me) { $('talkB').textContent = 'กำลังหาตำแหน่งของคุณ'; if (await locate(true)) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); } else await tell('ผมยังไม่ได้ตำแหน่งของคุณ ช่วยเปิด GPS และอนุญาตในเบราว์เซอร์ด้วยครับ'); }
   $('talkB').textContent = 'กำลังคำนวณเส้นทาง'; const id = talkId; for (let i = 0; i < 40 && !(len() && leftSecs); i++) { await sleep(500); if (id !== talkId) throw 'stop'; } if (!len()) { await tell('คำนวณเส้นทางไม่ได้ตอนนี้ ลองใหม่อีกครั้งนะครับ'); return false; }
   if (!start.me) return true; const j = jams().find(j => j.lv > 1), r = await askYou(`ไป${end.name} ระยะทาง ${sFar(len() - meS())} ใช้เวลาราว ${sDur(leftSecs)} จะถึงประมาณ ${sClock(Date.now() + leftSecs * 1000)} ${j ? `มีรถติด${place(j.a)}` : 'ตอนนี้ไม่เจอช่วงรถติดหนัก'} เริ่มเดินทางเลยไหมครับ`, ['เริ่มเลย', 'ยังก่อน', 'เปลี่ยนที่']);
-  if (/เปลี่ยน|ที่อื่น/.test(r || '')) return setDest(''); if (isYes(r || '')) { await tell(`ได้ครับ เดินทางปลอดภัยนะครับ${me2()}`); endTalk(); startTrip(false, true); return true; } await tell('ได้ครับ พร้อมเมื่อไหร่กดปุ่มเริ่มเดินทางได้เลย'); return true;
+  if (/เปลี่ยน|ที่อื่น/.test(r || '')) return setDest(''); if (isYes(r || '')) { startTrip(false, true); await tell(`เริ่มเดินทางแล้วครับ${me2()} ผมจะบอกทางด้วยเสียงให้ตลอด อยากถามอะไรกดไมค์ได้เลย`); endTalk(); return true; } await tell('ได้ครับ พร้อมเมื่อไหร่กดปุ่มเริ่มเดินทางได้เลย'); return true;
 }
 function answerTo(t) {   // ตอบคำถามจากข้อมูลบนหน้าเว็บเท่านั้น
   const m = meS(), L = len(), none = 'ยังไม่มีเส้นทางครับ', s1 = s => `อีก ${sFar(s - m)} ราว ${sDur(timeTo(s))}`;
@@ -1189,6 +1205,15 @@ async function chat(open) {   // ถามตอบไปเรื่อยๆ �
     const r = await askYou(line1, follow ? [...ASK.slice(0, 3), 'จบเดินทาง'] : ASK, true); if (!r) { if (miss++) return endTalk(); line1 = 'มีอะไรให้ช่วยอีกไหมครับ'; continue; } const t = cleanT(r); miss = 0;
     if (/ขอบคุณ|ไม่มี(แล้ว|อะไร)?$|พอแล้ว|แค่นี้|ไม่เป็นไร|บาย/.test(t)) { await tell('ยินดีครับ เดินทางปลอดภัยนะครับ'); return endTalk(); }
     if (/ปิดเสียง|เงียบ/.test(t)) { voice = false; mem.set('voice', false); $('s-voice').setAttribute('aria-pressed', false); await tell('ปิดเสียงบอกทางแล้วครับ'); return endTalk(); }
+    if (/ทำอะไรได้|ช่วยอะไรได้|มีอะไรบ้าง|ใช้ยังไง/.test(t)) { line1 = 'ผมบอกเวลาถึง รถติด ปั๊ม ไฟแดง เลน กล้องจับความเร็ว ฝน และตำแหน่งตอนนี้ได้ครับ สั่งแวะปั๊ม เปลี่ยนปลายทาง ดูทั้งเส้นทาง เปลี่ยนแผนที่ หรือเปลี่ยนเสียงก็ได้'; continue; }
+    if (/เสียง(ผู้)?(ชาย|หญิง)/.test(t)) { const g = /หญิง/.test(t) ? 'f' : 'm'; setVs({ g, p: g === 'm' ? .75 : 1.1, n: '' }); line1 = 'เปลี่ยนเสียงแล้วครับ แบบนี้ดีไหมครับ'; continue; }
+    if (/พูด.*(ช้า|เร็ว)|(ช้า|เร็ว)(ลง|ขึ้น|หน่อย)/.test(t)) { setVs({ r: Math.max(.7, Math.min(1.4, vs.r + (/ช้า/.test(t) ? -.15 : .15))) }); line1 = 'ปรับความเร็วแล้วครับ เท่านี้พอดีไหมครับ'; continue; }
+    if (/เสียง.*(ทุ้ม|ต่ำ|สูง|แหลม)|ทุ้มกว่า|สูงกว่า/.test(t)) { setVs({ p: Math.max(.5, Math.min(1.5, vs.p + (/ทุ้ม|ต่ำ/.test(t) ? -.15 : .15))) }); line1 = 'ปรับเสียงแล้วครับ แบบนี้ดีไหมครับ'; continue; }
+    if (/แวะ/.test(t)) { const f = /ปั๊ม|น้ำมัน|ห้องน้ำ/.test(t) && fuelList()[0]; if (f) { const n = f.f[2].replace(/ แถว.*/, ''); if (isYes(await askYou(`แวะปั๊ม ${n} อีก ${sFar(f.x.d)} ใช่ไหมครับ`, ['ใช่', 'ไม่ใช่']) || '')) { target = 'add'; vias.unshift({ name: 'ปั๊ม ' + n, p: [f.f[0], f.f[1]] }); drawStops(); route(); line1 = 'เพิ่มจุดแวะให้แล้วครับ'; } else line1 = 'ได้ครับ ไม่แวะ'; } else line1 = 'ตอนนี้ผมเพิ่มจุดแวะให้ได้เฉพาะปั๊มข้างหน้าครับ'; continue; }
+    if (/ดาวเทียม|แผนที่(ปกติ|ธรรมดา)/.test(t)) { sat = /ดาวเทียม/.test(t); mem.set('sat', sat); setBase(); line1 = sat ? 'เปิดภาพดาวเทียมแล้วครับ' : 'กลับเป็นแผนที่ปกติแล้วครับ'; continue; }
+    if (/(สาม|3|สอง|2) ?(มิติ|d|ดี)/i.test(t)) { d3 = /สาม|3/.test(t); mem.set('d3', d3); drawGo(); line1 = follow ? 'เปลี่ยนมุมมองแล้วครับ' : 'ตั้งไว้แล้วครับ จะเห็นตอนเริ่มเดินทาง'; continue; }
+    if (/ทั้งเส้น|ภาพรวม/.test(t)) { fit(); line1 = 'นี่คือทั้งเส้นทางครับ'; continue; }
+    if (/ฉุกเฉิน|รถเสีย|อุบัติเหตุ|รถชน/.test(t)) { show('sos'); await tell('เปิดเบอร์ฉุกเฉินให้แล้วครับ เจ็บป่วยโทร 1669 ตำรวจทางหลวงโทร 1193'); return endTalk(); }
     if (/เปิดเสียง/.test(t)) { voice = true; mem.set('voice', true); $('s-voice').setAttribute('aria-pressed', true); line1 = 'เปิดเสียงบอกทางแล้วครับ'; continue; }
     if (/เปลี่ยนชื่อ|(ผม|ฉัน|หนู)ชื่อ|เรียก(ผม|ฉัน)ว่า/.test(t)) { const n = /เปลี่ยนชื่อ/.test(t) ? '' : nameOf(t); if (n) mem.set('name', n); else await askName(); line1 = `ได้ครับ${me2()}`; continue; }
     if (/จบ(การ)?เดินทาง|หยุดนำทาง|เลิกนำทาง/.test(t)) { if (isYes(await askYou('ให้จบการเดินทางเลยไหมครับ', ['ใช่', 'ไม่ใช่']) || '')) { setFollow(false); await tell('จบการเดินทางแล้วครับ'); return endTalk(); } line1 = 'ได้ครับ ไปต่อ'; continue; }
@@ -1206,7 +1231,7 @@ async function talk() {
     const a = answerTo(t); if (a && !/^ไป/.test(t)) return await chat(a); await setDest(isNo(t) ? '' : destOf(t)); endTalk();
   } catch (e) { if (e !== 'stop') { console.error(e); endTalk(); } }
 }
-$('mic').onclick = talk; $('talkX').onclick = endTalk; $('talkM').onclick = () => { if (ear) return stopEar(true); try { speechSynthesis?.cancel(); } catch {} setTimeout(hear, 150); };
+$('talkV').onclick = () => { endTalk(); $('lay').onclick(); drawVs(); $('vHead').scrollIntoView(); }; $('mic').onclick = talk; $('talkX').onclick = endTalk; $('talkM').onclick = () => { if (ear) return stopEar(true); try { speechSynthesis?.cancel(); } catch {} setTimeout(hear, 150); };
 $('talkQ').onclick = e => { const b = e.target.closest('button'); if (b) reply(b.textContent); }; $('talkF').onsubmit = e => { e.preventDefault(); const v = $('talkI').value; $('talkI').value = ''; $('talkI').blur(); reply(v); };
 $('talkI').onfocus = () => { stopEar(true); try { speechSynthesis?.cancel(); } catch {} };
 const lost = () => !!fix && start.me && speedNow > 3 && Date.now() - fix.t > 8000;
