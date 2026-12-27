@@ -571,6 +571,16 @@ const pick=['PER-6-013','PER-4-011','PER-11-018','PER-6-002','PER-16-011','PER-1
 const pl=async u=>{let r=await fetch(u,{cache:'no-store'}),t=await r.text();const l=t.split('\n').find(x=>x&&x[0]!='#');if(/STREAM-INF/.test(t)){r=await fetch(new URL(l,r.url),{cache:'no-store'});t=await r.text()}return{st:r.status,seq:(t.match(/MEDIA-SEQUENCE:(\d+)/)||[])[1],last:t.trim().split('\n').pop().slice(-40),dt:(t.match(/PROGRAM-DATE-TIME:(.*)/g)||[]).pop(),n:(t.match(/EXTINF/g)||[]).length,dur:(t.match(/TARGETDURATION:(\d+)/)||[])[1],end:/ENDLIST/.test(t)}};
 const one=async d=>{try{const a=await pl(d.hls_url);await new Promise(r=>setTimeout(r,14000));const b=await pl(d.hls_url);return (a.last!=b.last?'LIVE ':'FROZEN ')+d.title+' '+JSON.stringify(b)}catch(e){return 'DEAD '+d.title+' '+e}};
 (await Promise.all(pick.map(one))).forEach(P);
+
+(async()=>{while(!line.length)await new Promise(r=>setTimeout(r,500));
+const ev=await jsonp('https://event.longdo.com/feed/json');const by={};ev.forEach(e=>{const k=e.type+'|'+(e.icon||'')+'|'+(e.title||'').slice(0,22);by[k]=(by[k]||0)+1});P('events '+ev.length+' '+JSON.stringify(by).slice(0,2500));P('ev0 '+JSON.stringify(ev[0]).slice(0,700));
+const L=len(),q=[];for(let x=0;x<=L;x+=2)q.push(at(x).slice().reverse().map(v=>v.toFixed(4)).join());
+const ar=r=>'(around:'+r+','+q.join()+')';
+const Q='[out:json][timeout:50];(node["barrier"="toll_booth"]'+ar(700)+';node["highway"="speed_camera"]'+ar(700)+';nwr["highway"~"^(rest_area|services)$"]'+ar(900)+';nwr["amenity"="fuel"]'+ar(700)+';nwr["amenity"="hospital"]'+ar(3000)+';nwr["amenity"="police"]'+ar(900)+';node["highway"="checkpoint"]'+ar(700)+';node["police"="checkpoint"]'+ar(700)+';node["amenity"="charging_station"]'+ar(900)+';);out center tags;';
+for(const h of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'])try{const t=performance.now();const r=await fetch(h,{method:'POST',body:'data='+encodeURIComponent(Q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});const tx=await r.text();let j;try{j=JSON.parse(tx)}catch{P(h+' '+r.status+' '+tx.replace(/<[^>]+>/g,' ').slice(0,200));continue}
+const c={};j.elements.forEach(e=>{const k=e.tags.barrier||e.tags.police||e.tags.amenity||e.tags.highway;(c[k]=c[k]||[]).push((e.tags['name:th']||e.tags.name||e.tags.brand||'-').slice(0,24))});P(h+' '+Math.round(performance.now()-t)+'ms total '+j.elements.length+' '+Object.entries(c).map(([k,v])=>k+':'+v.length+' ['+v.slice(0,8).join(',')+']').join(' ; '));break}catch(e){P(h+' '+e)}
+try{const pts=[0,.25,.5,.75,1].map(f=>at(L*f));const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[1].toFixed(3))+'&longitude='+pts.map(p=>p[0].toFixed(3))+'&hourly=precipitation,precipitation_probability,visibility,weather_code&forecast_days=2&timezone=Asia%2FBangkok');const j=await r.json();P('meteo '+r.status+' n='+j.length+' '+JSON.stringify(j[2].hourly).slice(0,300))}catch(e){P('meteo '+e)}
+P('POI done')})();
 P('model loading');
 try{const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5');
 const imgs=pick.map(d=>[d.title,d.imgurl||d.image||d.thumbnail||d.vdourl]).filter(x=>x[1]);P('imgs '+imgs.map(x=>x[1]).slice(0,3).join(' ').replace(/key=[^&]+/g,'key=*'));
