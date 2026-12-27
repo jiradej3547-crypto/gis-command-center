@@ -70,7 +70,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
 #find{margin-top:10px;height:min(82vh,640px)}#find[open]{display:flex;flex-direction:column}#hits{flex:1;overflow:auto}
 #hits button{display:block;width:100%;text-align:start;padding:10px 4px;border-bottom:1px solid var(--line);min-height:48px}#hits small{display:block;color:var(--soft)}
 .quick button{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;color:var(--link);font-weight:500}
-#cam{padding:0;overflow:hidden;width:min(96vw,560px)}#cam .b{padding:14px 16px 18px}#view{position:relative;background:#000;aspect-ratio:16/9}#view video,#view canvas{position:absolute;inset:0;width:100%;height:100%}#camA{display:flex;flex-wrap:wrap}#camA .btn{flex:1 1 auto}#camA #count{flex:2 1 150px}#box{touch-action:none;cursor:grab}#live{position:absolute;right:8px;top:8px;background:#000a;color:#fff;border-radius:6px;padding:1px 8px;font-size:13px}#live:empty{display:none}#view p{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:20px;text-align:center}
+#cam{padding:0;overflow:hidden;width:min(96vw,560px)}#cam .b{padding:14px 16px 18px}#view{position:relative;background:#000;aspect-ratio:16/9}#view video,#view canvas{position:absolute;inset:0;width:100%;height:100%}#camA{display:flex;flex-wrap:wrap}#camA .btn{flex:1 1 auto}#camA #count{flex:2 1 150px}#box{touch-action:none;cursor:grab}#live{position:absolute;right:8px;top:8px;background:#000a;color:#fff;border-radius:6px;padding:1px 8px;font-size:13px}#live:empty{display:none}#big{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center}#tally{position:absolute;left:8px;top:8px;background:#000a;color:#fff;border-radius:8px;padding:2px 10px;font-weight:600}#view:not(.full) #tally{display:none}#view video,#view canvas{object-fit:contain}#view.full{position:fixed;inset:0;z-index:99;aspect-ratio:auto;width:100vw;height:100dvh}#view p{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:20px;text-align:center}
 .sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border-bottom:1px solid var(--line);text-align:start}.sw::after{content:"ปิด";color:var(--soft)}.sw[aria-pressed=true]::after{content:"เปิด";color:var(--link);font-weight:600}
 #toast{position:fixed;z-index:60;left:50%;top:180px;transform:translateX(-50%);background:#2b2d30;color:#fff;padding:10px 18px;border-radius:22px;width:max-content;max-width:90vw;text-align:center}
 @media(min-width:800px){.top{right:auto;width:420px}#sheet{left:10px;right:auto;width:400px;border-radius:20px;bottom:10px;height:min(var(--sheet),calc(100vh - 210px))}.fab{bottom:24px}#pick{right:auto;width:420px}}
@@ -114,7 +114,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
 
 <dialog id="find"><div class="vh"><h2 id="findT"></h2><button id="findX" aria-label="ปิด">×</button></div><input id="q" type="search" placeholder="พิมพ์ชื่อสถานที่" aria-label="ค้นหาสถานที่" autocomplete="off" enterkeyhint="search">
   <div class="quick"><button data-e="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>ตำแหน่งฉันตอนนี้</button><button data-e="pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12.500A7 7 0 0 0 5 9.500C5 15 12 22 12 22z"/><circle cx="12" cy="9.500" r="2"/></svg>ปักหมุดบนแผนที่</button></div><div id="hits"></div></dialog>
-<dialog id="cam"><div id="view"><video id="vid" muted playsinline autoplay></video><canvas id="box"></canvas><p id="vmsg"></p><span id="live"></span></div><div class="b"><h3 id="camT"></h3><p id="camD" class="soft sm"></p><div id="camC" aria-live="polite" style="margin-top:8px"></div><p class="soft sm">ลากเส้นเหลืองให้ขวางเลนที่จะไป ลูกศรคือทิศที่นับ</p><div class="acts" id="camA"><button class="btn" id="camX">ปิด</button><button class="btn" id="alt" hidden>อีกฝั่ง</button><button class="btn" id="flip">สลับฝั่ง</button><button class="btn main" id="count">เริ่มนับรถ</button></div></div></dialog>
+<dialog id="cam"><div id="view"><video id="vid" muted playsinline autoplay></video><canvas id="box"></canvas><p id="vmsg"></p><span id="live"></span><span id="tally" hidden></span><button id="big" aria-label="ขยายเต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="b"><h3 id="camT"></h3><p id="camD" class="soft sm"></p><div id="camC" aria-live="polite" style="margin-top:8px"></div><p class="soft sm">ลากเส้นเหลืองให้ขวางเลนที่จะไป ลูกศรคือทิศที่นับ</p><div class="acts" id="camA"><button class="btn" id="camX">ปิด</button><button class="btn" id="alt" hidden>อีกฝั่ง</button><button class="btn" id="flip">สลับฝั่ง</button><button class="btn main" id="count">เริ่มนับรถ</button></div></div></dialog>
 <dialog id="layers"><div class="vh"><h2>แผนที่</h2><button id="layX" aria-label="ปิด">×</button></div><button class="sw" id="s-traffic">สีจราจรของทุกถนน</button><button class="sw" id="s-night">โหมดกลางคืน</button><h3 style="margin-top:16px">รถติดและเส้นทางจาก TomTom</h3><p class="soft sm" id="ttS"></p><input id="ttK" autocomplete="off" aria-label="คีย์ TomTom" placeholder="วางคีย์ TomTom"><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://developer.tomtom.com/user/register">ขอคีย์ฟรี</a><button class="btn main" id="ttB">บันทึกคีย์</button></div><button class="mini" id="rekey" style="margin-top:14px">เปลี่ยนคีย์ Longdo</button></dialog>
 <dialog id="setup"><form method="dialog" id="kform"><h2>คีย์ Longdo Map</h2><p id="kmsg">คีย์ใหม่จะเก็บไว้ในเครื่องนี้เท่านั้น</p><p class="soft sm">ใน Longdo Console ช่อง Authorized Domains ต้องมี <b id="host"></b></p><input id="key2" autocomplete="off" aria-label="คีย์"><button class="btn main wide">บันทึกและเปิดแผนที่</button></form></dialog>
 <div id="toast" role="status" hidden></div>
@@ -173,7 +173,7 @@ let line = [], cum = [], total = 0, secs = 0, steps = [], segs = [], cams = [], 
 const snapMemo = new Map();
 function setLine(l) { line = l; snapMemo.clear(); cum = l.length ? [0] : []; for (let i = 1; i < l.length; i++) cum.push(cum[i-1] + km(l[i-1], l[i])); }
 const len = () => cum[cum.length - 1] || 0;
-function at(s) { let i = 1, hi = cum.length - 1; while (i < hi) { const m = (i + hi) >> 1; if (cum[m] < s) i = m + 1; else hi = m; } const t = Math.max(0, Math.min(1, (s - cum[i-1]) / (cum[i] - cum[i-1] || 1))), a = line[i-1], b = line[i]; return [a[0] + t * (b[0]-a[0]), a[1] + t * (b[1]-a[1])]; }
+function at(s) { if (line.length < 2) return here(); let i = 1, hi = cum.length - 1; while (i < hi) { const m = (i + hi) >> 1; if (cum[m] < s) i = m + 1; else hi = m; } const t = Math.max(0, Math.min(1, (s - cum[i-1]) / (cum[i] - cum[i-1] || 1))), a = line[i-1], b = line[i]; return [a[0] + t * (b[0]-a[0]), a[1] + t * (b[1]-a[1])]; }
 const slice = (a, b) => [at(a), ...line.filter((_, i) => cum[i] > a && cum[i] < b), at(b)];
 function snap2(p) {   // จุดบนเส้นทางที่ใกล้ p ที่สุด: s = ระยะจากต้นทาง, off = ห่างถนนกี่ กม.
   if (line.length < 2) return null; const kx = Math.cos(p[1] * Math.PI / 180); let best = { off: 1e9, s: 0 };
@@ -343,22 +343,34 @@ let cur = null;
 function stopVideo(v) { v.hls?.destroy(); v.hls = null; v.removeAttribute('src'); v.load(); }
 // โหลดท่อนวิดีโอล่วงหน้าหลายท่อนพร้อมกัน และจำท่อนที่กล้องลบไปแล้วไว้ จะได้ตามทันแม้เน็ตช้า
 function relay() {
-  const got = new Map; let hist = [];
-  const pull = u => { if (got.has(u)) return; got.set(u, (async () => { for (let n = 0; ; n++) try { const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(r.status); return await r.arrayBuffer(); } catch (e) { if (n > 1) throw e; await sleep(400); } })()); got.get(u).catch(() => {}); };
-  const merge = (txt, url) => {
-    const L = txt.split(/\r?\n/), top = [], now = []; let seq = +(txt.match(/MEDIA-SEQUENCE:(\d+)/) || [0, 0])[1], tags = [], seen = false;
-    for (const x of L) { if (!x.trim()) continue; if (x[0] !== '#') { now.push({ q: seq++, tags, u: new URL(x.trim(), url).href }); tags = []; } else if (/^#EXT(INF|-X-DISCONTINUITY$|-X-PROGRAM|-X-BYTERANGE|-X-KEY)/.test(x)) { seen = true; tags.push(x); } else if (!seen && !/MEDIA-SEQUENCE/.test(x)) top.push(x); }
-    if (/BYTERANGE|ENDLIST/.test(txt) || !now.length) return txt;
-    const last = hist[hist.length - 1]; if (last && (now[0].q > last.q + 1 || now[now.length - 1].q < last.q)) hist = []; hist = [...hist.filter(h => h.q < now[0].q), ...now].slice(-14);
-    now.forEach(o => pull(o.u)); for (const u of got.keys()) if (!hist.some(h => h.u === u)) got.delete(u);
-    return [...top, '#EXT-X-MEDIA-SEQUENCE:' + hist[0].q, ...hist.flatMap(h => [...h.tags, h.u])].join('\n') + '\n';
+  const got = new Map; let hist = [], disc0 = 0;
+  const pull = u => { if (got.has(u)) return got.get(u); const o = { bad: false }; o.p = (async () => { for (let n = 0; ; n++) try { const r = await fetch(u, { signal: AbortSignal.timeout(30000) }); if (r.status === 404) n = 9; if (!r.ok) throw new Error(r.status); return await r.arrayBuffer(); } catch (e) { if (n > 1) { o.bad = true; throw e; } await sleep(400); } })(); o.p.catch(() => {}); got.set(u, o); return o; };
+  const secsOf = h => +(h.tags.join().match(/EXTINF:([\d.]+)/) || [0, 2])[1], cuts = l => l.reduce((n, h) => n + h.tags.filter(t => t === '#EXT-X-DISCONTINUITY').length, 0);
+  const guess = (h, q) => /_\d+\.ts$/.test(h.u) ? { q, tags: [...h.tags], u: h.u.replace(/_\d+\.ts$/, `_${q}.ts`), extra: true } : null;
+  // เซิร์ฟเวอร์อัปเดตรายการทุกราว 11 วิ แต่บางกล้องลงแค่ 6 วิล่าสุด จึงเติมท่อนที่ตกหล่นตามเลขลำดับ
+  const merge = async (txt, url) => {
+    const L = txt.split(/\r?\n/), top = [], now = []; let seq = +(txt.match(/MEDIA-SEQUENCE:(\d+)/) || [0, 0])[1], tags = [], seen = false; const d0 = +(txt.match(/DISCONTINUITY-SEQUENCE:(\d+)/) || [0, 0])[1];
+    for (const x of L) { if (!x.trim()) continue; if (x[0] !== '#') { now.push({ q: seq++, tags, u: new URL(x.trim(), url).href }); tags = []; } else if (/^#EXT(INF|-X-DISCONTINUITY$|-X-PROGRAM|-X-BYTERANGE|-X-KEY)/.test(x)) { seen = true; tags.push(x); } else if (!seen && !/MEDIA-SEQUENCE|DISCONTINUITY-SEQUENCE/.test(x)) top.push(x); }
+    if (/BYTERANGE|ENDLIST/.test(txt) || !now.length) return txt; now.forEach(o => pull(o.u));
+    const last = hist[hist.length - 1], fill = []; let from = now[0].q;
+    if (last && now[now.length - 1].q >= last.q && now[0].q - last.q < 15) from = last.q + 1;
+    else { hist = []; const have = now.reduce((n, h) => n + secsOf(h), 0), one = have / now.length; from = Math.max(0, now[0].q - Math.min(8, Math.max(0, Math.ceil((20 - have) / one)))); }
+    for (let q = from; q < now[0].q; q++) { const g = guess(now[0], q); if (g) { pull(g.u); fill.push(g); } }
+    if (fill.length) { await Promise.race([Promise.allSettled(fill.map(f => got.get(f.u).p)), sleep(1500)]); if (!hist.length) while (fill.some(f => got.get(f.u)?.bad)) fill.shift(); }
+    const known = new Set(hist.map(h => h.q)), add = [...fill.filter(f => !got.get(f.u)?.bad), ...now].filter(h => !known.has(h.q)); if (!hist.length) disc0 = d0 - cuts(fill.filter(f => !got.get(f.u)?.bad));
+    hist.push(...add); while (hist.length > 20) disc0 += cuts([hist.shift()]);
+    for (const u of got.keys()) if (!hist.some(h => h.u === u)) got.delete(u);
+    // ท่อนที่ขอไม่ได้ ให้เลขลำดับยังต่อกันโดยใช้ลำดับของเราเอง
+    if (!last || !hist.includes(last)) base = hist[0].n ?? 0; let n = hist[0].n ?? base; hist.forEach(h => h.n = n++);
+    return [...top, '#EXT-X-MEDIA-SEQUENCE:' + hist[0].n, '#EXT-X-DISCONTINUITY-SEQUENCE:' + Math.max(0, disc0), ...hist.flatMap(h => [...h.tags, h.u])].join('\n') + '\n';
   };
+  let base = 0;
   const Base = Hls.DefaultConfig.loader;
   return {
-    pLoader: class extends Base { load(c, cfg, cb) { const ok = cb.onSuccess; super.load(c, cfg, { ...cb, onSuccess: (r, st, cx, nd) => { try { if (/#EXTINF/.test(r.data)) r.data = merge(r.data, r.url || cx.url); } catch (e) { console.warn(e); } ok(r, st, cx, nd); } }); } },
+    pLoader: class extends Base { load(c, cfg, cb) { const ok = cb.onSuccess; super.load(c, cfg, { ...cb, onSuccess: async (r, st, cx, nd) => { try { if (/#EXTINF/.test(r.data)) r.data = await merge(r.data, r.url || cx.url); } catch (e) { console.warn(e); } ok(r, st, cx, nd); } }); } },
     fLoader: class extends Base {
       load(c, cfg, cb) { const w = got.get(c.url); if (!w) return super.load(c, cfg, cb); this.off = false; this.context = c; const st = this.stats; st.loading.start = performance.now();
-        w.then(d => { if (this.off) return; const b = d.slice(0), t = performance.now(); st.loading.first = st.loading.end = Math.max(t, st.loading.start + 1); st.loaded = st.total = b.byteLength; cb.onSuccess({ url: c.url, data: b, code: 200 }, st, c, null); }, () => { got.delete(c.url); if (!this.off) super.load(c, cfg, cb); }); }
+        w.p.then(d => { if (this.off) return; const b = d.slice(0), t = performance.now(); st.loading.first = st.loading.end = Math.max(t, st.loading.start + 1); st.loaded = st.total = b.byteLength; cb.onSuccess({ url: c.url, data: b, code: 200 }, st, c, null); }, () => { got.delete(c.url); if (!this.off) super.load(c, cfg, cb); }); }
       abort() { this.off = true; super.abort(); } destroy() { this.off = true; super.destroy(); }
     }
   };
@@ -368,8 +380,8 @@ async function play(v, url) {
   if (!window.Hls) try { await script('https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'); } catch {}
   await new Promise((ok, no) => {
     const t = setTimeout(() => no(new Error('กล้องไม่ตอบ')), 15000), good = () => { clearTimeout(t); ok(); }, bad = () => { clearTimeout(t); no(new Error('เปิดภาพไม่ได้')); };
-    v.onloadeddata = async () => { for (let i = 0; i < 28 && ahead(v) < 5.5; i++) await sleep(250); good(); }; v.onerror = bad;
-    if (window.Hls?.isSupported()) { v.hls = new Hls({ ...relay(), maxBufferLength: 90, liveSyncDurationCount: 3, backBufferLength: 15, manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 10, fragLoadingMaxRetry: 10, levelLoadingRetryDelay: 500, fragLoadingRetryDelay: 500 }); v.hls.on(Hls.Events.ERROR, (_, d) => { if (!d.fatal) return; if (!v.readyState) return bad(); d.type === Hls.ErrorTypes.MEDIA_ERROR ? v.hls.recoverMediaError() : v.hls.startLoad(); }); v.hls.loadSource(url); v.hls.attachMedia(v); }
+    v.onloadeddata = async () => { for (let i = 0; i < 28 && ahead(v) < 8; i++) await sleep(250); good(); }; v.onerror = bad;
+    if (window.Hls?.isSupported()) { v.hls = new Hls({ ...relay(), maxBufferLength: 90, liveSyncDuration: 17, backBufferLength: 15, manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 10, fragLoadingMaxRetry: 10, levelLoadingRetryDelay: 500, fragLoadingRetryDelay: 500 }); v.hls.on(Hls.Events.ERROR, (_, d) => { if (!d.fatal) return; if (!v.readyState) return bad(); d.type === Hls.ErrorTypes.MEDIA_ERROR ? v.hls.recoverMediaError() : v.hls.startLoad(); }); v.hls.loadSource(url); v.hls.attachMedia(v); }
     else { v.crossOrigin = 'anonymous'; v.src = url; }
     v.play().catch(() => {});
   });
@@ -395,7 +407,7 @@ async function checkCams() {
   const id = ++health, l = camList().map(o => o.c), get = () => Promise.all(l.map(c => tailOf(c.url).catch(() => null))); if (!l.length) return;
   const a = await get(); await sleep(26000); if (id !== health) return; const b = await get(); l.forEach((c, i) => c.dead = !b[i] ? 'เปิดไม่ได้' : a[i] === b[i] ? 'ภาพค้าง' : ''); draw();
 }
-$('camX').onclick = () => $('cam').close(); $('cam').onclose = () => { cur = null; counting = 0; clearInterval($('vid').guard); $('vid').guard = null; stopVideo($('vid')); };
+$('camX').onclick = () => $('cam').close(); $('cam').onclose = () => { shrink(); $('tally').hidden = true; cur = null; counting = 0; clearInterval($('vid').guard); $('vid').guard = null; stopVideo($('vid')); };
 /* ---------- นับรถที่วิ่งข้ามเส้น ---------- */
 // เส้นเก็บเป็นสัดส่วนของภาพ [x1,y1,x2,y2] dir 1 = วิ่งออกจากกล้อง (ฝั่งเรา) -1 = วิ่งเข้าหากล้อง
 const lineOf = c => mem.get('ln.' + c.id, { l: [.03, .56, .97, .56], dir: 1 });
@@ -466,7 +478,11 @@ function drawLine() {
   g.fillStyle = '#ffcf33'; for (const [x, y] of [[p[0], p[1]], [p[2], p[3]]]) { g.beginPath(); g.arc(x, y, 10 * u, 0, 7); g.fill(); }
   const mx = (p[0] + p[2]) / 2, my = (p[1] + p[3]) / 2, a = -dir * 34 * u; g.beginPath(); g.moveTo(mx, my); g.lineTo(mx, my + a); g.stroke(); g.beginPath(); g.moveTo(mx, my + a * 1.35); g.lineTo(mx - 11 * u, my + a * .8); g.lineTo(mx + 11 * u, my + a * .8); g.fill();
 }
-{ let grab = null; const b = $('box'), at2 = e => { const q = b.getBoundingClientRect(); return [Math.min(.99, Math.max(.01, (e.clientX - q.left) / q.width)), Math.min(.97, Math.max(.05, (e.clientY - q.top) / q.height))]; };
+const shrink = () => { $('view').classList.remove('full'); $('big').setAttribute('aria-label', 'ขยายเต็มจอ'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); try { screen.orientation.unlock(); } catch {} };
+$('big').onclick = async () => { if ($('view').classList.contains('full')) return shrink(); $('view').classList.add('full'); $('big').setAttribute('aria-label', 'ย่อกลับ'); try { await $('view').requestFullscreen(); await screen.orientation.lock('landscape'); } catch {} };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && $('view').classList.contains('full')) shrink(); });
+$('cam').addEventListener('cancel', e => { if ($('view').classList.contains('full')) { e.preventDefault(); shrink(); } });
+{ let grab = null; const b = $('box'), at2 = e => { let q = b.getBoundingClientRect(); const k = Math.min(q.width / b.width, q.height / b.height), w = b.width * k, h = b.height * k; q = { left: q.left + (q.width - w) / 2, top: q.top + (q.height - h) / 2, width: w, height: h }; return [Math.min(.99, Math.max(.01, (e.clientX - q.left) / q.width)), Math.min(.97, Math.max(.05, (e.clientY - q.top) / q.height))]; };
   b.onpointerdown = e => { if (!cur) return; const [x, y] = at2(e), { l } = lineOf(cur), d = [Math.hypot(x - l[0], y - l[1]), Math.hypot(x - l[2], y - l[3])]; grab = { i: Math.min(...d) < .12 ? (d[0] < d[1] ? 0 : 1) : 2, x, y, l }; b.setPointerCapture(e.pointerId); };
   b.onpointermove = e => { if (!grab || !cur) return; const [x, y] = at2(e), o = lineOf(cur), n = [...grab.l]; if (grab.i < 2) { n[grab.i * 2] = x; n[grab.i * 2 + 1] = y; } else { n[1] += y - grab.y; n[3] += y - grab.y; } mem.set('ln.' + cur.id, { ...o, l: n.map(v => Math.min(.99, Math.max(.01, v))) }); drawLine(); };
   b.onpointerup = b.onpointercancel = () => grab = null; }
@@ -475,7 +491,7 @@ $('count').onclick = async () => {
   const c = cur; if (counting) { counting = 0; return; } const id = counting = Date.now(); $('count').textContent = det ? 'หยุด' : 'กำลังโหลด AI';
   try {
     await getModel(); if (counting !== id) return; $('count').textContent = 'หยุด'; let until = 0;
-    c.res = await countLine($('vid'), c, 60, (b, h, C) => { shown = b; if (h.length) { flash = h; until = Date.now() + 500; } else if (Date.now() > until) flash = []; drawLine(); $('camC').innerHTML = `<b style="font-size:22px">${C.n} คัน</b> ข้ามเส้นใน ${Math.round(C.sec)} วินาที${C.sec > 8 ? ` · ราว ${Math.round(C.rate)} คัน/นาที` : ''}`; if (C.sec > 8) c.part = { n: Math.round(C.rate), seen: C.n, sec: Math.round(C.sec), stuck: C.stuck, t: Date.now() }; }, () => counting === id && cur === c);
+    c.res = await countLine($('vid'), c, 60, (b, h, C) => { shown = b; if (h.length) { flash = h; until = Date.now() + 500; } else if (Date.now() > until) flash = []; drawLine(); $('tally').hidden = false; $('tally').textContent = `${C.n} คัน${C.sec > 8 ? ` · ${Math.round(C.rate)}/นาที` : ''}`; $('camC').innerHTML = `<b style="font-size:22px">${C.n} คัน</b> ข้ามเส้นใน ${Math.round(C.sec)} วินาที${C.sec > 8 ? ` · ราว ${Math.round(C.rate)} คัน/นาที` : ''}`; if (C.sec > 8) c.part = { n: Math.round(C.rate), seen: C.n, sec: Math.round(C.sec), stuck: C.stuck, t: Date.now() }; }, () => counting === id && cur === c);
   } catch (e) { console.error(e); if (!c.part && cur === c) $('camC').innerHTML = '<p class="soft">นับไม่ได้ ภาพขาดช่วงหรือโหลด AI ไม่สำเร็จ ลองใหม่</p>'; if (c.part) c.res = c.part; }
   c.part = null; shown = flash = []; if (counting === id) counting = 0; if (cur === c) { drawLine(); if (c.res) $('camC').innerHTML = result(c); $('count').textContent = 'นับอีกครั้ง'; } draw(); drawPins();
 };
@@ -507,6 +523,7 @@ const BRAND = /ปตท|ป\.ต\.ท|ptt|บางจาก|bangchak|shell|เ
 const nice = n => /ปตท|ป\.ต\.ท|ptt/i.test(n) ? 'ปตท.' : /บางจาก|bangchak/i.test(n) ? 'บางจาก' : /shell|เชลล์/i.test(n) ? 'เชลล์' : /^p ?t\b|พีที/i.test(n) ? 'พีที' : /caltex|คาลเท็กซ์/i.test(n) ? 'คาลเท็กซ์' : /esso|เอสโซ่/i.test(n) ? 'เอสโซ่' : /susco/i.test(n) ? 'ซัสโก้' : n;
 function ours(p, s) { const a = at(Math.max(0, s - .06)), b = at(Math.min(len(), s + .06)); return (b[0]-a[0]) * (p[1]-a[1]) - (b[1]-a[1]) * (p[0]-a[0]) > 0; }   // อยู่ซ้ายมือของทางที่วิ่ง
 async function loadPoi() {
+  if (line.length < 2) return;
   const k = [line[0], at(len() / 3), at(len() * 2 / 3), line[line.length - 1]].map((p, i) => i ? p.map(v => v.toFixed(1)).join() : '').join('|') + Math.round(len() / 40); if (poiBusy || poiFor === k) return;
   const old = mem.get('poi', null); if (old && old.k === k && Date.now() - old.t < 6048e5) { poi = old.l; poiFor = k; draw(); return; }
   poiBusy = true; const el = {}, L = len(), N = Math.max(1, Math.ceil(L / 130)), F = [['node','barrier','toll_booth',60],['nwr','highway','rest_area',300],['nwr','highway','services',300],['nwr','amenity','fuel',200],['nwr','amenity','hospital',3500],['nwr','amenity','police',400],['nwr','amenity','charging_station',300],['node','highway','speed_camera',80]]; let ok = 0;
