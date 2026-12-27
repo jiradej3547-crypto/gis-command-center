@@ -43,6 +43,16 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 ol{padding-left:22px;margin:6px 0}
 .pin{padding:3px 9px;border:2px solid #fff;border-radius:14px;color:#fff;font:600 13px Sarabun,sans-serif;white-space:nowrap;box-shadow:0 1px 5px #0006;transform:translate(-50%,-50%);position:absolute}
 .me{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 8px #1a73e833;transform:translate(-50%,-50%);position:absolute}
+.me{transition:none}.car{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px}.car svg{width:40px;height:40px;stroke:none;filter:drop-shadow(0 2px 4px #0008)}
+.stop{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.stop i{width:14px;height:14px;border-radius:50%;border:4px solid var(--blue);flex:none}.stop.end i{border-color:var(--red)}.stop.via i{border-color:var(--soft)}
+.stop button.t{flex:1;text-align:start;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.stop .x{width:44px;height:44px;font-size:22px;color:var(--soft)}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.opt button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);font-weight:600}.opt [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;color:#fff;background:var(--soft)}.tag.l{background:#0b7a53}.tag.m{background:#a35c00}.tag.h{background:var(--red)}
+.dist{font-family:Kanit,sans-serif;font-weight:600;font-size:18px;color:var(--link);flex:none;min-width:74px}
+#aim{position:fixed;z-index:14;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-100%);pointer-events:none;color:var(--red)}#aim svg{width:44px;height:44px;fill:var(--red);stroke:#fff;stroke-width:1.2}
+#pick{position:fixed;z-index:40;left:0;right:0;bottom:0;background:var(--bg);padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:20px 20px 0 0;box-shadow:0 -2px 16px #0004}#pick div{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:10px}
+#cam{padding:0;overflow:hidden;width:min(96vw,560px)}#cam .b{padding:14px 16px 18px}#view{position:relative;background:#000;aspect-ratio:16/9}#view video,#view canvas{position:absolute;inset:0;width:100%;height:100%}#view p{position:absolute;inset:0;display:grid;place-items:center;color:#fff;margin:0;padding:20px;text-align:center}
+#cam .acts{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px}#cam .acts .mini,.full{justify-content:center;min-height:50px}
 dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,400px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0007}
 dialog input{width:100%;height:48px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:none;margin:8px 0 14px}
 #toast{position:fixed;z-index:50;left:50%;top:130px;transform:translateX(-50%);background:#111a2b;color:#fff;padding:10px 18px;border-radius:22px;max-width:90vw;text-align:center}
@@ -64,12 +74,14 @@ dialog input{width:100%;height:48px;border:2px solid var(--line);border-radius:1
   <div id="tabs" role="tablist"></div>
   <div id="panes">
     <div id="p-route">
-      <h2 id="rtitle">ชลบุรี ไป สุโขทัย</h2>
-      <div class="sum"><div><span>ใช้เวลา</span><div class="num" id="rtime">กำลังคำนวณ</div></div><div><span>ระยะทาง</span><div class="num" id="rdist">–</div></div><div><span>ถึงราว</span><div class="num" id="reta">–</div></div></div>
+      <div class="sum" style="margin-top:0"><div><span id="ltime">ใช้เวลา</span><div class="num" id="rtime">กำลังคำนวณ</div></div><div><span id="ldist">ระยะทาง</span><div class="num" id="rdist">–</div></div><div><span>ถึงราว</span><div class="num" id="reta">–</div></div></div>
       <a class="go" id="nav" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg>นำทางด้วย Google Maps</a>
-      <div class="seg" id="from"><button data-v="cb">เริ่มจากชลบุรี</button><button data-v="me">เริ่มจากตำแหน่งฉัน</button></div>
-      <div class="seg" id="via"><button data-v="kp">ผ่านกำแพงเพชร</button><button data-v="pl">ผ่านพิษณุโลก</button></div>
-      <button class="mini" id="reset" hidden>กลับไปปลายทางสุโขทัย</button>
+      <button class="go" id="ahead" style="background:var(--grn);margin-top:10px"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/></svg>เช็กรถข้างหน้าจากกล้อง</button>
+      <div id="aheadOut" aria-live="polite"></div>
+      <h3 style="margin-top:16px">เลือกเส้นทางเอง</h3>
+      <div id="stops"></div>
+      <div class="opt" id="preset"></div>
+      <div class="opt" id="mode"><button data-m="Traffic">เร็วที่สุด</button><button data-m="Distance">สั้นที่สุด</button><button id="toll">เลี่ยงทางเก็บเงิน</button></div>
       <p class="note">เวลาไม่รวมพัก คำนวณโดย Longdo Map <button class="mini" id="again">คำนวณใหม่</button></p>
     </div>
     <div id="p-alert" hidden>
@@ -79,12 +91,12 @@ dialog input{width:100%;height:48px;border:2px solid var(--line);border-radius:1
       <ol><li>ทล.32 กม.52+550 ทางเข้าวัดตาลเจ็ดช่อ เลี้ยวซ้ายเข้า อท.2034</li><li>14 กม. ถึงแยกวัดไชโยวรวิหาร ต่อ สห.4014</li><li>17 กม. เลี้ยวขวากลับ ทล.32 ที่ กม.81+100 ตลาดปากบาง</li></ol>
     </div>
     <div id="p-cam" hidden>
-      <h2>กล้องวงจรปิด</h2><p>แตะช่วงถนน แผนที่จะซูมไปให้ แล้วแตะไอคอนกล้องเพื่อดูภาพ</p>
-      <div id="spots"></div>
+      <h2>กล้องวงจรปิด</h2><div class="seg" id="camSort"><button data-v="route">บนเส้นทางข้างหน้า</button><button data-v="near">ใกล้ฉัน</button></div>
+      <p class="note" id="camNote"></p><div id="cams"></div>
       <p style="margin-top:12px"><a class="mini" href="https://www.onehelp24.com/cameras" target="_blank" rel="noopener">เปิดกล้องสำรอง OneHelp24</a></p>
     </div>
     <div id="p-fuel" hidden>
-      <h2>ปั๊มและที่ชาร์จ</h2><p class="note" id="fnote">เรียงตามทางจากใต้ขึ้นเหนือ เปิด 24 ชม. ตามข้อมูล Google</p>
+      <h2>ปั๊มและที่ชาร์จ</h2><p class="note" id="fnote">เปิด 24 ชม. ตามข้อมูล Google</p>
       <div id="fuels"></div>
       <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ปั๊มน้ำมัน">ปั๊มใกล้ฉัน</a><a class="mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานีชาร์จรถยนต์ไฟฟ้า">ที่ชาร์จใกล้ฉัน</a></p>
     </div>
@@ -105,6 +117,10 @@ dialog input{width:100%;height:48px;border:2px solid var(--line);border-radius:1
   <button id="fit" aria-label="ดูทั้งเส้นทาง"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="me" aria-label="ติดตามตำแหน่งฉัน"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 </div>
+<div id="aim" hidden><svg viewBox="0 0 24 24"><path d="M12 23s8-8.2 8-14A8 8 0 0 0 4 9c0 5.800 8 14 8 14z"/><circle cx="12" cy="9" r="3" fill="#fff"/></svg></div>
+<div id="pick" hidden><b id="pickT"></b><p class="note">เลื่อนแผนที่ให้หมุดอยู่ตรงจุดที่ต้องการ</p><div><button class="mini full" id="pickNo">ยกเลิก</button><button class="go" id="pickOk">ใช้จุดนี้</button></div></div>
+<dialog id="edit"><h2 id="editT"></h2><div class="opt" style="display:grid"><button data-e="me">ตำแหน่งฉันตอนนี้</button><button data-e="pin">ปักหมุดบนแผนที่</button><button data-e="find">ค้นหาชื่อสถานที่</button><button data-e="def" id="editDef"></button></div><button class="mini full" data-e="no" style="width:100%">ปิด</button></dialog>
+<dialog id="cam"><div id="view"><video id="vid" muted playsinline autoplay></video><canvas id="box"></canvas><p id="vmsg">กำลังเปิดกล้อง</p></div><div class="b"><h3 id="camT"></h3><p id="camD" class="note"></p><div id="camC" aria-live="polite"></div><div class="acts"><button class="go" id="count">นับรถจากภาพ</button><button class="mini" id="camX">ปิด</button></div></div></dialog>
 <div id="toast" role="status" hidden></div>
 <dialog id="setup"><form method="dialog" id="kform"><h2>คีย์ Longdo Map</h2><p id="kmsg">คีย์ใหม่จะเก็บไว้ในเครื่องนี้เท่านั้น</p><p class="note">ใน Longdo Console ช่อง Authorized Domains ต้องมี <b id="host"></b></p><label for="key">คีย์</label><input id="key" autocomplete="off"><button class="go">บันทึกและเปิดแผนที่</button></form></dialog>
 
@@ -112,15 +128,15 @@ dialog input{width:100%;height:48px;border:2px solid var(--line);border-radius:1
 const DEFAULT_KEY = 'eedfdffe4fb8980eec7bd8694aa5dc43';  // เปลี่ยนคีย์ตรงนี้ หรือกด "เปลี่ยนคีย์แผนที่" ในแท็บฉุกเฉิน
 
 /* ---------- ข้อมูล ---------- */
-const CHON = [100.9833,13.3619], SUKHO = [99.8264,17.0057], EAST = [100.7002,13.9501], NSN = [100.1200,15.6001];
-const VIA = { kp: [EAST, NSN, [99.4871,16.4872]], pl: [EAST, NSN, [100.2601,16.8264]] };
+const CHON = { name: 'ชลบุรี', p: [100.9833,13.3619] }, SUKHO = { name: 'สุโขทัย', p: [99.8264,17.0057] };
+const EAST = [100.7002,13.9501], NSN = [100.1200,15.6001];
+const PRESET = { kp: ['ผ่านกำแพงเพชร', [EAST, NSN, [99.4871,16.4872]]], pl: ['ผ่านพิษณุโลก', [EAST, NSN, [100.2601,16.8264]]] };
 const CHECKED = new Date('2026-12-27T11:58:00+07:00');   // เวลาที่ตรวจจุดระวัง
 const ALERTS = [
-  ['ทล.32 เหนืออ่างทอง ขาขึ้น', 'มีช่วงปิดถนนและงานก่อสร้าง รถสะสมก่อนถึงบ้านหุ่นเหล็ก', 100.4704, 14.619, 14],
-  ['วงแหวนตะวันตก (M9)', 'นนทบุรี–บางปะอินปิดหลายจุด ให้ใช้วงแหวนตะวันออก', 100.42, 14.07, 11],
-  ['M7 ก่อนถึงสุวรรณภูมิ', 'รถติดเป็นช่วง', 100.83, 13.68, 12]
+  ['ทล.32 เหนืออ่างทอง ขาขึ้น', 'มีช่วงปิดถนนและงานก่อสร้าง รถสะสมก่อนถึงบ้านหุ่นเหล็ก', 100.4704, 14.619],
+  ['วงแหวนตะวันตก (M9)', 'นนทบุรี–บางปะอินปิดหลายจุด ให้ใช้วงแหวนตะวันออก', 100.42, 14.07],
+  ['M7 ก่อนถึงสุวรรณภูมิ', 'รถติดเป็นช่วง', 100.83, 13.68]
 ];
-const SPOTS = [['ชลบุรี','ต้นทาง',100.985,13.37],['บางปะอิน','ต่างระดับ ทางเข้าสายเอเชีย',100.605,14.235],['อ่างทอง–ไชโย','จุดที่มักติด',100.46,14.65],['สิงห์บุรี','ทล.32',100.40,14.89],['นครสวรรค์','ทางแยก ทล.1 และ ทล.117',100.12,15.69],['กำแพงเพชร','ทล.1',99.53,16.45],['สุโขทัย','ปลายทาง',99.82,17.0]];
 const FUEL = [
   [100.6122,14.2665,'ปตท. บางปะอิน','ทล.32 อาหารเยอะ · ไม่ยืนยันฝั่ง'],
   [100.5202,14.5020,'ปตท. บางปะหัน','ทล.32 ฝั่งขาขึ้น'],
@@ -135,19 +151,49 @@ const ICON = {
   route:'<path d="M6 19V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V5"/><path d="m15 8 3-3 3 3"/>', alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v5M12 17.5v.1"/>',
   cam:'<rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/>', fuel:'<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 12h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
   sos:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', traffic:'<rect x="8" y="2" width="8" height="20" rx="3"/><path d="M12 7v.1M12 12v.1M12 17v.1"/>' };
+const CAR = '<svg viewBox="0 0 40 40"><rect x="11" y="4" width="18" height="32" rx="7" fill="#1a73e8" stroke="#fff" stroke-width="2"/><path d="M14 14q6-4 12 0l-1.500 5h-9z" fill="#dcebff"/><path d="M15.500 28h9l1 4q-5.500 2-11 0z" fill="#dcebff"/><path d="M13 7.500h3M24 7.500h3" stroke="#ffd200" stroke-width="2.500" stroke-linecap="round"/><path d="M9 13h2M29 13h2" stroke="#1a73e8" stroke-width="3" stroke-linecap="round"/></svg>';
 
 /* ---------- ตัวช่วย ---------- */
 const $ = id => document.getElementById(id);
 const svg = n => `<svg viewBox="0 0 24 24">${ICON[n]}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const plain = s => new DOMParser().parseFromString(String(s ?? ''), 'text/html').body.textContent.trim();
 const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('trip.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('trip.' + k, JSON.stringify(v)); } catch {} } };
 const pt = ([lon, lat]) => ({ lon, lat });
 const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[1]-a[1])*r/2)**2 + Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2; return 12742 * Math.asin(Math.sqrt(x)); };
+const far = d => d < 1 ? Math.max(10, Math.round(d * 100) * 10) + ' ม.' : (d < 10 ? d.toFixed(1) : Math.round(d)) + ' กม.';
+const clock = t => new Date(t).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tt; const toast = m => { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 3500); };
+const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
+let jn = 0; const jsonp = url => new Promise((ok, no) => { const f = 'jp' + ++jn; window[f] = d => { delete window[f]; ok(Array.isArray(d) ? d : Object.values(d || {})); }; script(url + (url.includes('?') ? '&' : '?') + 'callback=' + f).catch(no); setTimeout(no, 20000); });
 
-let map, ready = false, me = null, meMark = null, watch = null, follow = false, dest = null, night = false, calcTimer, places = [];
+let map, ready = false, me = null, head = 0, meMark = null, watch = null, follow = false, night = false, calcTimer, places = [], target = 'end';
+let start = CHON, end = SUKHO, vias = [], preset = mem.get('preset', 'kp'), mode = mem.get('mode', 'Traffic'), noToll = mem.get('noToll', false);
+let line = [], cum = [], total = 0, secs = 0, cams = [], events = [], camSort = 'route';
 const on = { traffic: true, cam: true, event: true, fuel: true, ...mem.get('layers', {}) };
-let from = 'cb', via = mem.get('via', 'kp');
+
+/* ---------- ระยะตามเส้นทาง ---------- */
+function setLine(l) { line = l; cum = [0]; for (let i = 1; i < l.length; i++) cum.push(cum[i-1] + km(l[i-1], l[i])); }
+// หาจุดบนเส้นทางที่ใกล้ p ที่สุด: s = ระยะจากต้นทาง, off = ห่างจากถนนกี่ กม.
+function snap2(p) {
+  if (line.length < 2) return null; const kx = Math.cos(p[1] * Math.PI / 180); let best = { off: 1e9, s: 0 };
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i-1], b = line[i], ax = (a[0]-p[0])*kx, ay = a[1]-p[1], dx = (b[0]-a[0])*kx, dy = b[1]-a[1], L = dx*dx + dy*dy;
+    const t = L ? Math.max(0, Math.min(1, -(ax*dx + ay*dy) / L)) : 0, d = Math.hypot(ax + t*dx, ay + t*dy) * 111.2;
+    if (d < best.off) best = { off: d, s: cum[i-1] + t * (cum[i] - cum[i-1]) };
+  }
+  return best;
+}
+const here = () => me || start.p;
+let mePos = null;   // ตำแหน่งฉันบนเส้นทาง
+function base() { mePos = snap2(here()); if (mePos && mePos.off > 3) mePos = null; }
+// ระยะจากฉันถึงจุดหนึ่ง: ตามถนนถ้าอยู่บนเส้นทาง ไม่งั้นเส้นตรง
+function reach(p, tol) {
+  const q = snap2(p);
+  if (q && mePos && q.off <= tol) return { d: q.s - mePos.s, road: true };
+  return { d: km(here(), p), road: false };
+}
 
 /* ---------- แผงด้านล่าง ---------- */
 const TABS = [['route','เส้นทาง'],['alert','ระวัง'],['cam','กล้อง'],['fuel','ปั๊ม'],['sos','ฉุกเฉิน']];
@@ -163,23 +209,36 @@ $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab(b.
   $('grip').onpointerup = $('grip').onpointercancel = () => { if (y0 === null) return; y0 = null; $('sheet').classList.remove('drag'); const h = $('sheet').offsetHeight / innerHeight * 100; if (moved) snapTo(SNAP.reduce((b, v, i) => Math.abs(v - h) < Math.abs(SNAP[b] - h) ? i : b, 0)); };
   $('grip').onclick = () => { if (!moved) snapTo((snap + 1) % 3); moved = false; }; }
 
-/* ---------- เนื้อหาในแผง ---------- */
-function drawAlerts() {
-  const h = (Date.now() - CHECKED) / 36e5;
-  $('alerts').innerHTML = `<div class="warn"><b>อุบัติเหตุและถนนปิดล่าสุดดูบนแผนที่</b><br>แตะไอคอนเหตุการณ์ หรือโทรถาม 1193</div>` +
-    (h > 24 ? '' : `<p class="note">รายการด้านล่างตรวจเมื่อ 27 ธ.ค. 11:58 น.${h > 2 ? ' ข้อมูลเก่าแล้ว ดูแผนที่สดแทน' : ''}</p>` + ALERTS.map((a, i) => `<div class="row"><div><b>${a[0]}</b><small>${a[1]}</small></div><button class="mini" data-a="${i}">ดูบนแผนที่</button></div>`).join(''));
-}
-$('alerts').onclick = e => { const b = e.target.closest('[data-a]'); if (b) { const a = ALERTS[b.dataset.a]; layer('traffic', true); layer('event', true); goto([a[2], a[3]], a[4]); } };
-$('spots').innerHTML = SPOTS.map((s, i) => `<div class="row"><div><b>${s[0]}</b><small>${s[1]}</small></div><button class="mini" data-s="${i}">ดูกล้องแถวนี้</button></div>`).join('');
-$('spots').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { const s = SPOTS[b.dataset.s]; layer('cam', true); goto([s[2], s[3]], 12); } };
+/* ---------- รายการในแผง ---------- */
 const gnav = (lon, lat) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`;
-function drawFuel() {
-  const l = FUEL.map(f => ({ f, d: me ? km(me, f) : null })); if (me) l.sort((a, b) => a.d - b.d);
-  if (me) $('fnote').textContent = 'เรียงจากใกล้คุณที่สุด (ระยะเส้นตรง)';
-  $('fuels').innerHTML = l.map(({ f, d }) => `<div class="row"><div><b>${f[2]}</b><small>${d === null ? '' : d.toFixed(0) + ' กม. · '}${f[3]}</small></div><button class="mini" data-f="${f[0]},${f[1]}" aria-label="ดู ${f[2]} บนแผนที่">แผนที่</button><a class="mini" target="_blank" rel="noopener" href="${gnav(f[0], f[1])}">นำทาง</a></div>`).join('');
+const distCell = x => `<span class="dist">${x.d < -.05 && x.road ? 'ผ่านแล้ว' : far(Math.abs(x.d))}</span>`;
+function drawAlerts() {
+  const old = (Date.now() - CHECKED) / 36e5;
+  const live = events.map(v => ({ v, x: reach(v.p, 1.5) })).filter(({ x }) => x.road ? x.d > -.05 : x.d < 15).sort((a, b) => b.x.road - a.x.road || a.x.d - b.x.d).slice(0, 25);
+  $('alerts').innerHTML = `<h3>เหตุการณ์สดจาก Longdo</h3>` + (live.length ? live.map(({ v, x }, i) => `<div class="row">${distCell(x)}<div><b>${esc(v.title)}</b><small>${esc(v.text.slice(0, 140))}${v.when ? ' · ' + esc(v.when) : ''}</small></div><button class="mini" data-p="${v.p}">แผนที่</button></div>`).join('') : `<p class="note">${events.length ? 'ไม่มีรายงานบนเส้นทางหรือใกล้คุณ แต่ไม่ได้แปลว่าไม่มีเหตุ' : 'กำลังโหลด หรือโหลดไม่ได้'} โทรถาม 1193 ได้</p>`) +
+    (old > 24 ? '' : `<h3 style="margin-top:14px">ตรวจเมื่อ 27 ธ.ค. 11:58 น.</h3>${old > 2 ? '<p class="note">ข้อมูลเก่าแล้ว ดูแผนที่สดประกอบ</p>' : ''}` + ALERTS.map(a => `<div class="row">${distCell(reach([a[2], a[3]], 1.5))}<div><b>${a[0]}</b><small>${a[1]}</small></div><button class="mini" data-p="${a[2]},${a[3]}">แผนที่</button></div>`).join(''));
 }
-$('fuels').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { layer('fuel', true); goto(b.dataset.f.split(',').map(Number), 14); } };
+$('alerts').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { layer('traffic', true); layer('event', true); goto(b.dataset.p.split(',').map(Number), 14); } };
+function camList(kind) {
+  const l = cams.map(c => ({ c, x: reach(c.p, .3) }));
+  return kind === 'route' ? l.filter(o => o.x.road && o.x.d > -.05).sort((a, b) => a.x.d - b.x.d) : l.map(o => ({ c: o.c, x: { d: km(here(), o.c.p), road: false } })).sort((a, b) => a.x.d - b.x.d).slice(0, 30);
+}
+function level(n, stuck) { return stuck ? ['h', 'รถแทบไม่ขยับ'] : n >= 15 ? ['h', 'รถเยอะมาก'] : n >= 7 ? ['m', 'รถปานกลาง'] : ['l', 'รถน้อย']; }
+const result = c => c.res ? `<span class="tag ${level(c.res.n, c.res.stuck)[0]}">${level(c.res.n, c.res.stuck)[1]} · เห็น ${c.res.n} คัน</span> <span class="note">${clock(c.res.t)} น.</span>` : '';
+function drawCams() {
+  press('camSort', camSort, 'v'); const l = camList(camSort);
+  $('camNote').textContent = !cams.length ? 'กำลังโหลดรายชื่อกล้อง' : camSort === 'route' ? (l.length ? `มี ${l.length} กล้องข้างหน้า ระยะตามถนนจาก${me ? 'ตำแหน่งคุณ' : 'ต้นทาง'}` : 'ไม่พบกล้องบนเส้นทางข้างหน้า ลองดูแบบใกล้ฉัน') : `ระยะเส้นตรงจาก${me ? 'ตำแหน่งคุณ' : 'ต้นทาง กดปุ่มตำแหน่งเพื่อวัดจากตัวคุณ'}`;
+  $('cams').innerHTML = l.map(({ c, x }) => `<div class="row">${distCell(x)}<div><b>${esc(c.title)}</b><small>${esc(c.org)}</small>${result(c)}</div><button class="mini" data-c="${esc(c.id)}">ดูภาพ</button></div>`).join('');
+}
+$('camSort').onclick = e => { const v = e.target.dataset.v; if (v) { camSort = v; drawCams(); } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { const c = cams.find(c => c.id === b.dataset.c); if (c) openCam(c); } });
+function drawFuel() {
+  const l = FUEL.map(f => ({ f, x: reach([f[0], f[1]], 1) })).sort((a, b) => (a.x.d < -.05) - (b.x.d < -.05) || a.x.d - b.x.d);
+  $('fuels').innerHTML = l.map(({ f, x }) => `<div class="row">${distCell(x)}<div><b>${f[2]}</b><small>${f[3]}</small></div><button class="mini" data-p="${f[0]},${f[1]}" aria-label="ดู ${f[2]} บนแผนที่">แผนที่</button><a class="mini" target="_blank" rel="noopener" href="${gnav(f[0], f[1])}">ไป</a></div>`).join('');
+}
+$('fuels').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { layer('fuel', true); goto(b.dataset.p.split(',').map(Number), 14); } };
 $('tel').innerHTML = TEL.map(t => `<a href="tel:${t[0]}"><span class="num">${t[0]}</span>${t[1]}</a>`).join('');
+function redraw() { base(); drawAlerts(); drawCams(); drawFuel(); remain(); }
 
 /* ---------- ชั้นข้อมูล ---------- */
 const CHIPS = [['traffic','จราจร','traffic'],['cam','กล้อง','cam'],['event','อุบัติเหตุ','alert'],['fuel','ปั๊ม','fuel']];
@@ -194,62 +253,177 @@ function paint(k, v) {
   if (k === 'fuel') fuelPins.forEach(m => map.Overlays[v ? 'add' : 'remove'](m));
 }
 function layer(k, v) { if (on[k] === v) return; on[k] = v; mem.set('layers', on); $('c-' + k).setAttribute('aria-pressed', v); paint(k, v); }
-function goto(p, z) { setFollow(false); $('hits').hidden = true; snapTo(0); if (!ready) return toast('แผนที่กำลังโหลด'); map.zoom(z, false); const d = innerWidth < 800 ? 360 / 2 ** z / 256 * innerHeight * SNAP[snap] / 200 : 0; map.location({ lon: p[0], lat: p[1] - d }, true); }
+function goto(p, z) { setFollow(false); $('hits').hidden = true; snapTo(0); if (!ready) return toast('แผนที่กำลังโหลด'); map.zoom(z, false); map.location(pt(p), true); }
 const mark = (p, html, extra) => new longdo.Marker(pt(p), { icon: { html, offset: { x: 0, y: 0 } }, ...extra });
 
 /* ---------- เส้นทาง ---------- */
-function press(id, v) { $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
-function ends() { return { a: from === 'me' && me ? me : CHON, b: dest ? dest.p : SUKHO }; }
+function press(id, v, k) { $(id).querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === v)); }
+const std = () => end === SUKHO && !vias.length;   // ปลายทางเดิม ยังไม่ได้เพิ่มจุดผ่านเอง
+function drawStops() {
+  $('stops').innerHTML = `<div class="stop"><i></i><button class="t" data-s="start">${esc(start.name)}</button></div>` + vias.map((v, i) => `<div class="stop via"><i></i><button class="t" data-s="${i}">${esc(v.name)}</button><button class="x" data-x="${i}" aria-label="ลบจุดผ่าน ${esc(v.name)}">×</button></div>`).join('') + `<div class="stop end"><i></i><button class="t" data-s="end">${esc(end.name)}</button></div>`;
+  $('preset').innerHTML = (end === SUKHO ? Object.entries(PRESET).map(([k, [t]]) => `<button data-r="${k}" aria-pressed="${std() && preset === k}">${t}</button>`).join('') : '') + (vias.length < 4 ? '<button data-r="add">+ เพิ่มจุดผ่าน</button>' : '');
+  press('mode', mode, 'm'); $('toll').setAttribute('aria-pressed', noToll);
+}
+$('preset').onclick = e => { const v = e.target.dataset.r; if (!v) return; if (v === 'add') return edit('add'); vias = []; preset = v; mem.set('preset', v); route(); fit(); };
+$('mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'toll') mem.set('noToll', noToll = !noToll); else mem.set('mode', mode = b.dataset.m); route(); };
+$('stops').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { vias.splice(+b.dataset.x, 1); route(); fit(); } else edit(b.dataset.s); };
+function mids() { const a = start.p; return (std() ? PRESET[preset][1] : vias.map(v => v.p)).filter(p => !std() || p[1] > a[1] + .15); }   // ข้ามจุดที่ขับผ่านมาแล้ว
 function route() {
-  const { a, b } = ends(); press('from', from); press('via', via);
-  $('via').hidden = $('reset').hidden = false; if (dest) $('via').hidden = true; else $('reset').hidden = true;
-  $('rtitle').textContent = `${from === 'me' ? 'ตำแหน่งฉัน' : 'ชลบุรี'} ไป ${dest ? dest.name : 'สุโขทัย'}`;
-  $('nav').href = gnav(b[0], b[1]) + (from === 'me' ? '' : `&origin=${a[1]},${a[0]}`) + (!dest && via === 'pl' ? '&waypoints=16.8264,100.2601' : '');
-  $('rtime').textContent = 'กำลังคำนวณ'; $('rdist').textContent = $('reta').textContent = '–';
+  drawStops(); const m = mids(), a = start.p, b = end.p;
+  const w = std() ? (preset === 'pl' ? ['16.8264,100.2601'] : []) : vias.map(v => v.p[1] + ',' + v.p[0]);
+  $('nav').href = gnav(b[0], b[1]) + (start.me ? '' : `&origin=${a[1]},${a[0]}`) + (w.length ? '&waypoints=' + encodeURIComponent(w.join('|')) : '') + (noToll ? '&avoid=tolls' : '');
+  $('ltime').textContent = 'ใช้เวลา'; $('ldist').textContent = 'ระยะทาง'; $('rtime').textContent = 'กำลังคำนวณ'; $('rdist').textContent = $('reta').textContent = '–'; total = secs = 0; setLine([]); $('aheadOut').innerHTML = '';
   if (!ready) return;
-  const mid = dest ? [] : VIA[via].filter(p => p[1] > a[1] + .15);   // ข้ามจุดที่ขับผ่านมาแล้ว
-  map.Route.clear();
-  map.Route.add(mark(a, '<div class="pin" style="background:#0b47a8">เริ่ม</div>'));
-  mid.forEach(p => map.Route.add(mark(p, '<i></i>')));
-  map.Route.add(mark(b, '<div class="pin" style="background:#c81e2a">ถึง</div>'));
-  map.Route.search();
-  clearTimeout(calcTimer); calcTimer = setTimeout(() => { if ($('rtime').textContent === 'กำลังคำนวณ') noRoute(); }, 20000);
+  map.Route.clear(); try { map.Route.mode(longdo.RouteMode[mode]); map.Route.enableRoute(longdo.RouteType.Tollway, !noToll); } catch {}
+  map.Route.add(mark(a, start.me ? '<i></i>' : '<div class="pin" style="background:#0b47a8">เริ่ม</div>'));
+  m.forEach((p, i) => map.Route.add(mark(p, std() ? '<i></i>' : `<div class="pin" style="background:#56607a">ผ่าน ${i + 1}</div>`)));
+  map.Route.add(mark(b, '<div class="pin" style="background:#c81e2a">ถึง</div>')); map.Route.search();
+  clearTimeout(calcTimer); calcTimer = setTimeout(() => total || noRoute(), 20000);
 }
 function noRoute() { clearTimeout(calcTimer); $('rtime').textContent = 'คำนวณไม่ได้'; toast('ลองกดคำนวณใหม่ หรือใช้ Google Maps'); }
-function done() {
+let lineFor = 0;
+async function done() {
   const s = +map.Route.interval(), m = +map.Route.distance(); if (!s || !m) return;
-  clearTimeout(calcTimer); const min = Math.round(s / 60), h = Math.floor(min / 60);
-  $('rtime').textContent = (h ? h + ' ชม. ' : '') + min % 60 + ' นาที'; $('rdist').textContent = (m / 1000).toFixed(m < 1e4 ? 1 : 0) + ' กม.';
-  $('reta').textContent = new Date(Date.now() + s * 1000).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
+  clearTimeout(calcTimer); secs = s; total = m / 1000; remain(); const id = ++lineFor; let l = [];
+  try { const o = map.Route.exportRouteLine(); const a = o.location ? o.location() : o; l = [].concat(a).filter(q => q && isFinite(q.lon)).map(q => [q.lon, q.lat]); } catch {}
+  if (l.length < 10) try {   // แผนที่ไม่ให้แนวถนน ใช้แนวจาก OSRM แทน
+    const r = await (await fetch(`https://router.project-osrm.org/route/v1/driving/${[start.p, ...mids(), end.p].map(p => p.join()).join(';')}?overview=full&geometries=geojson`)).json(); l = r.routes[0].geometry.coordinates;
+  } catch {}
+  if (id !== lineFor) return; window.lineSrc = l.length; setLine(l); redraw();
+}
+function remain() {
+  if (!total) return; let k = total, s = secs; const go = mePos && start.me && cum.length > 1;
+  if (go) { const f = Math.max(0, 1 - mePos.s / cum[cum.length - 1]); k *= f; s *= f; }
+  const min = Math.round(s / 60), h = Math.floor(min / 60); $('ltime').textContent = go ? 'เหลือเวลา' : 'ใช้เวลา'; $('ldist').textContent = go ? 'เหลือระยะ' : 'ระยะทาง';
+  $('rtime').textContent = (h ? h + ' ชม. ' : '') + min % 60 + ' นาที'; $('rdist').textContent = far(k); $('reta').textContent = clock(Date.now() + s * 1000);
 }
 function fit() {
-  if (!ready) return; const { a, b } = ends(), p = [a, b, ...(dest ? [] : VIA[via])], x = p.map(q => q[0]), y = p.map(q => q[1]);
+  if (!ready) return; const p = [start.p, end.p, ...mids()], x = p.map(q => q[0]), y = p.map(q => q[1]);
   const w = Math.max(.02, Math.max(...x) - Math.min(...x)), t = Math.max(.02, Math.max(...y) - Math.min(...y)), wide = innerWidth >= 800;
   map.bound({ minLon: Math.min(...x) - w * (wide ? .9 : .15), maxLon: Math.max(...x) + w * .15, minLat: Math.min(...y) - (wide ? .1 : 1.35) * t, maxLat: Math.max(...y) + t * .4 });
 }
-$('from').onclick = async e => { const v = e.target.dataset.v; if (!v) return; if (v === 'me' && !me) { toast('กำลังหาตำแหน่ง'); if (!await locate()) return; } from = v; route(); fit(); };
-$('via').onclick = e => { const v = e.target.dataset.v; if (v) { via = v; mem.set('via', v); route(); fit(); } };
-$('reset').onclick = () => { dest = null; route(); fit(); };
-$('again').onclick = route; $('fit').onclick = () => { setFollow(false); fit(); };
+$('again').onclick = async () => { if (start.me && await locate()) start.p = me; route(); }; $('fit').onclick = () => { setFollow(false); fit(); };
+
+/* ---------- แก้ต้นทาง ปลายทาง จุดผ่าน ---------- */
+const NAMES = { start: 'ต้นทาง', end: 'ปลายทาง', add: 'จุดผ่าน' };
+function edit(t) { target = t; $('editT').textContent = 'เลือก' + (NAMES[t] || 'จุดผ่าน'); $('editDef').hidden = t !== 'start' && t !== 'end'; $('editDef').textContent = t === 'start' ? 'ตัวเมืองชลบุรี' : 'ตัวเมืองสุโขทัย'; $('edit').showModal(); }
+function put(o) { if (target === 'start') start = o; else if (target === 'end') end = o; else if (target === 'add') vias.push(o); else vias[+target] = o; target = 'end'; tab('route'); snapTo(1); route(); fit(); redraw(); }
+$('edit').onclick = async e => {
+  const v = e.target.dataset?.e; if (!v) return; $('edit').close();
+  if (v === 'me') { toast('กำลังหาตำแหน่ง'); if (await locate()) put({ name: 'ตำแหน่งฉัน', p: me, me: true }); }
+  if (v === 'def') put(target === 'start' ? CHON : SUKHO);
+  if (v === 'find') { $('q').placeholder = 'ค้นหา' + (NAMES[target] || 'จุดผ่าน'); $('q').focus(); }
+  if (v === 'pin') pick();
+};
+function pick() { if (!ready) return toast('แผนที่กำลังโหลด'); setFollow(false); $('pickT').textContent = 'ปักหมุด' + (NAMES[target] || 'จุดผ่าน'); $('aim').hidden = $('pick').hidden = false; snapTo(0); }
+const unpick = () => { $('aim').hidden = $('pick').hidden = true; };
+$('pickNo').onclick = () => { unpick(); target = 'end'; snapTo(1); };
+$('pickOk').onclick = () => { const c = map.location(); unpick(); put({ name: `หมุด ${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}`, p: [c.lon, c.lat] }); };
 
 /* ---------- ตำแหน่งฉัน ---------- */
+let offCount = 0, lastRoute = Date.now();
 function moved(c) {
-  me = [c.longitude, c.latitude]; $('pos').textContent = `${me[1].toFixed(5)}, ${me[0].toFixed(5)} แม่นยำราว ${Math.round(c.accuracy)} ม.`; drawFuel();
-  if (ready) { if (meMark) map.Overlays.remove(meMark); meMark = mark(me, '<div class="me"></div>'); map.Overlays.add(meMark); if (follow) map.location(pt(me), true); }
+  const p = [c.longitude, c.latitude];
+  if (Number.isFinite(c.heading) && c.speed > 1) head = c.heading; else if (me && km(me, p) > .02) head = Math.atan2((p[0]-me[0]) * Math.cos(p[1]*Math.PI/180), p[1]-me[1]) * 180 / Math.PI;
+  me = p; $('pos').textContent = `${me[1].toFixed(5)}, ${me[0].toFixed(5)} แม่นยำราว ${Math.round(c.accuracy)} ม.`;
+  if (ready) { if (meMark) map.Overlays.remove(meMark); meMark = mark(me, `<div class="car" style="transform:rotate(${Math.round(head)}deg)">${CAR}</div>`, { weight: longdo.OverlayWeight?.Top }); map.Overlays.add(meMark); if (follow) map.location(pt(me), true); }
+  redraw();
+  if (start.me && line.length) { const q = snap2(me); offCount = q.off > .5 ? offCount + 1 : 0; if (offCount > 2 && Date.now() - lastRoute > 6e4) { lastRoute = Date.now(); offCount = 0; start.p = me; toast('ออกนอกเส้นทาง คำนวณให้ใหม่'); route(); } }
 }
 const noGps = () => toast('ใช้ตำแหน่งไม่ได้ เปิด GPS และอนุญาตในเบราว์เซอร์');
-function locate() { return new Promise(r => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { moved(p.coords); r(true); }, () => { noGps(); r(false); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 15000 }) : (noGps(), r(false))); }
+function locate(quiet) { return new Promise(r => { const bad = () => { quiet || noGps(); r(false); }; navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { moved(p.coords); r(true); }, bad, { enableHighAccuracy: true, timeout: 12000, maximumAge: 15000 }) : bad(); }); }
 let lock; async function setFollow(v) {
   if (follow === v) return; follow = v; $('me').classList.toggle('on', v);
-  if (!v) { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; lock?.release?.(); lock = null; return; }
+  if (!v) { lock?.release?.(); lock = null; return; }
+  if (watch === null) watch = navigator.geolocation.watchPosition(p => moved(p.coords), noGps, { enableHighAccuracy: true, maximumAge: 3000 });
   try { lock = await navigator.wakeLock?.request('screen'); } catch {}
 }
 $('me').onclick = async () => {
-  if (follow) return setFollow(false);
-  if (!await locate()) return; if (ready) { map.zoom(14, false); map.location(pt(me), true); }
-  await setFollow(true); watch = navigator.geolocation.watchPosition(p => moved(p.coords), noGps, { enableHighAccuracy: true, maximumAge: 5000 }); toast('ติดตามตำแหน่งแล้ว แตะอีกครั้งเพื่อหยุด');
+  if (follow) { setFollow(false); return toast('หยุดเลื่อนแผนที่ตามรถ'); }
+  if (!await locate()) return; if (ready) { map.zoom(15, false); map.location(pt(me), true); } snapTo(0); setFollow(true); toast('แผนที่เลื่อนตามรถแล้ว แตะอีกครั้งเพื่อหยุด');
 };
 $('copy').onclick = async () => { if (!await locate()) return; const t = `ฉันอยู่ที่นี่ https://www.google.com/maps?q=${me[1]},${me[0]}`; try { await navigator.clipboard.writeText(t); toast('คัดลอกแล้ว วางในแชตได้เลย'); } catch { $('pos').textContent = t; } };
+
+/* ---------- ดูกล้องและนับรถ ---------- */
+let hls, cur = null, model;
+function stopVideo(v) { v.hls?.destroy(); v.hls = null; v.removeAttribute('src'); v.load(); }
+async function play(v, url) {
+  stopVideo(v);
+  if (!window.Hls) try { await script('https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'); } catch {}
+  await new Promise((ok, no) => {
+    const t = setTimeout(() => no(new Error('กล้องไม่ตอบ')), 15000), good = () => { clearTimeout(t); ok(); }, bad = () => { clearTimeout(t); no(new Error('เปิดภาพไม่ได้')); };
+    v.onloadeddata = good; v.onerror = bad;
+    if (window.Hls?.isSupported()) { v.hls = new Hls({ maxBufferLength: 8 }); v.hls.on(Hls.Events.ERROR, (_, d) => d.fatal && bad()); v.hls.loadSource(url); v.hls.attachMedia(v); }
+    else { v.crossOrigin = 'anonymous'; v.src = url; }
+    v.play().catch(() => {});
+  });
+}
+async function openCam(c) {
+  cur = c; $('camT').textContent = c.title; const x = reach(c.p, .3);
+  $('camD').textContent = (x.road ? (x.d < 0 ? 'ผ่านมาแล้ว ' : 'อีก ') + far(Math.abs(x.d)) + ' ตามถนน' : far(x.d) + ' เส้นตรง') + (me ? ' จากตำแหน่งคุณ' : ' จากต้นทาง') + ' · ' + c.org;
+  $('camC').innerHTML = result(c); $('box').getContext('2d').clearRect(0, 0, 9999, 9999); $('vmsg').hidden = false; $('vmsg').textContent = 'กำลังเปิดกล้อง'; $('count').disabled = true;
+  if (!$('cam').open) $('cam').showModal();
+  try { await play($('vid'), c.url); if (cur !== c) return; $('vmsg').hidden = true; $('count').disabled = false; }
+  catch { if (cur === c) $('vmsg').textContent = 'กล้องนี้เปิดไม่ได้ตอนนี้ ลองกล้องอื่น หรือกล้องสำรองในแท็บกล้อง'; }
+}
+$('camX').onclick = () => $('cam').close(); $('cam').onclose = () => { cur = null; stopVideo($('vid')); };
+async function getModel() {
+  if (model) return model;
+  if (!window.tf) await script('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+  if (!window.cocoSsd) await script('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+  return model = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
+}
+const VEH = { car: 1, truck: 1, bus: 1, motorcycle: 1 };
+const iou = (a, b) => { const w = Math.min(a[0]+a[2], b[0]+b[2]) - Math.max(a[0], b[0]), h = Math.min(a[1]+a[3], b[1]+b[3]) - Math.max(a[1], b[1]); if (w <= 0 || h <= 0) return 0; const i = w * h; return i / Math.min(a[2]*a[3], b[2]*b[3]); };
+// ตรวจทั้งภาพ แล้วซอยเป็นช่องย่อยเพื่อเห็นรถคันเล็กที่อยู่ไกล จากนั้นตัดคันที่ซ้ำ
+async function detect(src, W, H) {
+  const m = await getModel(), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), all = [];
+  const tiles = [[0, 0, W, H]]; for (const y of [0, .3, .5]) for (const x of [0, .25, .5]) tiles.push([x * W, y * H, W / 2, H / 2]);
+  for (const [x, y, w, h] of tiles) {
+    c.width = 512; c.height = Math.round(512 * h / w); g.drawImage(src, x, y, w, h, 0, 0, c.width, c.height); const k = w / 512;
+    for (const o of await m.detect(c, 40, .35)) { if (!VEH[o.class]) continue; const [bx, by, bw, bh] = o.bbox; if (bw * k > W * .6) continue; all.push({ s: o.score, b: [x + bx * k, y + by * k, bw * k, bh * k] }); }
+    await sleep(0);
+  }
+  return all.sort((a, b) => b.s - a.s).reduce((l, o) => l.some(q => iou(q.b, o.b) > .5) ? l : [...l, o], []).map(o => o.b);
+}
+async function countOn(v, cv) {
+  const W = v.videoWidth, H = v.videoHeight, a = document.createElement('canvas'), b = document.createElement('canvas'); [a, b].forEach(c => { c.width = W; c.height = H; });
+  a.getContext('2d').drawImage(v, 0, 0); await sleep(2000); b.getContext('2d').drawImage(v, 0, 0);   // สองภาพห่างกัน 2 วินาที ไว้ดูว่ารถขยับไหม
+  const p = await detect(a, W, H), q = await detect(b, W, H), same = q.filter(x => p.some(y => { const i = iou(x, y); return i > .85; })).length;
+  if (cv) { cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.drawImage(b, 0, 0); g.strokeStyle = '#ffd200'; g.lineWidth = Math.max(2, W / 320); q.forEach(r => g.strokeRect(...r)); }
+  return { n: Math.round((p.length + q.length) / 2), stuck: q.length >= 5 && same / q.length > .7, t: Date.now() };
+}
+$('count').onclick = async () => {
+  const c = cur; $('count').disabled = true; $('count').textContent = model ? 'กำลังนับ' : 'กำลังโหลด AI ครั้งแรก';
+  try { c.res = await countOn($('vid'), $('box')); if (cur === c) $('camC').innerHTML = result(c) + '<p class="note">กรอบเหลืองคือรถที่ AI เห็น ภาพหยุดไว้ตอนนับ เป็นค่าประมาณ อาจนับรถสองฝั่งรวมกัน</p>'; drawCams(); }
+  catch (e) { console.error(e); if (cur === c) $('camC').innerHTML = '<p class="note">นับไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่</p>'; }
+  $('count').disabled = false; $('count').textContent = 'นับรถอีกครั้ง';
+};
+$('ahead').onclick = async () => {
+  if (!line.length) return toast('รอคำนวณเส้นทางก่อน'); $('ahead').disabled = true; if (snap !== 2) snapTo(2);
+  const all = camList('route'), up = end.p[1] > here()[1], list = [];   // มุ่งหน้าเหนือ ให้เลือกกล้องที่ไม่ได้หันฝั่งเข้ากรุงเทพก่อน
+  for (const o of all) { const j = list.findIndex(q => Math.abs(q.x.d - o.x.d) < .5); if (j < 0) list.push(o); else if (up && /กรุงเทพ/.test(list[j].c.title) && !/กรุงเทพ/.test(o.c.title)) list[j] = o; }
+  const out = [], v = document.createElement('video'); v.muted = true; v.playsInline = true; let good = 0;
+  const show = m => $('aheadOut').innerHTML = out.join('') + (m ? `<p class="note">${m}</p>` : '');
+  if (!list.length) show('ไม่พบกล้องบนเส้นทางข้างหน้า');
+  for (const { c, x } of list.slice(0, 7)) {
+    if (good >= 3) break; show(`กำลังดูกล้องอีก ${far(x.d)} ข้างหน้า${model ? '' : ' และโหลด AI ครั้งแรก'}`);
+    let r; try { await play(v, c.url); c.res = await countOn(v); good++; r = result(c); } catch (e) { console.error(e); r = '<span class="note">กล้องนี้เปิดไม่ได้</span>'; }
+    out.push(`<div class="row">${distCell(x)}<div><b>${esc(c.title)}</b>${r}</div><button class="mini" data-c="${esc(c.id)}">ดูภาพ</button></div>`);
+  }
+  stopVideo(v); if (list.length) show(good ? 'ค่าประมาณจากภาพกล้อง อาจนับรถสองฝั่งรวมกัน ดูสีจราจรบนแผนที่ประกอบ' : 'เปิดกล้องข้างหน้าไม่ได้เลย ดูสีจราจรบนแผนที่แทน'); drawCams(); $('ahead').disabled = false;
+};
+
+/* ---------- ข้อมูลสด ---------- */
+async function loadCams() {
+  try { cams = (await jsonp('https://camera.longdo.com/feed/?command=json')).filter(d => d?.hls_url && +d.latitude && +d.longitude).map(d => ({ id: String(d.camid), title: plain(d.title), org: plain(d.organization), p: [+d.longitude, +d.latitude], url: d.hls_url })); } catch {}
+  redraw();
+}
+async function loadEvents() {
+  try { const n = Date.now(), T = s => Date.parse(String(s).replace(' ', 'T') + '+07:00');
+    events = (await jsonp('https://event.longdo.com/feed/json')).filter(d => +d?.latitude && !(T(d.stop) < n)).map(d => ({ title: plain(d.title), text: plain(d.description), p: [+d.longitude, +d.latitude], when: T(d.start) ? new Date(T(d.start)).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) : '' })); } catch {}
+  redraw();
+}
 
 /* ---------- ค้นหา ---------- */
 const KEY = mem.get('key', DEFAULT_KEY); let seq = 0, typing;
@@ -270,32 +444,35 @@ async function search() {
 }
 $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(search, 450); };
 $('find').onsubmit = e => { e.preventDefault(); clearTimeout(typing); search(); $('q').blur(); };
-$('hits').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const d = places[b.dataset.i]; dest = { name: d.name, p: [+d.lon, +d.lat] }; $('hits').hidden = true; $('q').value = ''; tab('route'); if (snap !== 1) snapTo(1); route(); fit(); };
+$('hits').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const d = places[b.dataset.i]; $('hits').hidden = true; $('q').value = ''; $('q').placeholder = 'ค้นหาสถานที่หรือปลายทาง'; put({ name: d.name, p: [+d.lon, +d.lat] }); };
 
 /* ---------- เริ่มแผนที่ ---------- */
 function setBase(n) { night = n; const L = longdo.Layers, l = n ? L.NIGHT || L.DARK : L.NORMAL; if (l) map.Layers.setBase(l); else toast('แผนที่นี้ไม่มีโหมดกลางคืน'); $('base').classList.toggle('on', n); }
 $('base').onclick = () => { if (ready) { setBase(!night); mem.set('night', night); } };
 function bind(names, f) { names.filter(Boolean).forEach(n => { try { map.Event.bind(n, f); } catch {} }); }
-function boot() {
+async function boot() {
   if (ready) return; ready = true;
   fuelPins = FUEL.map(f => mark([f[0], f[1]], `<div class="pin" style="background:#0b7a53">${f[2]}</div>`, { title: f[2], detail: `${f[3]}<br><a target="_blank" href="${gnav(f[0], f[1])}">นำทาง</a>`, visibleRange: { min: 9, max: 20 } }));
   Object.keys(on).forEach(k => on[k] && paint(k, true)); if (mem.get('night', false)) setBase(true);
-  bind(['guideComplete', 'pathComplete'], done); bind(['guideError'], noRoute);
+  bind(['guideComplete'], done); bind(['guideError'], noRoute);
+  bind(['overlayClick'], o => { const d = o?.data; if (d?.hls_url) { const c = cams.find(c => c.id === String(d.camid)) || { id: String(d.camid), title: plain(d.title), org: plain(d.organization), p: [+d.longitude, +d.latitude], url: d.hls_url }; openCam(c); return false; } if (innerWidth < 800) snapTo(0); return true; });
   try { map.Ui.Crosshair.visible(false); } catch {}
-  bind(['overlayClick', longdo.EventName?.OverlayClick], () => { if (innerWidth < 800) snapTo(0); });
-  route(); fit(); setInterval(() => { if (!document.hidden) route(); }, 6e5);
+  loadCams(); loadEvents(); route(); fit();
+  if (await locate(true)) { start = { name: 'ตำแหน่งฉัน', p: me, me: true }; route(); fit(); }   // เริ่มจากตำแหน่งฉันถ้าอนุญาต GPS
+  setInterval(() => { if (!document.hidden) loadEvents(); }, 3e5);
+  setInterval(() => { if (!document.hidden && !$('cam').open) { if (start.me && me) start.p = me; route(); } }, 9e5);
 }
 function init() {
   if (!window.longdo?.Map) return setup('โหลดแผนที่ไม่ได้ ตรวจอินเทอร์เน็ต คีย์ และโดเมนที่ลงทะเบียน');
   map = new longdo.Map({ placeholder: $('map'), location: { lon: 100.4, lat: 14.6 }, zoom: 7, lastView: false, language: 'th', ui: longdo.UiComponent?.None });
-  map.Event.bind(longdo.EventName?.Ready || 'ready', boot);
+  map.Event.bind('ready', boot);
 }
 function setup(m) { if (m) $('kmsg').textContent = m; $('host').textContent = location.hostname; if (!$('setup').open) $('setup').showModal(); }
 $('rekey').onclick = () => setup();
 $('kform').onsubmit = e => { e.preventDefault(); const k = $('key').value.trim(); if (k) mem.set('key', k); location.reload(); };
 
-tab('route'); drawAlerts(); drawFuel(); route();
-{ const s = document.createElement('script'); s.src = `https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`; s.onload = s.onerror = init; document.head.append(s); }
+tab('route'); redraw(); route();
+script(`https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`).then(init, init);
 </script>
 </body>
 </html>
