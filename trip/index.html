@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>แผนที่เดินทาง ชลบุรี–สุโขทัย</title>
+<title>แผนที่เดินทาง</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:light-dark(#fff,#1f2023);--ink:light-dark(#1f1f1f,#e8eaed);--soft:light-dark(#5b6066,#a9aeb4);--line:light-dark(#e4e6e9,#3a3c40);--fill:light-dark(#f1f3f5,#303236);--blue:#1967d2;--link:light-dark(#1967d2,#8ab4f8);--tint:light-dark(#e6effc,#2b3a52);
@@ -61,7 +61,7 @@ section.blk{margin-top:22px}
 .dist{font-weight:600;min-width:66px;flex:none}.dot{width:12px;height:38px;border-radius:6px;flex:none}
 .mini{min-height:44px;padding:0 14px;border-radius:22px;background:var(--tint);color:var(--link);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;flex:none}
 .opt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.opt button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);font-weight:500}.opt [aria-pressed=true]{background:var(--tint);border-color:var(--link);color:var(--link)}
-.vh{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);z-index:3;padding-bottom:8px}.vh h2{flex:1}.vh button{width:44px;height:44px;border-radius:50%;background:var(--fill);font-size:22px}
+.vh{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);z-index:3;padding-bottom:8px}#find .vh{padding-bottom:0}.vh h2{flex:1}.vh button{width:44px;height:44px;border-radius:50%;background:var(--fill);font-size:22px}
 .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;color:#fff;background:#5b6066}.tag.l{background:#137a43}.tag.m{background:#9a5b00}.tag.h{background:#c3261d}
 .box{background:var(--fill);border-radius:14px;padding:12px 14px;margin:10px 0}
 .tel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tel a{background:var(--fill);color:var(--ink);border-radius:14px;padding:10px 14px;text-decoration:none;font-size:14px}.tel b{display:block;font-size:26px;line-height:1.3;color:var(--t2)}
@@ -85,6 +85,16 @@ ol{padding-left:22px;margin:6px 0}
 .top{transition:transform .25s}.clean .top{transform:translateY(-120%)}
 .trip #me{display:none}.clean .fab button:not(#hide):not(#me):not(#comp):not(#d3){display:none}
 .vr{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--soft)}.vr input{flex:1;height:32px;accent-color:var(--blue)}#vS{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--fill);color:var(--ink);font:inherit;padding:0 12px}#talk .hd #talkV{margin-left:auto;width:auto;height:44px;padding:0 12px;font-size:15px;font-weight:600;color:var(--link)}#talk .hd #talkX{margin-left:0}
+/* หน้าแรก */
+.home #chips,.home #go,.home #mic,.home #fit{display:none!important}
+.sb{display:flex;align-items:center;gap:6px;margin:0 -8px 0 -6px}.sb .q{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;text-align:start;font-size:17px;color:var(--soft);padding-left:8px}.sb .m{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:var(--link)}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}.pl button{display:flex;gap:10px;align-items:center;text-align:start;background:var(--fill);border-radius:16px;padding:8px 12px;min-height:58px;min-width:0}.pl b,.pl small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl span{min-width:0;flex:1}.pl b{font-weight:600}.pl small{color:var(--soft);font-size:13px}.pl svg{color:var(--link)}
+.cat{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 6px}.cat button{display:grid;justify-items:center;gap:5px;font-size:13px;padding:6px 0;min-height:76px}.cat i{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--link);display:grid;place-items:center}
+.rc{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:54px;border-bottom:1px solid var(--line)}.rc svg{color:var(--soft)}.rc span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rc small{color:var(--soft)}
+.go2{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--tint);border-radius:16px;padding:10px 14px;margin:8px 0;min-height:60px}.go2 span{flex:1}.go2 small{display:block;color:var(--soft)}.go2 b{color:var(--link)}
+details.sec{border-top:1px solid var(--line)}details.sec>summary{display:flex;align-items:center;min-height:50px;font-weight:600;cursor:pointer;list-style:none}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 auto;transition:transform .2s}details.sec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}details.sec[open]{padding-bottom:12px}
+#find #hits button{display:flex;gap:10px;align-items:center}#hits button>span{flex:1;min-width:0}#hits em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+#talkQ{max-height:32vh;overflow:auto}#talkQ h4{width:100%;margin:6px 0 0;font-size:13px;color:var(--soft);font-weight:500}
 #mic{position:fixed;z-index:15;left:12px;bottom:calc(var(--sheet) + 90px);width:52px;height:52px;border-radius:50%;background:var(--bg);color:var(--link);box-shadow:0 2px 8px #0005;display:grid;place-items:center;transition:bottom .25s}
 #talk{position:fixed;z-index:50;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-width:460px;background:var(--bg);color:var(--ink);border-radius:22px;box-shadow:0 4px 24px #0007;padding:14px 16px}#talk .hd{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px}#talk .hd button{margin-left:auto;width:44px;height:44px;font-size:24px}
 #talkB{font-size:18px;font-weight:600;line-height:1.5;min-height:54px;max-height:30vh;overflow:auto}#talkU{color:var(--link);min-height:26px;margin-top:4px}#talkQ{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#talkQ button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--tint);color:var(--link);font-weight:600}
@@ -152,11 +162,11 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
       <section class="blk" id="near" hidden></section>
       <p class="soft sm" id="rain" style="margin-top:10px"></p>
       <section class="blk"><h3>ช่วงที่รถช้า</h3><div id="jams"></div></section>
-      <section class="blk"><h3>ตั้งค่าเส้นทาง</h3><div class="opt" id="preset"></div><div class="opt" id="mode"><button data-m="Traffic">เร็วที่สุด</button><button data-m="Distance">สั้นที่สุด</button><button id="toll">เลี่ยงทางเก็บเงิน</button></div>
-      <button class="btn wide" id="again">เช็กรถติดใหม่ตอนนี้</button></section>
-      <p class="soft sm">แถบสีเทียบความเร็วเฉลี่ยตอนนี้กับตอนถนนโล่ง จาก TomTom หรือ Longdo Map ช่วงละ 5–15 กม. จุดติดสั้นๆ อาจไม่ขึ้น เวลาไม่รวมพัก เส้นทางจาก OpenStreetMap โดย Valhalla ฝนจาก Open-Meteo ปุ่ม Google Maps เปิดแอปแยก ซึ่งอาจเลือกทางต่างไปถ้ามีทางเร็วกว่า</p>
+      <details class="sec" style="margin-top:14px"><summary>ตัวเลือกเส้นทาง</summary><div class="opt" id="mode"><button data-m="Traffic">เร็วที่สุด</button><button data-m="Distance">สั้นที่สุด</button><button id="toll">เลี่ยงทางเก็บเงิน</button></div>
+      <button class="btn wide" id="again">เช็กรถติดใหม่ตอนนี้</button></details>
+      <details class="sec"><summary>ข้อมูลมาจากไหน</summary><p class="soft sm">แถบสีเทียบความเร็วเฉลี่ยตอนนี้กับตอนถนนโล่ง จาก TomTom หรือ Longdo Map ช่วงละ 5–15 กม. จุดติดสั้นๆ อาจไม่ขึ้น เวลาไม่รวมพัก เส้นทางจาก OpenStreetMap โดย Valhalla ฝนจาก Open-Meteo ปุ่ม Google Maps เปิดแอปแยก ซึ่งอาจเลือกทางต่างไปถ้ามีทางเร็วกว่า</p></details>
     </div>
-    <div id="v-cam" hidden></div><div id="v-fuel" hidden></div><div id="v-event" hidden></div><div id="v-stop" hidden></div><div id="v-sos" hidden></div>
+    <div id="v-home" hidden></div><div id="v-cam" hidden></div><div id="v-fuel" hidden></div><div id="v-event" hidden></div><div id="v-stop" hidden></div><div id="v-sos" hidden></div>
   </div>
 </main>
 
@@ -167,7 +177,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
   <div class="quick"><button data-e="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>ตำแหน่งฉันตอนนี้</button><button data-e="pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12.500A7 7 0 0 0 5 9.500C5 15 12 22 12 22z"/><circle cx="12" cy="9.500" r="2"/></svg>ปักหมุดบนแผนที่</button></div><div id="hits"></div></dialog>
 <dialog id="cam"><div id="camF"><div id="view"><video id="vid" muted playsinline autoplay></video><canvas id="box"></canvas><p id="vmsg"></p><span id="live"></span><span id="tally" hidden></span><button id="rot" aria-label="หมุนจอ"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/></svg></button><button id="big" aria-label="ขยายเต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="b"><h3 id="camT"></h3><p id="camD" class="soft sm"></p><div id="camC" aria-live="polite" style="margin-top:8px"></div><p class="soft sm">ลากเส้นเหลืองให้ขวางเลนที่จะไป กรอบเขียวมีเลข = นับแล้ว กรอบขาว = เห็นแล้ว รอข้ามเส้น</p><div class="acts" id="camA"><button class="btn" id="camX">ปิด</button><button class="btn" id="alt" hidden>อีกฝั่ง</button><button class="btn" id="flip">สลับฝั่ง</button><button class="btn main" id="count">เริ่มนับรถ</button></div></div></div></dialog>
 <span id="esri" hidden>ภาพ: Esri, Maxar, Earthstar Geographics</span>
-<dialog id="layers"><div class="vh"><h2>แผนที่</h2><button id="layX" aria-label="ปิด">×</button></div><div class="opt" id="base"><button data-b="map">แผนที่</button><button data-b="sat">ภาพดาวเทียม</button></div><button class="sw" id="s-traffic">สีจราจรของทุกถนน</button><button class="sw" id="s-night">โหมดกลางคืน</button><button class="sw" id="s-voice">เสียงบอกทางและเตือน</button><h3 style="margin-top:16px" id="vHead">เสียงพูด</h3><div class="opt" id="vG"><button data-g="m">ผู้ชาย (ครับ)</button><button data-g="f">ผู้หญิง (ค่ะ)</button></div><label class="vr">ทุ้ม<input type="range" id="vP" min="0.5" max="1.5" step="0.05" aria-label="ระดับเสียงทุ้มหรือสูง">สูง</label><label class="vr">ช้า<input type="range" id="vR" min="0.7" max="1.4" step="0.05" aria-label="ความเร็วเสียงพูด">เร็ว</label><select id="vS" hidden aria-label="เลือกเสียงในเครื่อง"></select><button class="btn wide" id="vT" type="button">ลองฟัง</button><p class="soft sm" id="vN"></p><h3 style="margin-top:16px">รถติดและเส้นทางจาก TomTom</h3><p class="soft sm" id="ttS"></p><input id="ttK" autocomplete="off" aria-label="คีย์ TomTom" placeholder="วางคีย์ TomTom"><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://my.tomtom.com/keys">ขอคีย์ฟรี</a><button class="btn main" id="ttB">บันทึกคีย์</button></div><button class="mini" id="rekey" style="margin-top:14px">เปลี่ยนคีย์ Longdo</button></dialog>
+<dialog id="layers"><div class="vh"><h2>แผนที่</h2><button id="layX" aria-label="ปิด">×</button></div><div class="opt" id="base"><button data-b="map">แผนที่</button><button data-b="sat">ภาพดาวเทียม</button></div><button class="sw" id="s-traffic">สีจราจรของทุกถนน</button><button class="sw" id="s-night">โหมดกลางคืน</button><button class="sw" id="s-voice">เสียงบอกทางและเตือน</button><h3 style="margin-top:16px" id="vHead">เสียงพูด</h3><div class="opt" id="vG"><button data-g="m">ผู้ชาย (ครับ)</button><button data-g="f">ผู้หญิง (ค่ะ)</button></div><label class="vr">ทุ้ม<input type="range" id="vP" min="0.5" max="1.5" step="0.05" aria-label="ระดับเสียงทุ้มหรือสูง">สูง</label><label class="vr">ช้า<input type="range" id="vR" min="0.7" max="1.4" step="0.05" aria-label="ความเร็วเสียงพูด">เร็ว</label><select id="vS" hidden aria-label="เลือกเสียงในเครื่อง"></select><button class="btn wide" id="vT" type="button">ลองฟัง</button><p class="soft sm" id="vN"></p><h3 style="margin-top:16px">ข้อมูลรถติดสด</h3><p class="soft sm" id="ttS"></p><details class="sec" style="margin-top:8px"><summary>คีย์ข้อมูล (ไม่ต้องยุ่งก็ได้)</summary><p class="soft sm">คีย์ TomTom ใช้ดึงรถติดสด เวลาเดินทาง และสถานที่ใกล้ตัว เว็บมีคีย์ให้แล้ว ใส่ใหม่เมื่ออยากใช้ของตัวเอง</p><input id="ttK" autocomplete="off" aria-label="คีย์ TomTom" placeholder="วางคีย์ TomTom"><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://my.tomtom.com/keys">ขอคีย์ฟรี</a><button class="btn main" id="ttB">บันทึกคีย์</button></div><button class="mini" id="rekey" style="margin-top:14px">เปลี่ยนคีย์แผนที่ Longdo</button></details></dialog>
 <dialog id="setup"><form method="dialog" id="kform"><h2>คีย์ Longdo Map</h2><p id="kmsg">คีย์ใหม่จะเก็บไว้ในเครื่องนี้เท่านั้น</p><p class="soft sm">ใน Longdo Console ช่อง Authorized Domains ต้องมี <b id="host"></b></p><input id="key2" autocomplete="off" aria-label="คีย์"><button class="btn main wide">บันทึกและเปิดแผนที่</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -193,9 +203,10 @@ const FUEL = [
 
 const TEL = [['1669','เจ็บป่วยฉุกเฉิน'],['1193','ตำรวจทางหลวง'],['191','เหตุด่วนเหตุร้าย'],['1586','กรมทางหลวง'],['1146','ทางหลวงชนบท'],['1543','การทางพิเศษฯ']];
 // ชื่ออำเภอ/เมืองริมทาง ใช้บอกว่าช่วงไหนอยู่แถวไหน (พิกัดโดยประมาณ)
-const TOWN = [['ชลบุรี',100.98,13.36],['บางปะกง',100.93,13.52],['บางบ่อ',100.83,13.59],['ลาดกระบัง',100.77,13.72],['มีนบุรี',100.73,13.81],['ลำลูกกา',100.71,13.94],['ธัญบุรี',100.71,14.02],['วังน้อย',100.71,14.23],['บางปะอิน',100.62,14.23],['อยุธยา',100.60,14.35],['บางปะหัน',100.54,14.46],['อ่างทอง',100.46,14.59],['ไชโย',100.45,14.67],['พรหมบุรี',100.45,14.79],['สิงห์บุรี',100.40,14.89],['อินทร์บุรี',100.33,15.01],['สรรพยา',100.25,15.14],['ชัยนาท',100.15,15.22],['มโนรมย์',100.18,15.32],['พยุหะคีรี',100.13,15.46],['นครสวรรค์',100.13,15.70],['เก้าเลี้ยว',100.08,15.85],['บรรพตพิสัย',99.98,15.94],['ขาณุวรลักษบุรี',99.86,16.05],['คลองขลุง',99.72,16.21],['กำแพงเพชร',99.52,16.48],['พรานกระต่าย',99.59,16.66],['คีรีมาศ',99.80,16.83],['สุโขทัย',99.82,17.01],['ชุมแสง',100.31,15.90],['บางมูลนาก',100.38,16.03],['พิจิตร',100.35,16.44],['พิษณุโลก',100.26,16.82],['กงไกรลาศ',99.98,16.95]];
+const TOWN = [['ชลบุรี',100.98,13.36],['บางปะกง',100.93,13.52],['บางบ่อ',100.83,13.59],['ลาดกระบัง',100.77,13.72],['มีนบุรี',100.73,13.81],['ลำลูกกา',100.71,13.94],['ธัญบุรี',100.71,14.02],['วังน้อย',100.71,14.23],['บางปะอิน',100.62,14.23],['อยุธยา',100.60,14.35],['บางปะหัน',100.54,14.46],['อ่างทอง',100.46,14.59],['ไชโย',100.45,14.67],['พรหมบุรี',100.45,14.79],['สิงห์บุรี',100.40,14.89],['อินทร์บุรี',100.33,15.01],['สรรพยา',100.25,15.14],['ชัยนาท',100.15,15.22],['มโนรมย์',100.18,15.32],['พยุหะคีรี',100.13,15.46],['นครสวรรค์',100.13,15.70],['เก้าเลี้ยว',100.08,15.85],['บรรพตพิสัย',99.98,15.94],['ขาณุวรลักษบุรี',99.86,16.05],['คลองขลุง',99.72,16.21],['กำแพงเพชร',99.52,16.48],['พรานกระต่าย',99.59,16.66],['คีรีมาศ',99.80,16.83],['สุโขทัย',99.82,17.01],['ชุมแสง',100.31,15.90],['บางมูลนาก',100.38,16.03],['พิจิตร',100.35,16.44],['พิษณุโลก',100.26,16.82],['กงไกรลาศ',99.98,16.95],['กรุงเทพ',100.50,13.75],['นนทบุรี',100.51,13.86],['ปทุมธานี',100.53,14.02],['สมุทรปราการ',100.60,13.60],['สมุทรสาคร',100.27,13.55],['สมุทรสงคราม',100.00,13.41],['นครปฐม',100.06,13.82],['ราชบุรี',99.82,13.54],['กาญจนบุรี',99.53,14.02],['เพชรบุรี',99.95,13.11],['หัวหิน',99.96,12.57],['ประจวบคีรีขันธ์',99.80,11.81],['สุพรรณบุรี',100.12,14.47],['ลพบุรี',100.62,14.80],['สระบุรี',100.91,14.53],['นครนายก',101.21,14.21],['ปราจีนบุรี',101.37,14.05],['ฉะเชิงเทรา',101.07,13.69],['สระแก้ว',102.07,13.82],['ระยอง',101.28,12.68],['จันทบุรี',102.10,12.61],['ตราด',102.52,12.24],['พัทยา',100.88,12.93],['ศรีราชา',100.93,13.17],['นครราชสีมา',102.10,14.97],['ปากช่อง',101.42,14.71],['บุรีรัมย์',103.10,14.99],['สุรินทร์',103.49,14.88],['ศรีสะเกษ',104.33,15.12],['อุบลราชธานี',104.86,15.24],['ยโสธร',104.15,15.79],['ชัยภูมิ',102.03,15.81],['อำนาจเจริญ',104.63,15.86],['บึงกาฬ',103.65,18.36],['หนองบัวลำภู',102.44,17.20],['ขอนแก่น',102.83,16.43],['อุดรธานี',102.79,17.41],['เลย',101.72,17.49],['หนองคาย',102.74,17.88],['มหาสารคาม',103.30,16.18],['ร้อยเอ็ด',103.65,16.05],['กาฬสินธุ์',103.51,16.43],['สกลนคร',104.15,17.16],['นครพนม',104.78,17.40],['มุกดาหาร',104.72,16.54],['เชียงใหม่',98.99,18.79],['ลำพูน',99.01,18.58],['ลำปาง',99.49,18.29],['อุตรดิตถ์',100.10,17.62],['แพร่',100.14,18.14],['น่าน',100.77,18.78],['พะเยา',99.90,19.17],['เชียงราย',99.83,19.91],['แม่ฮ่องสอน',97.97,19.30],['ตาก',99.13,16.88],['แม่สอด',98.57,16.71],['เพชรบูรณ์',101.16,16.42],['หล่มสัก',101.25,16.78],['อุทัยธานี',100.02,15.38],['ชุมพร',99.18,10.49],['ระนอง',98.64,9.96],['สุราษฎร์ธานี',99.32,9.14],['พังงา',98.53,8.45],['ภูเก็ต',98.39,7.89],['กระบี่',98.91,8.06],['ตรัง',99.61,7.56],['นครศรีธรรมราช',99.96,8.43],['พัทลุง',100.08,7.62],['สงขลา',100.60,7.19],['หาดใหญ่',100.47,7.01],['สตูล',100.07,6.62],['ปัตตานี',101.25,6.87],['ยะลา',101.28,6.54],['นราธิวาส',101.82,6.43],['สวรรคโลก',99.83,17.31],['ศรีสำโรง',99.86,17.17],['เถิน',99.22,17.61]];
 const BIG = ['บางปะอิน','สิงห์บุรี','นครสวรรค์','กำแพงเพชร','พิษณุโลก'];
 const ICON = {
+  find:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', home:'<path d="m3 11 9-8 9 8M6 9v11h12V9"/><path d="M10 20v-6h4v6"/>', work:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', food:'<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/>', cafe:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/>', store:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/>', hosp:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>', ev:'<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>', hotel:'<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3H9v6"/><circle cx="6" cy="11" r="1.500"/>',
   cam:'<rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/>', fuel:'<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 12h2a2 2 0 0 1 2 2v2a1.500 1.500 0 0 0 3 0V9l-3-3"/>',
   event:'<path d="M12 4 2.500 20h19z"/><path d="M12 10v5M12 17.500v.1"/>', stop:'<path d="M4 21V9l8-5 8 5v12M4 13h16M9 21v-8M15 21v-8"/>', sos:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', flag:'<path d="M6 21V4h12l-3 4 3 4H6"/>' };
 const CAR = '<svg viewBox="0 0 40 40"><rect x="11" y="4" width="18" height="32" rx="7" fill="#1a73e8" stroke="#fff" stroke-width="2"/><path d="M14 14q6-4 12 0l-1.500 5h-9z" fill="#dcebff"/><path d="M15.500 28h9l1 4q-5.500 2-11 0z" fill="#dcebff"/><path d="M13 7.500h3M24 7.500h3" stroke="#ffd200" stroke-width="2.500" stroke-linecap="round"/><path d="M9 13h2M29 13h2" stroke="#1a73e8" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -218,7 +229,8 @@ let jn = 0; const jsonp = url => new Promise((ok, no) => { const f = 'jp' + ++jn
 const KEY = mem.get('key', DEFAULT_KEY);
 
 let map, ready = false, me = null, head = 0, watch = null, follow = false, night = false, trafficOn = false, calcTimer, places = [], target = 'end', view = 'route';
-let start = CHON, end = SUKHO, vias = [], preset = mem.get('way', 'pl'), mode = mem.get('mode', 'Traffic'), noToll = mem.get('noToll', false);
+const NOWHERE = { name: 'ตำแหน่งของคุณ', p: [100.5018, 13.7563], wait: true };
+let start = NOWHERE, end = null, vias = [], preset = mem.get('way', 'pl'), mode = mem.get('mode', 'Traffic'), noToll = mem.get('noToll', false);
 let line = [], cum = [], total = 0, secs = 0, steps = [], segs = [], cams = [], events = [] , scan = '';
 
 /* ---------- ระยะตามเส้นทาง ---------- */
@@ -244,7 +256,7 @@ const snapAt = p => { const k = p[0] + ',' + p[1]; if (!snapMemo.has(k)) snapMem
 function reach(p, tol) { const q = snapAt(p); return q && mePos && q.off <= tol ? { d: q.s - mePos.s, s: q.s, road: true } : { d: km(here(), p), road: false }; }
 const town = p => { let b = null, d = 14; for (const t of TOWN) { const k = km(p, [t[1], t[2]]); if (k < d) { d = k; b = t[0]; } } return b; };
 const road = s => (steps.find(q => s <= q.to) || {}).name || '';
-const place = s => { const t = town(at(s)), r = road(s); return t ? 'แถว' + t : r || 'บนเส้นทาง'; };
+const place = s => { const t = town(at(s)), v = provAt(s), r = road(s); return t ? 'แถว' + t : v ? 'ในเขต' + v : r || 'บนเส้นทาง'; };
 
 /* ---------- รถติดทีละช่วง: ถามความเร็วจริงจาก Longdo ทีละช่วงถนน แล้วเทียบกับตอนถนนโล่ง ---------- */
 const LV = ['ไหลดี', 'ชะลอ', 'ติด', 'ติดหนัก'], HEX = ['11,122,62', '217,119,0', '204,26,20', '110,8,8'];
@@ -326,7 +338,7 @@ function paintSeg(g) {
 }
 function trimLine() { const s = goneS(); if (Math.abs(s - trimS) < .025) return; const lo = Math.min(s, trimS), hi = Math.max(s, trimS); trimS = s; segs.filter(g => g.b >= lo && g.a <= hi).forEach(g => (g.ov || g.b > s) && paintSeg(g)); }
 function drawEnds() {
-  if (!ready) return; drop(ends); ends = [...(start.me ? [] : [mark(start.p, '<div class="pin a"></div>')]), ...vias.map((v, i) => mark(v.p, `<div class="pin v">${i + 1}</div>`)), mark(end.p, `<div class="pin b">${svg('flag')}</div>`)]; ends.forEach(o => map.Overlays.add(o));
+  if (!ready) return; drop(ends); ends = !end ? [] : [...(start.me || start.wait ? [] : [mark(start.p, '<div class="pin a"></div>')]), ...vias.map((v, i) => mark(v.p, `<div class="pin v">${i + 1}</div>`)), mark(end.p, `<div class="pin b">${svg('flag')}</div>`)]; ends.forEach(o => map.Overlays.add(o));
 }
 function drawPins() {   // แสดงเฉพาะของที่อยู่บนเส้นทาง และเฉพาะหมวดที่เปิดดู เหตุบนทางแสดงเสมอ
   if (!ready) return; drop(pins); pins = []; hit.clear();
@@ -345,7 +357,7 @@ function goto(p, z) { if (follow) away(12, true); else $('fit').hidden = false; 
 
 /* ---------- แผงล่าง ---------- */
 let open = false; const setSheet = h => document.documentElement.style.setProperty('--sheet', h + 'px');
-const low = () => Math.min(innerHeight * .6, view === 'route' ? $('head').offsetHeight + 24 + 14 : innerHeight * .42);
+const low = () => Math.min(innerHeight * .6, view === 'route' ? $('head').offsetHeight + 24 + 14 : view === 'home' ? $('v-home').offsetHeight + 24 + 14 : innerHeight * .42);
 let mini = false; const miniH = () => view === 'route' && $('info').offsetHeight ? $('info').getBoundingClientRect().bottom - $('head').getBoundingClientRect().top + 24 + 4 : 92;
 function fold(v) { open = v; if (v) mini = false; else $('pane').scrollTop = 0; $('pane').style.overflow = mini ? 'hidden' : ''; setSheet(v ? innerHeight * .86 : mini ? miniH() : low()); }
 function peek() { if (!open && !$('sheet').classList.contains('drag')) setSheet(mini ? miniH() : low()); }
@@ -358,7 +370,7 @@ addEventListener('resize', () => fold(open));
 const CHIP = [['cam','กล้อง'],['event','เหตุบนทาง'],['fuel','ปั๊ม'],['stop','ด่าน จุดพัก'],['sos','ฉุกเฉิน']];
 $('chips').innerHTML = CHIP.map(([k, t]) => `<button data-v="${k}">${svg(k)}${t}</button>`).join('');
 $('chips').onclick = e => { const b = e.target.closest('button'); if (b) show(view === b.dataset.v ? 'route' : b.dataset.v); };
-function show(v) { view = v; if (v !== 'route') mini = false; ['route', ...CHIP.map(c => c[0])].forEach(k => $('v-' + k).hidden = k !== v); $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); draw(); drawPins(); fold(false); }
+function show(v) { if (v === 'route' && !end) v = 'home'; view = v; if (v !== 'route') mini = false; document.body.classList.toggle('home', !end); if (v === 'home') drawHome(); ['route', 'home', ...CHIP.map(c => c[0])].forEach(k => $('v-' + k).hidden = k !== v); $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); draw(); drawPins(); fold(false); }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-back]')) return show('route');
   const c = e.target.closest('[data-c]'); if (c) { const o = cams.find(x => x.id === c.dataset.c); if (o) openCam(o); }
@@ -771,27 +783,26 @@ function drawEvents() {
   `<div class="box"><b>ทางเลี่ยงอ่างทอง–สิงห์บุรี ราว 31 กม.</b><ol><li>ทล.32 กม.52+550 ทางเข้าวัดตาลเจ็ดช่อ เลี้ยวซ้ายเข้า อท.2034</li><li>14 กม. ถึงแยกวัดไชโยวรวิหาร ต่อ สห.4014</li><li>17 กม. เลี้ยวขวากลับ ทล.32 ที่ กม.81+100 ตลาดปากบาง</li></ol></div>`;
 }
 $('v-sos').innerHTML = top2('โทรฉุกเฉิน') + `<div class="tel">${TEL.map(t => `<a href="tel:${t[0]}"><b>${t[0]}</b>${t[1]}</a>`).join('')}</div><button class="btn main wide" id="copy">คัดลอกพิกัดฉันส่งให้คนช่วย</button><p id="pos" class="soft sm"></p><div id="hosp"></div><h3 style="margin-top:12px">รถเสียหรือชน</h3><ol><li>เปิดไฟฉุกเฉิน เข้าซ้ายให้มากที่สุดถ้ายังขยับได้</li><li>พาทุกคนไปยืนหลังราวกั้น ห่างจากรถ</li><li>มีคนเจ็บโทร 1669 ก่อน แล้วโทร 1193 บอกหมายเลขทาง หลัก กม. และฝั่ง</li></ol>`;
-function drawHosp() { const l = poi.filter(o => o[0] === 'h' && /โรงพยาบาล|hospital/i.test(o[3]) && !/สัตว์|จิตเวช|ส่งเสริมสุขภาพ|ทันต/.test(o[3])).map(o => ({ o, d: km(here(), [o[1], o[2]]) })).sort((a, b) => a.d - b.d).slice(0, 4); $('hosp').innerHTML = l.length ? `<h3>โรงพยาบาลใกล้${me ? 'คุณ' : 'ต้นทาง'}</h3>` + l.map(({ o, d }) => `<div class="row"><span class="dist">${far(d)}</span><div><b>${esc(o[3])}</b></div><a class="mini" target="_blank" rel="noopener" href="${gnav(o[1], o[2])}">ไป</a></div>`).join('') : ''; }
+function drawHosp() { const l = poi.filter(o => o[0] === 'h' && /โรงพยาบาล|hospital/i.test(o[3]) && !/สัตว์|จิตเวช|ส่งเสริมสุขภาพ|ทันต/.test(o[3])).map(o => ({ o, d: km(here(), [o[1], o[2]]) })).sort((a, b) => a.d - b.d).slice(0, 4); $('hosp').innerHTML = !end && !l.length ? '<button class="btn wide" data-near-cat="hosp">หาโรงพยาบาลใกล้ฉัน</button>' : l.length ? `<h3>โรงพยาบาลใกล้${me ? 'คุณ' : 'ต้นทาง'}</h3>` + l.map(({ o, d }) => `<div class="row"><span class="dist">${far(d)}</span><div><b>${esc(o[3])}</b></div><a class="mini" target="_blank" rel="noopener" href="${gnav(o[1], o[2])}">ไป</a></div>`).join('') : ''; }
 function draw() { if (view === 'cam') drawCams(); if (view === 'fuel') drawFuel(); if (view === 'event') drawEvents(); if (view === 'stop') drawStop(); if (view === 'sos') drawHosp(); }
 function redraw() { base(); draw(); drawBar(); remain(); drawNear(); loadRoad(); loadProv(); }
 
 /* ---------- เส้นทาง ---------- */
 const press = (id, v, k) => $(id).querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === v));
-const std = () => end === SUKHO && !vias.length;
+const std = () => false;
 function drawStops() {
-  $('stops').innerHTML = `<div class="stop"><i></i><button class="t" data-s="start" aria-label="ต้นทาง ${esc(start.name)}">${esc(start.name)}</button><button class="x" data-add aria-label="เพิ่มจุดผ่าน" ${vias.length > 3 ? 'hidden' : ''}>+</button></div>` + vias.map((v, i) => `<div class="stop via"><i></i><button class="t" data-s="${i}">${esc(v.name)}</button><button class="x" data-x="${i}" aria-label="ลบจุดผ่าน ${esc(v.name)}">×</button></div>`).join('') + `<div class="stop end"><i></i><button class="t" data-s="end" aria-label="ปลายทาง ${esc(end.name)}">${esc(end.name)}</button></div>`;
-  $('preset').innerHTML = end === SUKHO ? Object.entries(PRESET).map(([k, [t]]) => `<button data-r="${k}" aria-pressed="${std() && !pin && preset === k}">${t}</button>`).join('') : '';
+  if (!end) { $('stops').innerHTML = `<div class="sb"><button class="q" data-s="end">${svg('find')}ค้นหาปลายทาง</button><button class="m" data-talk aria-label="พูดคุยกับระบบนำทาง"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>`; press('mode', mode, 'm'); $('toll').setAttribute('aria-pressed', noToll); return; }
+  $('stops').innerHTML = `<div class="stop"><i></i><button class="t" data-s="start" aria-label="ต้นทาง ${esc(start.name)}">${esc(start.name)}</button><button class="x" data-add aria-label="เพิ่มจุดผ่าน" ${vias.length > 3 ? 'hidden' : ''}>+</button></div>` + vias.map((v, i) => `<div class="stop via"><i></i><button class="t" data-s="${i}">${esc(v.name)}</button><button class="x" data-x="${i}" aria-label="ลบจุดผ่าน ${esc(v.name)}">×</button></div>`).join('') + `<div class="stop end"><i></i><button class="t" data-s="end" aria-label="ปลายทาง ${esc(end.name)}">${esc(end.name)}</button><button class="x" data-clear aria-label="ล้างเส้นทาง กลับหน้าแรก">×</button></div>`;
   press('mode', mode, 'm'); $('toll').setAttribute('aria-pressed', noToll);
 }
-$('preset').onclick = e => { const v = e.target.dataset.r; if (!v) return; vias = []; preset = v; pin = null; mem.set('way', v); fold(false); route(); fit(); };
 $('mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'toll') mem.set('noToll', noToll = !noToll); else mem.set('mode', mode = b.dataset.m); fold(false); route(); };
-$('stops').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { pin = null; vias.splice(+b.dataset.x, 1); route(); fit(); } else edit('add' in b.dataset ? 'add' : b.dataset.s); };
-const pinOn = () => pin && km(start.p, pin.p) > 2 && km(start.p, end.p) > km(pin.p, end.p);
+$('stops').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('talk' in b.dataset) return talk(); if ('clear' in b.dataset) return clearTrip(); if (b.dataset.x) { pin = null; vias.splice(+b.dataset.x, 1); route(); fit(); } else edit('add' in b.dataset ? 'add' : b.dataset.s); };
+const pinOn = () => pin && end && km(start.p, pin.p) > 2 && km(start.p, end.p) > km(pin.p, end.p);
 const mids = () => pinOn() ? [...(std() ? [] : vias.map(v => [v.p])), [pin.p, pin.h]] : std() ? PRESET[preset][1].filter(([p]) => p[1] > start.p[1] + .1) : vias.map(v => [v.p]);
 const unpack = q => { const o = []; let i = 0, a = 0, b = 0; const n = () => { let r = 0, h = 0, c; do { c = q.charCodeAt(i++) - 63; r |= (c & 31) << h; h += 5; } while (c >= 32); return r & 1 ? ~(r >> 1) : r >> 1; }; while (i < q.length) { a += n(); b += n(); o.push([b / 1e6, a / 1e6]); } return o; };
 const roadName = l => { l = (l || []).filter(n => !/^AH/.test(n)); const n = l.find(n => /^\d+$/.test(n)), t = l.find(n => !/^\d+$/.test(n)); return n ? 'ทล.' + n : t || ''; };
 // หาเส้นทางจากแผนที่ OpenStreetMap ด้วย Valhalla ส่วนรถติดสดถามจาก Longdo ทีหลัง
-const DEFAULT_TT = '3MaXbVZp3NH5WhhByy2C2TPlrigIRYTS', TT = () => mem.get('tt', '') || DEFAULT_TT; let source = '';
+const DEFAULT_TT = '3MaXbVZp3NH5WhhByy2C2TPlrigIRYTS', TT = () => !ownBad && mem.get('tt', '') || DEFAULT_TT; let source = '', ownBad = false, ttInfo = null;
 const TTM = { KEEP_RIGHT:23, BEAR_RIGHT:9, TURN_RIGHT:10, SHARP_RIGHT:11, KEEP_LEFT:24, BEAR_LEFT:16, TURN_LEFT:15, SHARP_LEFT:14, MAKE_UTURN:12, TRY_MAKE_UTURN:12, ENTER_MOTORWAY:40, ENTER_FREEWAY:40, ENTER_HIGHWAY:40, ENTRANCE_RAMP:40, TAKE_EXIT:41, MOTORWAY_EXIT_LEFT:21, MOTORWAY_EXIT_RIGHT:20, SWITCH_PARALLEL_ROAD:42, SWITCH_MAIN_ROAD:43, ROUNDABOUT_CROSS:26, ROUNDABOUT_LEFT:26, ROUNDABOUT_RIGHT:26, ROUNDABOUT_BACK:26, ARRIVE:4, ARRIVE_RIGHT:5, ARRIVE_LEFT:6 };
 async function tomtom() {
   const m = pinOn() ? mids() : std() ? (preset === 'kp' ? mids().slice(-1) : []) : mids(), q = new URLSearchParams({ key: TT(), traffic: 'true', routeType: mode === 'Distance' ? 'short' : 'fastest', sectionType: 'traffic', instructionsType: 'coded' });
@@ -808,7 +819,8 @@ function ttSegs(o) {   // แปลงช่วงรถติดของ TomTo
   const v = Math.min(110, Math.max(30, (L - slow) / Math.max(60, o.secs - lost) * 3600)), all = []; c = 0; for (const g of [...out, { a: L, b: L }]) { for (let x = c; x < g.a - .01; x += 25) all.push({ a: x, b: Math.min(g.a, x + 25), v, free: v, lv: 0 }); if (g.b > g.a) all.push(g); c = g.b; } return all;
 }
 async function findRoute() {
-  if (TT()) try { const o = await tomtom(); source = 'TomTom'; return o; } catch (e) { console.warn(e); toast(/40[13]/.test(e.message) ? 'คีย์ TomTom ใช้ไม่ได้หรือเกินโควตา ใช้ข้อมูลสำรอง' : 'TomTom ไม่ตอบ ใช้ข้อมูลสำรอง'); }
+  for (let i = 0; i < 2; i++) try { const o = await tomtom(); source = 'TomTom'; ttInfo = { ok: true, t: Date.now() }; return o; } catch (e) {   // คีย์ที่ใส่เองใช้ไม่ได้ ลองคีย์ของเว็บ  เน็ตสะดุด ลองซ้ำหนึ่งครั้ง
+    console.warn(e); const bad = /40[13]|429/.test(e.message); ttInfo = { ok: false, t: Date.now(), why: bad ? 'คีย์ใช้ไม่ได้หรือใช้ครบโควตาวันนี้' : 'TomTom ไม่ตอบ' }; if (i) break; if (bad && mem.get('tt', '') && !ownBad) ownBad = true; else if (bad) break; else await sleep(1200); }
   source = '';
   return tripOf((await askWay(mids(), !noToll)).trip);
 }
@@ -857,7 +869,10 @@ function laneRuns() {   // ช่วงจำนวนเลนข้างห�
 }
 const bars = n => `<span class="ln">${'<i></i>'.repeat(Math.min(6, n))}</span>`, laneNow = () => { const r = laneRuns(), c = r[0] && r[0].a <= meS() + .05 ? r[0] : null; return { c, nx: c ? r[1] : r[0], r }; };
 const laneWord = (c, n) => `${c && n.n < c.n ? 'เหลือ' : 'เป็น'} ${n.n} เลน${n.two && !c?.two ? ' รถสวน' : ''}`;
-function drawNear() {
+const secOpen = { 'จุดสำคัญข้างหน้า': true };
+function drawNear() { drawNear0(); const el = $('near'); if (el.hidden) return; let d = null; for (const n of [...el.childNodes]) { if (n.nodeName === 'H3') { d = document.createElement('details'); d.className = 'sec'; const k = n.textContent.replace(/\s*\d+ แยก$/, ''), u = document.createElement('summary'); u.textContent = n.textContent; d.dataset.k = k; d.open = !!secOpen[k]; d.ontoggle = e => secOpen[k] = e.target.open; d.append(u); n.replaceWith(d); } else if (d) d.append(n); } }
+function openSec(k) { secOpen[k] = true; fold(true); const d = $('near').querySelector(`[data-k="${k}"]`); if (d) d.open = true; setTimeout(() => (d || $('near')).scrollIntoView({ block: 'start', behavior: 'smooth' }), 260); }
+function drawNear0() {
   const el = $('near'), t3 = $('tiles'); if (!line.length || !mePos) { el.hidden = t3.hidden = true; return; } el.hidden = t3.hidden = false;
   const s = meS(), E = edges.find(e => s >= e.a - .02 && s < e.b), J = juncs.filter(j => j.s > s + .03 && j.k < 3), j = juncs.find(j => j.s > s + .03 && j.k > 1) || J[0], u = sunInfo(), day = u.alt > -.8;
   const lane = !E ? '…' : E.n ? E.n + ' เลน' : E.two ? '1 เลน' : 'ไม่ระบุ';
@@ -878,7 +893,7 @@ function drawWays() {
   el.innerHTML = all.map((x, i) => `<button class="wayrow" data-w="${i}" aria-pressed="${!i}"><span class="wt">${x.t === Infinity ? '<small>ยังคำนวณเวลาไม่ได้</small>' : `<b>${dur(x.t)}</b><small>ถึง ${clock(Date.now() + x.t * 1000)} น.</small>`}</span><span><b>${x.n}</b>${i === all.findIndex(q => q.t === best) && all.length > 1 ? ' <i>เร็วสุด</i>' : ''}<small>${x.r}${x.r ? ' · ' : ''}${x.c ? `กล้องข้างหน้า ${x.c} จุด` : 'ไม่มีกล้องข้างหน้า'}</small></span></button>`).join('') + (alts.length ? '<p class="soft sm">แตะเพื่อเปลี่ยนเส้น ' + (source ? 'ทุกเส้นรวมรถติดตอนนี้แล้ว จาก TomTom' : 'เวลาของเส้นอื่นยังไม่รวมรถติดเฉพาะเส้นนั้น') + '</p>' : '');
 }
 $('ways').onclick = e => { const i = +e.target.closest('[data-w]')?.dataset.w; if (i > 0 && alts[i - 1]) { fold(false); takeAlt(alts[i - 1]); } };
-$('tiles').onclick = () => { fold(true); setTimeout(() => $('near').scrollIntoView({ block: 'start', behavior: 'smooth' }), 260); };
+$('tiles').onclick = e => { const i = [...$('tiles').children].indexOf(e?.target.closest('button')); openSec(['เลนและทางแยก', 'ไฟแดงข้างหน้า', 'แดด'][i] || 'รถข้างหน้าเยอะไหม'); };
 
 /* ---------- สเกลบาร์ จุดสำคัญ จังหวัด ความเร็ว ทิศรถ ---------- */
 let provs = [], provFor = null, provBusy = false, scrubS = null, scrubT = 0, scrubMk = null;
@@ -999,12 +1014,16 @@ function navLink() {
   const a = start.p, b = end.p, w = [...(pinOn() ? [`${pin.p[1]},${pin.p[0]}`] : std() && preset === 'kp' ? [`${R101[0][1]},${R101[0][0]}`] : []), ...(std() ? [] : vias.map(v => v.p[1] + ',' + v.p[0]))];
   $('nav').href = gnav(b[0], b[1]) + (start.me ? '' : `&origin=${a[1]},${a[0]}`) + (w.length ? '&waypoints=' + encodeURIComponent(w.join('|')) : '') + (noToll ? '&avoid=tolls' : '');
 }
+let finding = null;
+function clearTrip() {   // กลับหน้าแรก ไม่มีปลายทางค้างไว้
+  if (follow) setFollow(false); end = null; vias = []; pin = null; mainO = null; lineFor++; altId++; scanId++; clearTimeout(calcTimer); if (ready) { clearLine(); drop(altOv); } altOv = []; alts = []; setLine([]); segs = []; steps = []; provs = []; total = secs = leftSecs = 0; mePos = null; nearCam = null; if (me) start = mine(); else start = NOWHERE; $('tiles').hidden = $('near').hidden = true; mem.set('last', null); drawStops(); drawEnds(); setClean(false); show('home'); drawAlert(); if (me && ready) goto(me, 14); $('fit').hidden = true;
+}
 function route(quiet) {
   if (quiet && !navigator.onLine) return;
-  quietly = !!quiet;
-  drawStops(); navLink();
-  if (!quiet) { scanId++; total = secs = 0; if (ready) { clearLine(); drop(altOv); altOv = []; alts = []; altId++; } setLine([]); segs = []; $('eta').textContent = 'กำลังคำนวณเส้นทาง'; $('arr').textContent = ''; drawBar(); drawEnds(); }
+  drawStops(); if (!end) return; quietly = !!quiet; navLink();
+  if (!quiet) { scanId++; total = secs = 0; if (ready) { clearLine(); drop(altOv); altOv = []; alts = []; altId++; } setLine([]); segs = []; provs = []; $('eta').textContent = start.wait ? 'กำลังหาตำแหน่งของคุณ' : 'กำลังคำนวณเส้นทาง'; $('arr').textContent = ''; drawBar(); drawEnds(); }
   if (!ready) return;
+  if (start.wait) { if (!finding) finding = locate(true).then(ok => { finding = null; if (!start.wait) return; if (ok) { start = mine(); route(); } else if (end) { $('eta').textContent = 'ยังไม่รู้ตำแหน่งของคุณ'; $('arr').textContent = 'เปิด GPS แล้วกดปุ่มเป้าเล็ง หรือแตะช่องต้นทางเพื่อเลือกเอง'; } }); return; }
   const id = ++lineFor;
   findRoute().then(o => { if (id === lineFor) apply(o); }, e => { console.error(e); if (id === lineFor && !total) longdoRoute(); });
 }
@@ -1038,18 +1057,54 @@ function remain() {
   $('eta').innerHTML = `<b>${dur(s)}</b><b>ถึง ${clock(Date.now() + s * 1000)} น.</b>`; $('arr').textContent = [go ? '' : 'เวลาถึงคิดจากออกตอนนี้', late > 240 ? `รถติดทำให้ช้าลง ${dur(late)}` : ''].filter(Boolean).join(' · '); drawInfo(); peek();
 }
 function fit() {
-  $('fit').hidden = !follow; if (!ready) return; if (follow) { away(15, true); setRot(0); tilt(false); } const p = line.length ? line : [start.p, end.p, ...mids().map(m => m[0])]; let x0 = 999, x1 = -999, y0 = 999, y1 = -999; for (const q of p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  $('fit').hidden = !follow; if (!ready) return; if (!end) { if (me) goto(me, 14); $('fit').hidden = true; return; } if (start.wait && !line.length) return; if (follow) { away(15, true); setRot(0); tilt(false); } const p = line.length ? line : [start.p, end.p, ...mids().map(m => m[0])]; let x0 = 999, x1 = -999, y0 = 999, y1 = -999; for (const q of p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
   const wide = innerWidth >= 800, w = Math.max(.02, x1 - x0), t = Math.max(.02, y1 - y0), T = wide ? 30 : 190, B = wide ? 30 : low() + 20, f = t / Math.max(120, innerHeight - T - B);
   map.bound({ minLon: x0 - w * (wide ? .9 : .1), maxLon: x1 + w * .1, minLat: y0 - B * f, maxLat: y1 + T * f });
 }
 $('again').onclick = async () => { fold(false); if (start.me && await locate()) start.p = me; forced = true; route(); }; $('fit').onclick = () => fit();
 
 /* ---------- เลือกสถานที่ ---------- */
-const NAMES = { start: 'ต้นทาง', end: 'ปลายทาง' };
-function edit(t) { target = t; $('findT').textContent = 'เลือก' + (NAMES[t] || 'จุดผ่าน'); $('q').value = ''; $('hits').innerHTML = [CHON, SUKHO].map((c, i) => `<button data-d="${i}">ตัวเมือง${c.name}</button>`).join(''); $('find').showModal(); $('q').blur(); }
-function put(o) { pin = null; if (target === 'start') start = o; else if (target === 'end') end = o; else if (target === 'add') vias.push(o); else vias[+target] = o; if ($('find').open) $('find').close(); show('route'); route(); fit(); }
+const NAMES = { start: 'ต้นทาง', end: 'ปลายทาง', home: 'บ้าน', work: 'ที่ทำงาน' }, SAVED = { home: 'บ้าน', work: 'ที่ทำงาน' };
+function edit(t) { target = t; $('findT').textContent = t === 'end' ? 'ไปไหนดี' : SAVED[t] ? 'ตั้ง' + SAVED[t] : 'เลือก' + (NAMES[t] || 'จุดแวะ'); $('q').value = ''; $('q').hidden = false; document.querySelector('.quick').hidden = false; document.querySelector('[data-e=me]').hidden = t === 'end' || t === 'add'; seq++; drawOld(); $('find').showModal(); $('q').focus(); }
+function drawOld() {   // ยังไม่พิมพ์ แสดงที่บันทึกไว้และที่เพิ่งไป
+  const s = mem.get('saved', {}), l = [...Object.keys(SAVED).filter(k => s[k] && k !== target).map(k => ({ ...s[k], name: SAVED[k], i: k, address: s[k].name === SAVED[k] ? '' : s[k].name })), ...mem.get('recent', []).map(o => ({ ...o, i: 'clock' }))]; places = l.map(o => ({ name: o.name, lon: o.p[0], lat: o.p[1] })); $('hits').innerHTML = l.map((o, i) => hitRow({ name: o.name, address: o.address, d: me ? km(me, o.p) : 0 }, i, o.i)).join('') || '<p class="soft" style="padding:10px 4px">พิมพ์ชื่อจังหวัด อำเภอ ร้าน หรือสถานที่</p>';
+}
+const hitRow = (d, i, ic) => `<button data-i="${i}">${ic ? svg(ic) : ''}<span>${esc(d.name)}${d.address ? `<small>${esc(d.address)}</small>` : ''}</span>${d.d ? `<em>${far(d.d)}</em>` : ''}</button>`;
+function savePlace(k, o) { mem.set('saved', { ...mem.get('saved', {}), [k]: { name: o.name, p: o.p } }); if (view === 'home') { drawHome(); peek(); } }
+function remember(o) { if (o.me || !o.name || /^หมุด/.test(o.name)) return; mem.set('recent', [{ name: o.name, p: o.p }, ...mem.get('recent', []).filter(q => q.name !== o.name || km(q.p, o.p) > .5)].slice(0, 8)); }
+function put(o) {
+  if ($('find').open) $('find').close(); if (SAVED[target]) { savePlace(target, o.me ? { name: SAVED[target], p: o.p } : o); return toast(`บันทึก${SAVED[target]}แล้ว`); }
+  pin = null; if (target === 'start') start = o; else { remember(o); if (target === 'end' || !end) end = o; else if (target === 'add') vias.push(o); else vias[+target] = o; } if (start === NOWHERE && me) start = mine(); show('route'); route(); fit();
+}
+/* หน้าแรก */
+const CAT = { fuel: ['ปั๊มน้ำมัน', 7311, 'amenity', 'fuel'], food: ['ร้านอาหาร', 7315, 'amenity', 'restaurant'], cafe: ['คาเฟ่', 9376, 'amenity', 'cafe'], store: ['ร้านสะดวกซื้อ', 9361009, 'shop', 'convenience'], hosp: ['โรงพยาบาล', 7321, 'amenity', 'hospital'], ev: ['ที่ชาร์จรถ', 7309, 'amenity', 'charging_station'], hotel: ['ที่พัก', 7314, 'tourism', 'hotel'], police: ['สถานีตำรวจ', 7322, 'amenity', 'police'], atm: ['ตู้ ATM', 7397, 'amenity', 'atm'] };
+function drawHome() {
+  const s = mem.get('saved', {}), r = mem.get('recent', []), h = +new Date(Date.now() + 252e5).toISOString().slice(11, 13), n = mem.get('name', ''), last = mem.get('last', null);
+  $('v-home').innerHTML = `<h2>${h < 11 ? 'สวัสดีตอนเช้า' : h < 16 ? 'สวัสดีตอนบ่าย' : h < 19 ? 'สวัสดีตอนเย็น' : 'สวัสดีตอนค่ำ'}${n ? ' ' + esc(me2()) : ''}</h2>` +
+    (last && Date.now() - last.t < 432e5 ? `<button class="go2" data-h="last">${svg('flag')}<span>ยังไม่ถึง${esc(last.end.name)}<small>เดินทางค้างไว้</small></span><b>ไปต่อ</b></button>` : '') +
+    `<div class="pl">${Object.entries(SAVED).map(([k, t]) => `<button data-h="${k}">${svg(k)}<span><b>${t}</b><small>${s[k] ? (me ? far(km(me, s[k].p)) : 'แตะเพื่อไป') : 'แตะเพื่อตั้ง'}</small></span></button>`).join('')}</div>` +
+    `<div class="cat">${['fuel', 'food', 'cafe', 'store', 'hosp', 'ev', 'hotel'].map(k => `<button data-near-cat="${k}"><i>${svg(k)}</i>${CAT[k][0].replace('น้ำมัน', '').replace('ร้านสะดวกซื้อ', 'สะดวกซื้อ')}</button>`).join('')}<button data-h="sos"><i>${svg('sos')}</i>ฉุกเฉิน</button></div>` +
+    (r.length ? `<h3 style="margin-top:8px">เพิ่งไป</h3>${r.slice(0, 3).map((o, i) => `<button class="rc" data-h="r${i}">${svg('clock')}<span>${esc(o.name)}</span><small>${me ? far(km(me, o.p)) : ''}</small></button>`).join('')}<button class="soft sm" data-h="wipe" style="min-height:44px">ล้างรายการที่เพิ่งไป</button>` : '');
+}
+$('v-home').onclick = e => { const k = e.target.closest('[data-h]')?.dataset.h; if (!k) return; const s = mem.get('saved', {}); if (SAVED[k]) { if (!s[k]) return edit(k); target = 'end'; return put({ ...s[k], name: s[k].name || SAVED[k] }); } if (k === 'sos') return show('sos'); if (k === 'wipe') { mem.set('recent', []); drawHome(); return peek(); } if (k === 'last') { const l = mem.get('last', null); if (!l) return; end = l.end; vias = l.vias || []; if (me) start = mine(); show('route'); route(); return startTrip(); } target = 'end'; put(mem.get('recent', [])[+k.slice(1)]); };
+document.addEventListener('click', e => { const k = e.target.closest('[data-near-cat]')?.dataset.nearCat; if (k) openNear(k); });
+async function openNear(k) {   // รายการใกล้ตัว
+  target = 'end'; $('findT').textContent = CAT[k][0] + 'ใกล้ฉัน'; $('q').hidden = true; document.querySelector('.quick').hidden = true; const n = ++seq; $('hits').innerHTML = '<p class="soft">กำลังหา</p>'; $('find').showModal();
+  const more = `<a class="btn wide" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CAT[k][0])}">ดูเพิ่มใน Google Maps</a>`; if (!me && !await locate()) { if (n === seq) $('hits').innerHTML = '<p class="soft">ต้องเปิด GPS ก่อนถึงจะหาที่ใกล้คุณได้</p>' + more; return; }
+  let l = []; try { l = await nearby(k); } catch (e) { console.warn(e); } if (n !== seq) return; places = l.map(o => ({ name: o.name, lon: o.p[0], lat: o.p[1] })); $('hits').innerHTML = (l.map((o, i) => hitRow(o, i)).join('') || '<p class="soft">ไม่พบในข้อมูลที่มี</p>') + more;
+}
+async function nearby(k) {   // TomTom ก่อน ถ้าไม่ได้ค่อยใช้ OpenStreetMap
+  const p = me || start.p, C = CAT[k], near = l => l.map(o => ({ ...o, d: km(p, o.p) })).sort((a, b) => a.d - b.d).filter((o, i, a) => a.findIndex(q => q.name === o.name && km(q.p, o.p) < .1) === i).slice(0, 15);
+  try { const r = await fetch(`https://api.tomtom.com/search/2/nearbySearch/.json?key=${TT()}&lat=${p[1]}&lon=${p[0]}&radius=30000&limit=30&categorySet=${C[1]}&language=th-TH`, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); const l = (await r.json()).results.map(o => ({ name: o.poi.name, address: (o.address.freeformAddress || '').replace(/, \d{5}$/, ''), p: [o.position.lon, o.position.lat] })); if (l.length) return near(l); } catch (e) { console.warn('nearby', e); }
+  const j = await (await fetch('https://maps.mail.ru/osm/tools/overpass/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(`[out:json][timeout:25];nwr["${C[2]}"="${C[3]}"](around:15000,${p[1]},${p[0]});out center tags 60;`), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: AbortSignal.timeout(30000) })).json(); return near(j.elements.map(e => { const a = e.center || e, g = e.tags; return { name: g['name:th'] || g.name || g.brand || C[0], p: [a.lon, a.lat] }; }));
+}
+async function find(q) {   // ค้นหาจาก Longdo และ TomTom พร้อมกัน เรียงตามชื่อที่ตรงและระยะ
+  const p = me || (start.wait ? null : start.p), tq = async () => { const r = await fetch(`https://api.tomtom.com/search/2/search/${encodeURIComponent(q)}.json?key=${TT()}&countrySet=TH&limit=10&language=th-TH${p ? `&lat=${p[1]}&lon=${p[0]}` : ''}`, { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error(r.status); return (await r.json()).results.map(o => ({ name: o.poi?.name || o.address.freeformAddress, address: (o.address.freeformAddress || '').replace(/, \d{5}$/, ''), lon: o.position.lon, lat: o.position.lat })); };
+  const [a, b] = await Promise.allSettled([ask(q, 20), tq()]); if (a.status === 'rejected' && b.status === 'rejected') throw a.reason; const z = x => String(x).replace(/\s/g, '').toLowerCase(), Z = z(q), l = [...(a.value || []).map((o, i) => ({ ...o, n: i * .06 })), ...(b.value || []).map((o, i) => ({ ...o, n: .5 + i * .06 }))].map(o => ({ ...o, d: p ? km(p, [+o.lon, +o.lat]) : 0 })), sc = o => (z(o.name) === Z ? 0 : z(o.name).startsWith(Z) ? .7 : z(o.name).includes(Z) ? 1.2 : 3) + o.n + (p ? Math.log10(1 + o.d) * .8 : 0);
+  return l.sort((x, y) => sc(x) - sc(y)).filter((o, i, A) => A.findIndex(q => z(q.name) === z(o.name) && km([+q.lon, +q.lat], [+o.lon, +o.lat]) < .3) === i).slice(0, 12);
+}
 $('findX').onclick = () => $('find').close(); $('layX').onclick = () => $('layers').close();
-document.querySelector('.quick').onclick = async e => { const v = e.target.closest('button')?.dataset.e; if (v === 'pin') { $('find').close(); pick(); } if (v === 'me') { toast('กำลังหาตำแหน่ง'); $('find').close(); if (await locate()) put({ name: 'ตำแหน่งของคุณ', p: me, me: true }); } };
+document.querySelector('.quick').onclick = async e => { const v = e.target.closest('button')?.dataset.e; if (v === 'pin') { $('find').close(); pick(); } if (v === 'me') { toast('กำลังหาตำแหน่ง'); $('find').close(); if (me && fix && Date.now() - fix.t < 60000 || await locate()) put(mine()); } };
 function pick() { if (!ready) return toast('แผนที่กำลังโหลด'); setFollow(false); $('pickT').textContent = 'ปักหมุด' + (NAMES[target] || 'จุดผ่าน'); $('aim').hidden = $('pick').hidden = false; }
 const unpick = () => { $('aim').hidden = $('pick').hidden = true; };
 $('pickNo').onclick = unpick; $('pickOk').onclick = () => { const c = map.location(), p = [c.lon, c.lat], t = town(p); unpick(); put({ name: 'หมุดที่ปักไว้' + (t ? ' แถว' + t : ''), p }); };
@@ -1060,15 +1115,15 @@ async function ask(q, limit) {
 }
 
 async function search() {
-  const q = $('q').value.trim(), n = ++seq; if (q.length < 2) return; $('hits').innerHTML = '<p class="soft">กำลังค้นหา</p>';
+  const q = $('q').value.trim(), n = ++seq; if (q.length < 2) return drawOld(); $('hits').innerHTML = '<p class="soft">กำลังค้นหา</p>';
   try {
-    let data = await ask(q, 8); const [first, ...rest] = q.split(/\s+/);
+    let data = await find(q); const [first, ...rest] = q.split(/\s+/);
     if (!data.length && rest.length) { data = await ask(first, 40); const f = data.filter(d => rest.every(w => `${d.name} ${d.address}`.includes(w))); data = (f.length ? f : data).slice(0, 8); }
-    if (n !== seq) return; places = data; $('hits').innerHTML = places.map((d, i) => `<button data-i="${i}">${esc(d.name)}<small>${esc(d.address)}</small></button>`).join('') || '<p class="soft">ไม่พบสถานที่ ลองคำอื่น หรือปักหมุด</p>';
+    if (n !== seq) return; places = data; $('hits').innerHTML = (t => { if (t) places.unshift({ name: t.name, address: 'ตัวเมือง', lon: t.p[0], lat: t.p[1], d: me ? km(me, t.p) : 0 }); return places.map((d, i) => hitRow(d, i)).join(''); })(townOf(q)) || '<p class="soft">ไม่พบสถานที่ ลองคำอื่น หรือปักหมุด</p>';
   } catch { if (n === seq) $('hits').innerHTML = '<p class="soft">ค้นหาไม่ได้ตอนนี้ ใช้ปักหมุดแทนได้</p>'; }
 }
 $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(search, 450); }; $('q').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(typing); search(); $('q').blur(); } };
-$('hits').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.d) return put([CHON, SUKHO][b.dataset.d]); const d = places[b.dataset.i]; put({ name: d.name, p: [+d.lon, +d.lat] }); };
+$('hits').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = places[b.dataset.i]; put({ name: d.name, p: [+d.lon, +d.lat] }); };
 
 /* ---------- ตำแหน่งฉัน ---------- */
 let lookUntil = 0, sideCount = 0, offCount = 0, lastRoute = Date.now(), fix = null, meEl = null, shownP = null, lastDraw = 0, autoFollowed = false, rot = 0, faceH = null, userZ = false, wantZ = 16, jumped = false, camKey = '', northUp = mem.get('north', false);
@@ -1106,10 +1161,10 @@ function spdCams() {
 }
 let voice = mem.get('voice', true), told = {}, offAt = 0;
 let sayQ = 0;
-let vs = { g: 'm', p: .75, r: 1, n: '', ...mem.get('vs', {}) };
+let vs = { g: 'm', p: .75, r: 1, v: 1, n: '', ...mem.get('vs', {}) };
 const thai = () => { try { return speechSynthesis.getVoices().filter(v => /^th/i.test(v.lang)); } catch { return []; } }, MAN = /niwat|\bmale|ชาย/i, WOMAN = /premwadee|achara|kanya|narisa|female|หญิง/i;
 const pickVoice = () => { const l = thai(); return l.find(v => v.name === vs.n) || l.find(v => (vs.g === 'm' ? MAN : WOMAN).test(v.name) && !(vs.g === 'm' && WOMAN.test(v.name))) || l[0]; };
-const pol = t => vs.g === 'm' ? t : t.replace(/(ไหม|อะไร|ไหน|ไหนดี|อะไรดี|นะ|ไง)ครับ/g, '$1คะ').replace(/ครับ/g, 'ค่ะ').replace(/(^|\s|ให้|แต่)ผม(?=ระบบ|เรียก|ยัง|ไม่|จะ|ช่วย)/g, '$1ดิฉัน');
+const pol = t => (t = String(t).replace(/@/g, vs.g === 'm' ? 'ผม' : 'ดิฉัน'), vs.g === 'm') ? t : t.replace(/(ไหม|อะไร|ไหน|ไหนดี|อะไรดี|ไร|นะ|ไง|ล่ะ)ครับ/g, '$1คะ').replace(/ครับ/g, 'ค่ะ').replace(/(^|\s|ให้|แต่)ผม(?=ระบบ|เรียก|ยัง|ไม่|จะ|ช่วย|มี)/g, '$1ดิฉัน');
 function setVs(o) { Object.assign(vs, o); mem.set('vs', vs); drawVs(); }
 function drawVs() {
   $('vG').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === vs.g)); $('vP').value = vs.p; $('vR').value = vs.r; const l = thai();
@@ -1122,7 +1177,7 @@ $('vG').onclick = e => { const g = e.target.dataset.g; if (g) { setVs({ g, p: g 
 function say(t, o = {}) {   // คืน Promise เมื่อพูดจบ  o.talk = บทสนทนา  o.now = สำคัญ แทรกได้
   if (!o.talk && !voice || !window.speechSynthesis) return Promise.resolve(); if (talkOn && !o.talk && !o.now) return Promise.resolve(); if (o.now && talkOn) stopEar(true);
   t = pol(t); return new Promise(ok => { const id = ++sayQ; let done = false; const end = () => { if (!done) { done = true; clearTimeout(k); ok(); } }, k = setTimeout(end, 2500 + t.length * 130);
-    try { const u = new SpeechSynthesisUtterance(t), v = pickVoice(); u.lang = 'th-TH'; if (v) u.voice = v; u.pitch = vs.p; u.rate = vs.r; u.onend = u.onerror = end; const go = () => id === sayQ || !(o.now || o.talk) ? speechSynthesis.speak(u) : end();
+    try { const u = new SpeechSynthesisUtterance(t), v = pickVoice(); u.lang = 'th-TH'; if (v) u.voice = v; u.pitch = vs.p; u.rate = vs.r; u.volume = vs.v; u.onend = u.onerror = end; const go = () => id === sayQ || !(o.now || o.talk) ? speechSynthesis.speak(u) : end();
       if ((o.now || o.talk) && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); setTimeout(go, 90); } else go(); } catch { end(); } });   // Android ทิ้งประโยคใหม่ถ้าสั่งพูดทันทีหลังสั่งหยุด
 }
 /* คำพูด */
@@ -1144,92 +1199,200 @@ function guide() {
 let talkOn = false, talkId = 0, ear = null, answer = null; const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function stopEar(keep) { const e = ear; ear = null; $('talkM').classList.remove('on'); try { e?.abort(); } catch {} if (!keep && answer) { const a = answer; answer = null; a(null); } }
 function hear() {   // เปิดไมค์หนึ่งรอบ
-  if (!SR || !talkOn || ear) return false; const r = new SR(), id = talkId; let txt = '', err = ''; r.lang = 'th-TH'; r.interimResults = true; r.maxAlternatives = 1; ear = r; $('talkM').classList.add('on'); $('talkS').textContent = 'กำลังฟัง พูดได้เลย';
-  r.onresult = e => { txt = [...e.results].map(x => x[0].transcript).join(' ').trim(); $('talkU').textContent = txt; }; r.onerror = e => err = e.error;
-  r.onend = () => { if (ear !== r) return; ear = null; $('talkM').classList.remove('on'); if (id !== talkId) return; $('talkS').textContent = err === 'not-allowed' || err === 'service-not-allowed' ? 'ยังไม่ได้อนุญาตไมค์ พิมพ์หรือแตะคำตอบแทนได้' : err === 'network' ? 'ฟังไม่ได้เพราะเน็ต พิมพ์แทนได้' : txt ? 'ระบบนำทาง' : 'ไม่ได้ยิน แตะไมค์เพื่อพูดอีกครั้ง'; if (txt) reply(txt); else if (answer?.quiet) { const a = answer; answer = null; a(null); } };
+  if (!SR || !talkOn || ear) return false; const r = new SR(), id = talkId; let txt = '', err = ''; r.lang = 'th-TH'; r.interimResults = true; r.maxAlternatives = 4; const free = answer?.quiet !== 'name'; ear = r; $('talkM').classList.add('on'); $('talkS').textContent = 'กำลังฟัง พูดได้เลย';
+  r.onresult = e => { txt = [...e.results].map(x => x[0].transcript).join(' ').trim(); const x = e.results.length === 1 && e.results[0]; if (free && x && x.length > 1 && !heard(txt)) txt = [...x].map(o => o.transcript.trim()).find(heard) || txt; $('talkU').textContent = txt; }; r.onerror = e => err = e.error;
+  r.onend = () => { if (ear !== r) return; ear = null; $('talkM').classList.remove('on'); if (id !== talkId) return; $('talkS').textContent = err === 'not-allowed' || err === 'service-not-allowed' ? 'ยังไม่ได้อนุญาตไมค์ พิมพ์หรือแตะคำตอบแทนได้' : err === 'network' ? 'ฟังไม่ได้เพราะเน็ต พิมพ์แทนได้' : txt ? 'ระบบนำทาง' : 'ไม่ได้ยิน แตะไมค์เพื่อพูดอีกครั้ง'; if (txt) reply(txt); else if (answer?.quiet === true || answer?.quiet === 'opt') { const a = answer; answer = null; a(null); } };
   try { r.start(); } catch { ear = null; $('talkM').classList.remove('on'); return false; } return true;
 }
 function reply(t) { t = t.trim(); if (!t || !answer) return; $('talkU').textContent = t; const a = answer; answer = null; stopEar(true); a(t); }
 async function askYou(t, chips = [], quiet) {   // พูด แล้วรอคำตอบ
-  const id = talkId; t = pol(t); $('talkB').textContent = t; $('talkU').textContent = ''; $('talkS').textContent = 'ระบบนำทาง'; $('talkQ').innerHTML = chips.map(c => `<button type="button">${esc(c)}</button>`).join('');
+  const id = talkId; t = lastLine = pol(t); $('talkB').textContent = t; $('talkU').textContent = ''; $('talkS').textContent = 'ระบบนำทาง'; { const b = c => `<button type="button">${esc(c)}</button>`; $('talkQ').innerHTML = helpOn && quiet === true ? HELP.map(([h, l]) => `<h4>${h}</h4>${l.map(b).join('')}`).join('') : chips.map(b).join(''); $('talkQ').scrollTop = 0; }
   const p = new Promise(ok => { answer = ok; answer.quiet = quiet; }); say(t, { talk: true }).then(() => { if (id === talkId && answer) { if (!hear()) $('talkS').textContent = SR ? 'แตะไมค์เพื่อพูด' : 'เบราว์เซอร์นี้ฟังเสียงไม่ได้ พิมพ์หรือแตะคำตอบ'; } });
-  const r = await p; if (id !== talkId) throw 'stop'; return r;
+  const r = await p; if (id !== talkId) throw 'stop'; if (r && quiet !== true && quiet !== 'name' && !chips.includes(r) && !plainYN.test(cleanT(r).replace(/\s+/g, '')) && known(r)) throw { cmd: r }; return r;
 }
-async function tell(t) { t = pol(t); const id = talkId; $('talkB').textContent = t; $('talkQ').innerHTML = ''; await say(t, { talk: true }); if (id !== talkId) throw 'stop'; }
+async function tell(t) { t = lastLine = pol(t); const id = talkId; $('talkB').textContent = t; $('talkQ').innerHTML = ''; await say(t, { talk: true }); if (id !== talkId) throw 'stop'; }
 function endTalk() { if (talkOn && follow && voice) toast('เสียงบอกทางยังเปิดอยู่ กดไมค์เมื่ออยากถาม'); talkId++; talkOn = false; answer = null; stopEar(true); $('talk').hidden = true; try { speechSynthesis?.cancel(); } catch {} }
-const TAIL = /(ครับผม|ครับ|คับ|ค่ะ|คะ|จ้ะ|จ้า|นะ|หน่อย|ที)+$/, cleanT = t => { let p; t = t.trim(); do { p = t; t = t.replace(TAIL, '').trim(); } while (p !== t); return t; };
-const isNo = t => /ไม่|เปลี่ยน|ยกเลิก|ที่อื่น|ผิด/.test(t), isYes = t => !isNo(t) && /ใช่|ครับ|ค่ะ|คะ|โอเค|ok|ได้|เอา|ไป|เริ่ม|ถูก|ตกลง|เลย|จ้า|อือ|เออ/i.test(t);
-const nameOf = t => cleanT(t).replace(/^(สวัสดี(ครับ|ค่ะ)?\s*)?(ผม|ฉัน|ดิฉัน|หนู|เรา|กู|พี่)?\s*(ชื่อ(ว่า|เล่นว่า|เล่น)?|เรียก(ผม|ฉัน)?ว่า)?\s*/, '').replace(/^คุณ/, '').replace(/(ก็ได้|ก็พอ)$/, '').trim().slice(0, 24);
-const destOf = t => cleanT(t).replace(/^.*?(นำทางไป|เดินทางไป|พาไป|เปลี่ยน(ปลายทาง)?เป็น|จะไป|อยากไป|ขอไป|ไป)(ที่|ยัง|เที่ยว)?\s*/, '').replace(/(กัน|เลย|ดีกว่า|แล้วกัน)$/, '').trim();
-const me2 = () => { const n = mem.get('name', ''); return n ? 'คุณ' + n : 'คุณ'; };
+/* ---------- เข้าใจคำพูด ---------- */
+const TAIL = /(ครับผม|ครับ|คับ|ค่ะ|คะ|จ้ะ|จ้า|จ๊ะ|นะ|หน่อย|สิ|ซิ|ด้วย)+$/, cleanT = t => { let p; t = t.trim(); do { p = t; t = t.replace(TAIL, '').trim(); } while (p !== t); return t; };
+const isNo = t => /ไม่|เปลี่ยน|ยกเลิก|ที่อื่น|ผิด|ยังก่อน|เดี๋ยว/.test(t), isYes = t => !isNo(t) && /ใช่|ครับ|ค่ะ|คะ|โอเค|ok|ได้|เอา|ไป|เริ่ม|ถูก|ตกลง|เลย|จ้า|อือ|อืม|เออ|ลุย|จัด|พร้อม|yes/i.test(t);
+let lastPick = ''; const any = (...a) => { const l = a.filter(x => x !== lastPick); return lastPick = l[Math.floor(Math.random() * l.length)] || a[0]; };
+const TITLE = /^(พี่|น้อง|ลุง|ป้า|น้า|อา|ตา|ยาย|หมอ|ครู|อาจารย์|เฮีย|เจ๊|เจ้|นาย|บอส|หัวหน้า|กัปตัน)/;
+const me2 = () => { const n = mem.get('name', ''); return n ? (TITLE.test(n) ? '' : 'คุณ') + n : 'คุณ'; }, vo = () => mem.get('name', '') ? me2() : '', botName = () => mem.get('bot', '') || 'ระบบนำทาง';
+const nameOf = t => cleanT(t).replace(/^(สวัสดี|หวัดดี|เปลี่ยน(ชื่อ)?|ไม่ใช่|แก้(ชื่อ)?|เอ่อ|อ๋อ|เออ)?(ครับ|ค่ะ)?\s*/, '').replace(/^(ผม|ฉัน|ดิฉัน|หนู|เรา|กู)?\s*(ชื่อ(เล่น)?(ว่า|คือ|เป็น)?|(ให้)?เรียก\s*(ผม|ฉัน|หนู|เรา)?\s*(ว่า)?|เป็น|ว่า)?\s*/, '').replace(/^คุณ\s*/, '').replace(/(ก็ได้|ก็พอ|ดีกว่า|แทน|แล้วกัน|ละกัน)+$/, '').replace(/^["“]|["”]$/g, '').trim();
+const destOf = t => cleanT(t).replace(/^.*?(นำทางไป|เดินทางไป|ขับไป|พาไป|พากลับ|เปลี่ยน(ปลายทาง)?เป็น(ไป)?|เปลี่ยนไป|แวะไป|จะไป|อยากไป|ขอไป|ต้องไป|หาทางไป|ค้นหา|แวะ|ไป|หา)(ที่|ยัง|เที่ยว|หา|แถว)?\s*/, '').replace(/(กัน|กันเลย|เลย|ดีกว่า|แล้วกัน|ละกัน|ให้)+$/, '').trim();
 const today = () => { const d = new Date(), z = { timeZone: 'Asia/Bangkok' }; return `วัน${d.toLocaleDateString('th-TH', { weekday: 'long', ...z }).replace(/^วัน/, '')}ที่ ${d.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', ...z })} เวลา ${sClock(Date.now())}`; };
-async function askName(first) { let n = ''; for (let i = 0; i < 3 && !n; i++) n = nameOf(await askYou(i ? 'ขอชื่ออีกครั้งได้ไหมครับ' : first ? 'สวัสดีครับ ผมระบบนำทาง คุณชื่ออะไรครับ' : 'ให้ผมเรียกว่าอะไรดีครับ') || ''); if (n) mem.set('name', n); }
-async function findPlace(q) {   // หาสถานที่ แล้วถามยืนยัน
-  const z = q.replace(/^(จังหวัด|จ\.|อำเภอ|อ\.|ตัวเมือง|เมือง)\s*/, ''), t = z === SUKHO.name ? SUKHO : z === CHON.name ? CHON : (x => x && { name: x[0], p: [x[1], x[2]] })(TOWN.find(x => x[0] === z)); if (t) return t;
-  let l; try { l = await ask(q, 8); } catch { await tell('ตอนนี้ค้นหาสถานที่ไม่ได้ ลองใหม่อีกครั้งเมื่อเน็ตดีขึ้นนะครับ'); return undefined; }
-  const seen = new Set; for (const d of l.filter(d => !seen.has(d.name) && seen.add(d.name)).slice(0, 3)) { const a = String(d.address || '').split(/\s+/).filter(x => /^(อ\.|จ\.|เขต|กรุงเทพ)/.test(x)).join(' ').replace(/อ\./, 'อำเภอ').replace(/จ\./, 'จังหวัด'); const r = await askYou(`${d.name}${a ? ' ' + a : ''} ใช่ไหมครับ`, ['ใช่', 'ไม่ใช่']); if (isYes(r || '')) return { name: d.name, p: [+d.lon, +d.lat] }; if (r && /เลิก|ยกเลิก/.test(r)) return undefined; }
+const TN = { 'สิบเอ็ด': 11, 'สิบสอง': 12, 'สิบ': 10, 'หนึ่ง': 1, 'สอง': 2, 'สาม': 3, 'สี่': 4, 'ห้า': 5, 'หก': 6, 'เจ็ด': 7, 'แปด': 8, 'เก้า': 9 }, NUM = '(\\d{1,2}|' + Object.keys(TN).join('|') + ')', num = x => TN[x] ?? +x;
+function timeOf(k) {   // เวลาแบบไทย เช่น สี่ทุ่มครึ่ง ตีสอง บ่ายสาม 21.30
+  let h = null, m = /ครึ่ง/.test(k) ? 30 : 0, r; if (r = k.match(/(\d{1,2})[:.](\d{2})/)) { h = +r[1]; m = +r[2]; } else if (/เที่ยงคืน/.test(k)) h = 0; else if (/เที่ยง/.test(k)) h = 12; else if (r = k.match(new RegExp(NUM + 'ทุ่ม'))) h = 18 + num(r[1]); else if (/ทุ่ม/.test(k)) h = 19; else if (r = k.match(new RegExp('ตี' + NUM))) h = num(r[1]); else if (r = k.match(new RegExp('บ่าย' + NUM))) h = 12 + num(r[1]); else if (/บ่ายโมง/.test(k)) h = 13; else if (r = k.match(new RegExp(NUM + 'โมงเย็น'))) h = 12 + num(r[1]); else if (r = k.match(new RegExp(NUM + '(โมง|นาฬิกา)'))) h = num(r[1]);
+  if (h === null || h > 24) return 0; const d = new Date(Date.now() + 252e5); let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h % 24, m) - 252e5; while (t < Date.now()) t += 864e5; return t;
+}
+/* ---------- หาสถานที่จากคำพูด ---------- */
+const ALIAS = { 'พระนครศรีอยุธยา': 'อยุธยา', 'กรุงเทพมหานคร': 'กรุงเทพ', 'กรุงเทพฯ': 'กรุงเทพ', 'กทม': 'กรุงเทพ', 'กทม.': 'กรุงเทพ', 'โคราช': 'นครราชสีมา', 'อุบล': 'อุบลราชธานี', 'อุดร': 'อุดรธานี', 'สุราษฎร์': 'สุราษฎร์ธานี', 'สุราษ': 'สุราษฎร์ธานี', 'แปดริ้ว': 'ฉะเชิงเทรา', 'พิดโลก': 'พิษณุโลก', 'ประจวบ': 'ประจวบคีรีขันธ์', 'นครศรี': 'นครศรีธรรมราช', 'กาญจน์': 'กาญจนบุรี' };
+function townOf(q) { let z = q.replace(/\s/g, '').replace(/^(ใน)?(ตัว)?(จังหวัด|จ\.|อำเภอ|อ\.|เมือง)/, ''); z = ALIAS[z] || z; const x = TOWN.find(x => x[0] === z); if (!x || z === 'เลย' && !/จังหวัด|เมือง/.test(q)) return null; return z === SUKHO.name ? { name: z, p: SUKHO.p } : { name: z, p: [x[1], x[2]] }; }
+function lev(a, b) { let r = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = r[0]; r[0] = i; for (let j = 1; j <= b.length; j++) { const q = r[j]; r[j] = Math.min(q + 1, r[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } } return r[b.length]; }
+function likeTown(q) {   // เผื่อฟังเพี้ยน เช่น เชียงไหม → เชียงใหม่
+  const z = q.replace(/\s/g, '').replace(/^(จังหวัด|อำเภอ|เมือง)/, ''); if (z.length < 5 || z.length > 16) return null; let b = null, d = 9; for (const x of TOWN) { if (Math.abs(x[0].length - z.length) > 2) continue; const v = lev(z, x[0]); if (v < d) { d = v; b = x[0]; } } return d <= (z.length > 7 ? 2 : 1) || d === 2 && b && b.slice(0, 4) === z.slice(0, 4) ? townOf(b) : null;
+}
+const heard = t => known(t) || !!townOf(destOf(t) || cleanT(t));
+const savedOf = q => { const s = mem.get('saved', {}), z = q.replace(/\s/g, ''); return /^(ที่)?บ้าน(ผม|ฉัน|เรา)?$/.test(z) ? ['home', s.home] : /^(ที่)?(ทำงาน|ออฟฟิศ|บริษัท)(ผม|ฉัน|เรา)?$/.test(z) ? ['work', s.work] : null; };
+async function findPlace(q) {   // คืนสถานที่  null = ไม่เจอ  undefined = เลิก
+  const sv = savedOf(q); if (sv) { if (sv[1]) return sv[1]; const n = SAVED[sv[0]], r = await askYou(`ยังไม่ได้บันทึก${n}ไว้ครับ ${n}อยู่ที่ไหนครับ`, ['ใช้ตำแหน่งนี้', 'ยกเลิก']); if (/ยกเลิก|ไม่/.test(r || 'ไม่')) return undefined; if (/ตำแหน่งนี้|ที่นี่|ตรงนี้/.test(r)) { if (me) savePlace(sv[0], { name: n, p: me }); await tell(me ? `บันทึกที่นี่เป็น${n}แล้วครับ` : 'ยังไม่ได้ตำแหน่งของคุณครับ'); return undefined; } const o = await findPlace(destOf(r)); if (o) savePlace(sv[0], { name: o.name, p: o.p }); return o; }
+  const t = townOf(q) || likeTown(q); if (t) return t; const old = mem.get('recent', []).find(o => o.name.replace(/\s/g, '').includes(q.replace(/\s/g, '')) && q.length > 3); if (old) return old;
+  let l; $('talkS').textContent = 'กำลังค้นหา ' + q; try { l = await find(q); } catch { await tell('ตอนนี้ค้นหาสถานที่ไม่ได้ครับ ลองใหม่เมื่อเน็ตดีขึ้นนะครับ'); return undefined; }
+  const seen = new Set; l = l.filter(d => !seen.has(d.name) && seen.add(d.name)).slice(0, 4); for (const [i, d] of l.entries()) { const a = String(d.address || '').split(/\s+/).filter(x => /^(อ\.|จ\.|เขต|กรุงเทพ)/.test(x)).join(' ').replace(/อ\./, 'อำเภอ').replace(/จ\./, 'จังหวัด');
+    const r = await askYou(`${i ? any('งั้นเป็น ', 'หรือว่า ') : ''}${d.name}${a ? ' ' + a : ''}${d.d ? ` ห่างราว ${sFar(d.d)}` : ''} ใช่ไหมครับ`, ['ใช่', i < l.length - 1 ? 'ไม่ใช่ อันอื่น' : 'ไม่ใช่', 'ยกเลิก']); if (r && /เลิก|พอแล้ว/.test(r)) return undefined; if (isYes(r || '')) return { name: d.name, p: [+d.lon, +d.lat] }; if (r && !/ไม่|อื่น|ผิด|ต่อไป/.test(r) && cleanT(r).length > 2) return findPlace(destOf(r) || cleanT(r)); }
   return null;
 }
-async function setDest(first) {   // คุยเรื่องปลายทางจนได้เส้นทาง
-  let q = first; for (let i = 0; i < 4; i++) {
-    if (!q) q = destOf(await askYou(i ? 'จะไปที่ไหนดีครับ บอกชื่อจังหวัด อำเภอ หรือชื่อสถานที่ได้เลย' : `${me2()}จะเดินทางไปไหนดีครับ`, i ? [] : ['สุโขทัย']) || ''); if (!q) continue;
-    const o = await findPlace(q); if (o === undefined) return false; if (o) { if (o.name !== end.name || o.p[0] !== end.p[0]) { vias = []; target = 'end'; put(o); } return go2(); } q = ''; if (i < 3) await tell('ยังหาไม่เจอครับ');
-  } await tell('ลองพิมพ์ชื่อในช่องปลายทางด้านบนแทนได้ครับ'); return false;
+async function routeLine(pre = '') {   // รอเส้นทาง แล้วสรุปให้ฟัง
+  if (!start.me) { $('talkS').textContent = 'กำลังหาตำแหน่งของคุณ'; if (start.wait && await locate(true)) { start = mine(); route(); } else if (start.wait) return 'ผมยังไม่ได้ตำแหน่งของคุณครับ ช่วยเปิด GPS และอนุญาตในเบราว์เซอร์ หรือเลือกต้นทางเองด้านบนครับ'; }
+  $('talkS').textContent = 'กำลังคำนวณเส้นทาง'; const id = talkId; for (let i = 0; i < 50 && !(len() && leftSecs); i++) { await sleep(400); if (id !== talkId) throw 'stop'; } if (!len()) return 'คำนวณเส้นทางไม่ได้ตอนนี้ครับ ลองใหม่อีกครั้งนะครับ';
+  const j = jams().find(j => j.lv > 1), base1 = `${pre}ไป${end.name} ระยะทาง ${sFar(len() - meS())} ใช้เวลาราว ${sDur(leftSecs)} จะถึงประมาณ ${sClock(Date.now() + leftSecs * 1000)} ${j ? `มีรถติด${place((j.a + j.b) / 2)}` : 'ไม่เจอช่วงรถติดหนัก'}`; if (follow || !start.me) return base1 + ' ครับ'; expect = 'start'; return base1 + ' เริ่มเดินทางเลยไหมครับ';
 }
-async function go2() {   // บอกระยะ แล้วถามเริ่ม
-  if (!start.me) { $('talkB').textContent = 'กำลังหาตำแหน่งของคุณ'; if (await locate(true)) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); } else await tell('ผมยังไม่ได้ตำแหน่งของคุณ ช่วยเปิด GPS และอนุญาตในเบราว์เซอร์ด้วยครับ'); }
-  $('talkB').textContent = 'กำลังคำนวณเส้นทาง'; const id = talkId; for (let i = 0; i < 40 && !(len() && leftSecs); i++) { await sleep(500); if (id !== talkId) throw 'stop'; } if (!len()) { await tell('คำนวณเส้นทางไม่ได้ตอนนี้ ลองใหม่อีกครั้งนะครับ'); return false; }
-  if (!start.me) return true; const j = jams().find(j => j.lv > 1), r = await askYou(`ไป${end.name} ระยะทาง ${sFar(len() - meS())} ใช้เวลาราว ${sDur(leftSecs)} จะถึงประมาณ ${sClock(Date.now() + leftSecs * 1000)} ${j ? `มีรถติด${place(j.a)}` : 'ตอนนี้ไม่เจอช่วงรถติดหนัก'} เริ่มเดินทางเลยไหมครับ`, ['เริ่มเลย', 'ยังก่อน', 'เปลี่ยนที่']);
-  if (/เปลี่ยน|ที่อื่น/.test(r || '')) return setDest(''); if (isYes(r || '')) { startTrip(false, true); await tell(`เริ่มเดินทางแล้วครับ${me2()} ผมจะบอกทางด้วยเสียงให้ตลอด อยากถามอะไรกดไมค์ได้เลย`); endTalk(); return true; } await tell('ได้ครับ พร้อมเมื่อไหร่กดปุ่มเริ่มเดินทางได้เลย'); return true;
+async function goTo(q) {   // เปลี่ยนปลายทาง
+  for (let i = 0; i < 3; i++) { if (!q) { const r = await askYou(any(`จะไปไหนดีครับ${vo()}`, 'จะไปที่ไหนครับ บอกชื่อจังหวัด อำเภอ หรือสถานที่ได้เลย'), destChips()); if (!r || /ยกเลิก|ไม่ไป|ไม่มี/.test(r)) return any('ได้ครับ', 'ไม่เป็นไรครับ'); q = destOf(r) || cleanT(r); if (/ที่เดิม|ล่าสุด/.test(r)) { const o = mem.get('recent', [])[0]; if (o) return setEnd(o); } }
+    const o = await findPlace(q); if (o === undefined) return any('ได้ครับ มีอะไรอีกไหมครับ', 'โอเคครับ ว่ามาได้เลย'); if (o) return setEnd(o); q = ''; if (i < 2) await tell('ยังหาไม่เจอครับ ลองบอกชื่อเต็มหรือบอกจังหวัดด้วยนะครับ'); }
+  return 'หาไม่เจอจริงๆ ครับ ลองพิมพ์ในช่องค้นหาด้านบน หรือปักหมุดบนแผนที่ได้ครับ';
 }
-function answerTo(t) {   // ตอบคำถามจากข้อมูลบนหน้าเว็บเท่านั้น
-  const m = meS(), L = len(), none = 'ยังไม่มีเส้นทางครับ', s1 = s => `อีก ${sFar(s - m)} ราว ${sDur(timeTo(s))}`;
-  if (/กี่โมงแล้ว|วันที่เท่า|วันอะไร|เวลาเท่าไ/.test(t)) return `วันนี้${today()} ครับ`;
-  if (/ฝน/.test(t)) return $('rain').textContent.replace(/^ฝน:\s*/, '').replace(/ น\./g, ' นาฬิกา') || 'ยังไม่มีข้อมูลฝนครับ';
-  if (/มืด|แดด|กลางคืน/.test(t)) { const d = dayInfo(); return d.day ? `จะมืดราว ${sClock(d.next)} ครับ` : 'ตอนนี้กลางคืนแล้ว เปิดไฟหน้าด้วยนะครับ'; }
-  if (/อยู่(ที่)?ไหน|แถวไหน|จังหวัดอะไร|ถึงไหน/.test(t)) return me ? `ตอนนี้อยู่${town(me) ? 'แถว' + town(me) : 'บนเส้นทาง'}${provAt(m) ? ' จังหวัด' + provAt(m) : ''}${sName(road(m)) ? ' บน' + sName(road(m)) : ''} ครับ` : 'ผมยังไม่ได้ตำแหน่งของคุณครับ';
-  if (/ปั๊ม|น้ำมัน|ห้องน้ำ/.test(t)) { const f = fuelList()[0]; return f ? `ปั๊มถัดไป ${f.f[2].replace(/ แถว.*/, '')} อีก ${sFar(f.x.d)} อยู่ซ้ายมือครับ` : 'ยังไม่เจอปั๊มข้างหน้าในข้อมูลครับ'; }
-  if (/พัก/.test(t)) { const r = stops().find(o => o.o[0] === 'r'); if (r) return `จุดพักถัดไป ${r.o[3] || ''} อีก ${sFar(r.x.d)} ครับ`; const f = fuelList()[0]; return f ? `ไม่เจอจุดพักรถข้างหน้า แต่มีปั๊มอีก ${sFar(f.x.d)} ครับ` : 'ยังไม่เจอจุดพักข้างหน้าในข้อมูลครับ'; }
-  if (/กล้อง|จับความเร็ว/.test(t)) { const c = spdCams().find(c => c.s > m); return c ? `${c.old ? 'อาจมี' : 'มี'}กล้องจับความเร็ว ${s1(c.s)}${c.max ? ' จำกัด ' + c.max : ''} ครับ แต่ข้อมูลมีไม่ครบ ดูป้ายข้างทางด้วยนะครับ` : 'ไม่เจอในข้อมูลที่มีครับ แต่ข้อมูลไม่ครบ ดูป้ายข้างทางด้วยนะครับ'; }
-  if (/ความเร็ว|วิ่งเท่าไ/.test(t)) return fix && !lost() ? `ตอนนี้ราว ${Math.round(speedNow * 3.6)} กิโลเมตรต่อชั่วโมงครับ` : 'ยังวัดความเร็วไม่ได้ครับ';
-  if (/ไฟแดง|ไฟจราจร/.test(t)) { const l = lights(); return l.length ? `แยกไฟแดงถัดไป ${s1(l[0])} ครับ ผมไม่รู้ว่าตอนนี้ไฟเขียวหรือแดงนะครับ` : 'ไม่เจอแยกไฟแดงข้างหน้าในข้อมูลครับ'; }
-  if (/เลน/.test(t)) { const q = laneNow(); return q.c ? `ช่วงนี้ฝั่งเรามี ${q.c.n} เลน${q.nx ? ` อีก ${sFar(q.nx.a - m)} ${laneWord(q.c, q.nx)}` : ''} ครับ` : 'ยังไม่มีข้อมูลเลนช่วงนี้ครับ'; }
-  if (/ติด|จราจร|รถเยอะ/.test(t)) { if (!L) return none; const j = jams().find(j => j.lv > 1) || jams()[0]; return j ? `${LV[j.lv].replace(/^ติด/, 'รถติด')}${place((j.a + j.b) / 2)} ${j.a <= m ? 'ช่วงนี้เลย' : 'อีก ' + sFar(j.a - m)} ยาว ${sFar(j.b - j.a)} วิ่งได้ราว ${Math.round(j.v)} กิโลเมตรต่อชั่วโมงครับ` : scanned ? 'ข้างหน้าไม่เจอช่วงรถติดครับ' : 'กำลังเช็กรถติดอยู่ครับ'; }
-  if (/เลี้ยว|ทางไหน|ไปทางไหน/.test(t)) { const n = nextTurn(); return n ? `อีก ${sFar(n.from - m)} ${sTurn(n)} ครับ` : L ? 'ตรงไปตามทางครับ' : none; }
-  if (/ถึง|อีกนาน|กี่กิโล|กี่นาที|กี่ชั่วโมง|ไกล|เหลือ/.test(t)) return L ? `เหลืออีก ${sFar(L - m)} ราว ${sDur(leftSecs)} จะถึง${end.name}ประมาณ ${sClock(Date.now() + leftSecs * 1000)} ครับ` : none;
-  return '';
+async function setEnd(o) { if (!end || o.name !== end.name || o.p[0] !== end.p[0]) { vias = []; target = 'end'; leftSecs = 0; put({ name: o.name, p: o.p }); } return routeLine(); }
+async function addVia(o) { o = { name: o.name || o.n, p: o.p }; if (!end) return setEnd(o); if (vias.length > 3) return 'แวะได้ไม่เกิน 4 จุดครับ'; vias.push({ name: o.name, p: o.p }); vias.sort((a, b) => (snapAt(a.p)?.s || 0) - (snapAt(b.p)?.s || 0)); pin = null; route(); return `เพิ่มจุดแวะ ${o.name} แล้วครับ`; }
+const mine = () => ({ name: 'ตำแหน่งของคุณ', p: me, me: true });
+async function quick(p) { const r = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${here()[1]},${here()[0]}:${p[1]},${p[0]}/json?key=${TT()}&traffic=true&routeRepresentation=summaryOnly`, { signal: AbortSignal.timeout(12000) }); return (await r.json()).routes[0].summary; }
+async function howFar(x) {   // ระยะและเวลาไปที่ที่ถาม อยู่บนเส้นทางหรือไม่ก็ได้
+  const m = meS(), z = x.replace(/^(ที่|ตัว)?(จังหวัด|เมือง|อำเภอ)/, ''), al = ALIAS[z] || z;
+  if (len()) { const pv = provs.find(p => p.n === al || p.n === z), tw = TOWN.find(t => t[0] === al), rt = tw && reach([tw[1], tw[2]], 10), pn = points().find(p => p.t.includes(al)), s = rt?.road && rt.s > m ? rt.s : pn && pn.s > m ? pn.s : pv && pv.a > m ? pv.a : null; if (s !== null) return `ถึง${al} อีก ${sFar(s - m)} ราว ${sDur(timeTo(s))} น่าจะ ${sClock(etaAt(s))} ครับ`; if (pv && pv.b > m) return `ตอนนี้อยู่ใน${pv.n}แล้วครับ`; }
+  if (!me && start.wait) return 'ผมยังไม่ได้ตำแหน่งของคุณ เลยบอกระยะไม่ได้ครับ'; const o = await findPlace(x); if (!o) return o === null ? `หา${x}ไม่เจอครับ` : 'ได้ครับ'; let a = ''; try { const q = await quick(o.p); a = `ไป${o.name}จากตรงนี้ ${sFar(q.lengthInMeters / 1000)} ราว ${sDur(q.travelTimeInSeconds)}`; } catch { a = `${o.name}ห่างจากตรงนี้ราว ${sFar(km(here(), o.p))} วัดเป็นเส้นตรง`; }
+  const r = await askYou(a + ' ครับ ให้ตั้งเป็นปลายทางเลยไหม', ['ไปเลย', 'แค่ถาม']); return r && isYes(r) && !/แค่ถาม/.test(r) ? setEnd(o) : any('ได้ครับ', 'โอเคครับ มีอะไรอีกไหมครับ');
 }
-const ASK = ['อีกกี่นาทีถึง', 'รถติดไหม', 'ปั๊มถัดไป', 'ไปที่อื่น'];
-async function chat(open) {   // ถามตอบไปเรื่อยๆ จนเงียบหรือบอกพอ
-  let line1 = open || `ว่าไงครับ${me2()}`, miss = 0; for (;;) {
-    const r = await askYou(line1, follow ? [...ASK.slice(0, 3), 'จบเดินทาง'] : ASK, true); if (!r) { if (miss++) return endTalk(); line1 = 'มีอะไรให้ช่วยอีกไหมครับ'; continue; } const t = cleanT(r); miss = 0;
-    if (/ขอบคุณ|ไม่มี(แล้ว|อะไร)?$|พอแล้ว|แค่นี้|ไม่เป็นไร|บาย/.test(t)) { await tell('ยินดีครับ เดินทางปลอดภัยนะครับ'); return endTalk(); }
-    if (/ปิดเสียง|เงียบ/.test(t)) { voice = false; mem.set('voice', false); $('s-voice').setAttribute('aria-pressed', false); await tell('ปิดเสียงบอกทางแล้วครับ'); return endTalk(); }
-    if (/ทำอะไรได้|ช่วยอะไรได้|มีอะไรบ้าง|ใช้ยังไง/.test(t)) { line1 = 'ผมบอกเวลาถึง รถติด ปั๊ม ไฟแดง เลน กล้องจับความเร็ว ฝน และตำแหน่งตอนนี้ได้ครับ สั่งแวะปั๊ม เปลี่ยนปลายทาง ดูทั้งเส้นทาง เปลี่ยนแผนที่ หรือเปลี่ยนเสียงก็ได้'; continue; }
-    if (/เสียง(ผู้)?(ชาย|หญิง)/.test(t)) { const g = /หญิง/.test(t) ? 'f' : 'm'; setVs({ g, p: g === 'm' ? .75 : 1.1, n: '' }); line1 = 'เปลี่ยนเสียงแล้วครับ แบบนี้ดีไหมครับ'; continue; }
-    if (/พูด.*(ช้า|เร็ว)|(ช้า|เร็ว)(ลง|ขึ้น|หน่อย)/.test(t)) { setVs({ r: Math.max(.7, Math.min(1.4, vs.r + (/ช้า/.test(t) ? -.15 : .15))) }); line1 = 'ปรับความเร็วแล้วครับ เท่านี้พอดีไหมครับ'; continue; }
-    if (/เสียง.*(ทุ้ม|ต่ำ|สูง|แหลม)|ทุ้มกว่า|สูงกว่า/.test(t)) { setVs({ p: Math.max(.5, Math.min(1.5, vs.p + (/ทุ้ม|ต่ำ/.test(t) ? -.15 : .15))) }); line1 = 'ปรับเสียงแล้วครับ แบบนี้ดีไหมครับ'; continue; }
-    if (/แวะ/.test(t)) { const f = /ปั๊ม|น้ำมัน|ห้องน้ำ/.test(t) && fuelList()[0]; if (f) { const n = f.f[2].replace(/ แถว.*/, ''); if (isYes(await askYou(`แวะปั๊ม ${n} อีก ${sFar(f.x.d)} ใช่ไหมครับ`, ['ใช่', 'ไม่ใช่']) || '')) { target = 'add'; vias.unshift({ name: 'ปั๊ม ' + n, p: [f.f[0], f.f[1]] }); drawStops(); route(); line1 = 'เพิ่มจุดแวะให้แล้วครับ'; } else line1 = 'ได้ครับ ไม่แวะ'; } else line1 = 'ตอนนี้ผมเพิ่มจุดแวะให้ได้เฉพาะปั๊มข้างหน้าครับ'; continue; }
-    if (/ดาวเทียม|แผนที่(ปกติ|ธรรมดา)/.test(t)) { sat = /ดาวเทียม/.test(t); mem.set('sat', sat); setBase(); line1 = sat ? 'เปิดภาพดาวเทียมแล้วครับ' : 'กลับเป็นแผนที่ปกติแล้วครับ'; continue; }
-    if (/(สาม|3|สอง|2) ?(มิติ|d|ดี)/i.test(t)) { d3 = /สาม|3/.test(t); mem.set('d3', d3); drawGo(); line1 = follow ? 'เปลี่ยนมุมมองแล้วครับ' : 'ตั้งไว้แล้วครับ จะเห็นตอนเริ่มเดินทาง'; continue; }
-    if (/ทั้งเส้น|ภาพรวม/.test(t)) { fit(); line1 = 'นี่คือทั้งเส้นทางครับ'; continue; }
-    if (/ฉุกเฉิน|รถเสีย|อุบัติเหตุ|รถชน/.test(t)) { show('sos'); await tell('เปิดเบอร์ฉุกเฉินให้แล้วครับ เจ็บป่วยโทร 1669 ตำรวจทางหลวงโทร 1193'); return endTalk(); }
-    if (/เปิดเสียง/.test(t)) { voice = true; mem.set('voice', true); $('s-voice').setAttribute('aria-pressed', true); line1 = 'เปิดเสียงบอกทางแล้วครับ'; continue; }
-    if (/เปลี่ยนชื่อ|(ผม|ฉัน|หนู)ชื่อ|เรียก(ผม|ฉัน)ว่า/.test(t)) { const n = /เปลี่ยนชื่อ/.test(t) ? '' : nameOf(t); if (n) mem.set('name', n); else await askName(); line1 = `ได้ครับ${me2()}`; continue; }
-    if (/จบ(การ)?เดินทาง|หยุดนำทาง|เลิกนำทาง/.test(t)) { if (isYes(await askYou('ให้จบการเดินทางเลยไหมครับ', ['ใช่', 'ไม่ใช่']) || '')) { setFollow(false); await tell('จบการเดินทางแล้วครับ'); return endTalk(); } line1 = 'ได้ครับ ไปต่อ'; continue; }
-    if (/^เริ่ม|ออกเดินทาง/.test(t) && !follow && len()) { await go2(); return endTalk(); }
-    const a = /^(ไป|นำทาง|เปลี่ยนปลายทาง|พาไป|อยากไป|จะไป)/.test(t) && !/ทางไหน/.test(t) ? '' : answerTo(t); if (a) { line1 = a; continue; }
-    if (/ไป|นำทาง|เปลี่ยนปลายทาง/.test(t)) { const q = destOf(t); await setDest(/ที่อื่น|ปลายทาง|^ไป$|^$/.test(q) || q === 'อื่น' ? '' : q); return endTalk(); }
-    line1 = 'เรื่องนี้ผมยังตอบไม่ได้ครับ ลองถามเรื่องเวลาถึง รถติด ปั๊ม ไฟแดง เลน หรือบอกว่าจะไปไหนก็ได้';
-  }
+/* ---------- สิ่งที่อยู่ข้างหน้า ถามต่อได้ว่า "แล้วอันต่อไปล่ะ" ---------- */
+let lastK = null, lastLine = '', expect = '', greeted = 0; const END = Symbol('จบ');
+const BRANDS = [[/ปตท|ptt/i, 'ปตท'], [/บางจาก/, 'บางจาก'], [/เชลล์|เชล|shell/i, 'เชลล์'], [/พีที|\bpt\b/i, 'พีที'], [/คาลเท็กซ์|caltex/i, 'คาลเท็กซ์'], [/เอสโซ่|esso/i, 'เอสโซ่']];
+const AHEAD = {
+  fuel: () => fuelList().filter(o => !lastK?.brand || o.f[2].includes(lastK.brand)).map(o => ({ d: o.x.d, p: [o.f[0], o.f[1]], n: 'ปั๊ม ' + o.f[2].replace(/ แถว.*/, ''), e: ' อยู่ซ้ายมือ' })),
+  light: () => lights().map(s => ({ d: s - meS(), n: 'แยกไฟแดง', e: '' })), cam: () => spdCams().map(c => ({ d: c.s - meS(), n: (c.old ? 'จุดที่อาจมี' : '') + 'กล้องจับความเร็ว', e: c.max ? ' จำกัด ' + c.max : '' })).filter(o => o.d > 0),
+  toll: () => stops().filter(o => o.o[0] === 't').map(o => ({ d: o.x.d, p: o.p, n: o.o[3] || 'ด่านเก็บเงิน', e: '' })), rest: () => stops().filter(o => o.o[0] === 'r').map(o => ({ d: o.x.d, p: o.p, n: 'จุดพัก ' + (o.o[3] || ''), e: '' })), ev: () => stops().filter(o => o.o[0] === 'c').map(o => ({ d: o.x.d, p: o.p, n: 'ที่ชาร์จ ' + (o.o[3] || ''), e: '' })),
+  turn: () => mePos ? steps.filter(q => TURN[q.type] && q.type > 6 && q.from > mePos.s + .01).map(q => ({ d: q.from - mePos.s, n: sTurn(q), e: '', turn: true })) : [],
+  jam: () => jams().map(j => ({ d: Math.max(0, j.a - meS()), n: LV[j.lv].replace(/^ติด/, 'รถติด') + place((j.a + j.b) / 2), e: ` ยาว ${sFar(j.b - Math.max(j.a, meS()))} วิ่งได้ราว ${Math.round(j.v)} กิโลเมตรต่อชั่วโมง` }))
+};
+const KN = { fuel: 'ปั๊ม', light: 'แยกไฟแดง', cam: 'กล้องจับความเร็ว', toll: 'ด่านเก็บเงิน', rest: 'จุดพักรถ', ev: 'ที่ชาร์จรถ', turn: 'ทางเลี้ยว', jam: 'ช่วงรถติด' };
+function nextOf(kind, i = 0, brand) {
+  lastK = { kind, i, brand }; const l = AHEAD[kind](), o = l[i], more = kind === 'cam' ? ' ข้อมูลมีไม่ครบ ดูป้ายข้างทางด้วยนะครับ' : ''; if (!o) return i ? `ไม่เจอ${KN[kind]}ถัดจากนั้นแล้วครับ` : kind === 'jam' ? (scanned ? any('ข้างหน้าไม่เจอรถติดครับ ไปได้สบาย', 'ตอนนี้ทางโล่งครับ ไม่เจอช่วงรถติด') : 'กำลังเช็กรถติดอยู่ครับ') : kind === 'turn' ? 'ตรงไปตามทางได้เลยครับ' : `ไม่เจอ${KN[kind]}${brand || ''}ข้างหน้าในข้อมูลครับ${more}`;
+  return `${i ? 'ถัดไปเป็น ' : ''}${kind === 'turn' ? `อีก ${sFar(o.d)} ${o.n}` : `${o.n} ${o.d < .05 ? 'อยู่ตรงนี้เลย' : `อีก ${sFar(o.d)} ราว ${sDur(timeTo(meS() + o.d))}`}${o.e}`} ครับ${kind === 'light' && !i ? ' ผมไม่รู้ว่าตอนนี้ไฟเขียวหรือแดงนะครับ' : ''}${more}`;
 }
+async function nearTalk(cat) {   // หาของใกล้ตัว แล้วชวนไป
+  if (!me && !await locate(true)) return 'ผมยังไม่ได้ตำแหน่งของคุณครับ เปิด GPS ก่อนนะครับ'; $('talkS').textContent = 'กำลังหา' + CAT[cat][0]; let l = []; try { l = await nearby(cat); } catch (e) { console.warn(e); } if (!l.length) return `หา${CAT[cat][0]}ใกล้ๆ ไม่เจอครับ`;
+  for (const [i, o] of l.slice(0, 4).entries()) { const r = await askYou(`${i ? 'ถัดไปเป็น ' : CAT[cat][0] + 'ใกล้สุดคือ '}${o.name} ห่างราว ${sFar(o.d)} ${follow || end ? 'ให้แวะไหมครับ' : 'ไปไหมครับ'}`, [end ? 'แวะเลย' : 'ไปเลย', 'ที่อื่น', 'ไม่เป็นไร'], 'opt'); if (!r || /ไม่เป็นไร|ไม่ไป|ไม่แวะ|ยกเลิก|พอแล้ว/.test(r)) return any('ได้ครับ', 'โอเคครับ'); if (isYes(r)) return end ? addVia(o) : setEnd(o); }
+  return 'หมดรายการใกล้ๆ แล้วครับ';
+}
+const rainSay = () => { const t = $('rain').textContent.replace(/^ฝน:\s*/, '').trim(); return !t ? '' : (/^บนทาง/.test(t) ? 'น่าจะเจอฝน' : 'เรื่องฝน ') + t.replace(/(\d{1,2}):(\d{2})( น\.)?/g, (_, a, b) => `${+a} นาฬิกา${+b ? ` ${+b} นาที` : ''}`).replace(/[()]/g, '').replace(/%/g, ' เปอร์เซ็นต์'); };
+const cond = c => c < 1 ? 'ฟ้าใส' : c < 3 ? 'มีเมฆบางส่วน' : c < 4 ? 'เมฆมาก' : c < 50 ? 'มีหมอก' : c < 60 ? 'ฝนปรอย' : c < 70 ? 'มีฝน' : c < 90 ? 'ฝนตกเป็นช่วง' : 'ฝนฟ้าคะนอง';
+async function weather() { const p = here(); try { const q = (await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p[1]}&longitude=${p[0]}&current=temperature_2m,weather_code,relative_humidity_2m&timezone=Asia%2FBangkok`, { signal: AbortSignal.timeout(9000) })).json()).current; const rn = rainSay(); return `ตอนนี้แถวนี้ ${Math.round(q.temperature_2m)} องศา ${cond(q.weather_code)}ครับ${end && rn ? ' ' + rn : ''}`; } catch { return 'ดูอากาศไม่ได้ตอนนี้ครับ'; } }
+function setName(n) { mem.set('name', n.slice(0, 24)); mem.set('noname', false); return any(`ได้ครับ ต่อไปจะเรียก${me2()}นะครับ`, `ยินดีที่ได้รู้จักครับ${me2()}`, `จำได้แล้วครับ${me2()}`); }
+async function askName(first) {
+  for (let i = 0; i < 3; i++) { const r = await askYou(i ? 'ขอชื่ออีกครั้งได้ไหมครับ' : first ? `สวัสดีครับ @${botName()} คุณชื่ออะไรครับ` : 'ให้เรียกว่าอะไรดีครับ', ['ไม่บอก'], 'name'); if (!r) continue; if (/ไม่บอก|ไม่ต้อง|ข้าม|ไม่อยาก|เรียกอะไรก็ได้/.test(r)) { mem.set('noname', true); return 'ได้ครับ ไม่เป็นไร'; } if (first && /^(จะ|อยาก)?(ไป|พาไป|นำทาง)/.test(r)) { mem.set('noname', true); return { t: r }; } const n = nameOf(r); if (n && n.length <= 24 && !/อะไร|ทำไม|ไหม$/.test(n)) return setName(n); }
+  return 'ไม่เป็นไรครับ ไว้บอกทีหลังได้';
+}
+const press1 = (id, v) => $(id).setAttribute('aria-pressed', v), setVoice = v => { voice = v; mem.set('voice', v); press1('s-voice', v); };
+const JOKE = ['ถนนอะไรหลงง่ายที่สุดครับ ถนนที่ปิดระบบนำทางไงครับ', 'ทำไมไฟแดงถึงขี้อายครับ เพราะต้องเปลี่ยนสีต่อหน้าคนเยอะๆ ครับ', 'รถอะไรไม่เคยรีบครับ รถติดครับ', 'ทำไมแผนที่ถึงไม่เคยเหงาครับ เพราะมีเส้นทางให้ไปหาคนอื่นตลอดครับ'];
+const HELP = [['เส้นทาง', ['ไปเชียงใหม่', 'กลับบ้าน', 'แวะปั๊ม', 'มีทางอื่นไหม', 'เลี่ยงทางด่วน']], ['ระหว่างทาง', ['อีกกี่นาทีถึง', 'ถึงก่อนสี่ทุ่มไหม', 'รถติดไหม', 'ปั๊มถัดไป', 'แล้วอันต่อไปล่ะ', 'ตอนนี้อยู่ไหน']], ['ใกล้ตัว', ['หิวข้าว', 'ง่วงแล้ว', 'หาโรงพยาบาล', 'อากาศเป็นไง']], ['ปรับแต่ง', ['เปลี่ยนชื่อผม', 'ตั้งชื่อให้คุณ', 'เสียงผู้หญิง', 'พูดช้าลง', 'เปิดดาวเทียม']]];
+const Q = /ใคร|ทำไม|ไหม|มั้ย|หรือเปล่า|รึเปล่า|กี่|เท่าไ|เมื่อไ|อะไร|ไหน|ยังไง|อย่างไร|นานแค่/;
+/* [รูปแบบ, ทำอะไร, ยกเว้นถ้ามีคำนี้]  k = คำพูดที่ตัดช่องว่างแล้ว  t = คำพูดเดิม  คืนประโยคที่จะพูดต่อ */
+const INT = [
+  [/ฉุกเฉิน|รถเสีย|รถชน|เกิดอุบัติเหตุ|ช่วยด้วย|มีคนเจ็บ|ยางแตก|ยางแบน/, async () => { show('sos'); await tell('เปิดเบอร์ฉุกเฉินให้แล้วครับ มีคนเจ็บโทร 1669 ตำรวจทางหลวงโทร 1193 ถ้ารถยังขยับได้ เข้าซ้ายและเปิดไฟฉุกเฉินก่อนนะครับ'); return END; }],
+  [/^อะไร$|^(อะไรนะ|ว่าไงนะ|พูดอีก(ที|ครั้ง|รอบ)|อีกทีสิ|อีกที|อีกครั้ง|ซ้ำ|ไม่ได้ยิน|ฟังไม่ทัน|ขออีกรอบ)/, () => lastLine || 'ยังไม่ได้พูดอะไรเลยครับ'],
+  [/ทำอะไรได้|ช่วยอะไรได้|พูดอะไรได้|ถามอะไรได้|ใช้ยังไง|มีคำสั่งอะไร|วิธีใช้|^ช่วยเหลือ$/, () => { helpOn = true; return any('ถามเรื่องทาง สั่งเปลี่ยนเส้นทาง หาของใกล้ตัว หรือปรับเสียงได้ครับ แตะตัวอย่างด้านล่างได้เลย', 'พูดแบบคุยกันธรรมดาได้เลยครับ มีตัวอย่างให้ดูด้านล่าง'); }],
+  // ชื่อผู้ใช้ และชื่อผู้ช่วย
+  [/(ผม|ฉัน|หนู|เรา)ชื่ออะไร|จำชื่อ(ผม|ฉัน|หนู|เรา)?ได้|รู้จัก(ผม|ฉัน|หนู)ไหม|(ผม|ฉัน|หนู)เป็นใคร|เรียก(ผม|ฉัน|หนู)ว่าอะไร/, () => mem.get('name', '') ? any(`คุณคือ${me2()}ครับ`, `จำได้สิครับ ${me2()}`) : (askNext = true, 'ยังไม่ได้บอกชื่อไว้ครับ')],
+  [/ลืมชื่อ(ผม|ฉัน|หนู)|ลบชื่อ|ไม่ต้องเรียกชื่อ|อย่าเรียกชื่อ|เลิกเรียก/, () => { mem.set('name', ''); mem.set('noname', true); return 'ได้ครับ จะไม่เรียกชื่อแล้ว'; }],
+  [/(ตั้งชื่อ(ให้)?(คุณ|เธอ|แก|นาย|ระบบ)|เปลี่ยนชื่อ(คุณ|เธอ|แก|ระบบ|ผู้ช่วย)|(จะ|ขอ)?เรียก(คุณ|เธอ|แก|นาย|ระบบ)ว่า)/, async (k, t) => { let n = k.replace(/^.*?(ตั้งชื่อ(ให้)?(คุณ|เธอ|แก|นาย|ระบบ)|เปลี่ยนชื่อ(คุณ|เธอ|แก|ระบบ|ผู้ช่วย)|เรียก(คุณ|เธอ|แก|นาย|ระบบ)ว่า)/, '').replace(/^(ใหม่)?(เป็น|ว่า)?/, ''); n = cleanT(n).replace(/ได้ไหม$|(ก็)?ได้$/, ''); if (!n) n = nameOf(await askYou('อยากเรียก@ว่าอะไรดีครับ', ['ไม่เปลี่ยน'], 'name') || ''); if (!n || /ไม่เปลี่ยน/.test(n)) return 'ได้ครับ ใช้ชื่อเดิม'; mem.set('bot', n.slice(0, 20)); return any(`ชอบครับ ต่อไปเรียก@ว่า${n}ได้เลย`, `ได้ครับ @ชื่อ${n}แล้วนะครับ`); }],
+  [/(คุณ|เธอ|แก|นาย)?(ชื่ออะไร|เป็นใคร|คือใคร)|เป็นคนหรือ|เป็นบอท|เป็นหุ่นยนต์|เป็นเอไอ|เป็นai/i, () => `@${mem.get('bot', '') ? 'ชื่อ' : 'เป็น'}${botName()}ครับ เป็นโปรแกรม ไม่ใช่คน คอยบอกทางกับตอบเรื่องการเดินทางให้ครับ`],
+  [/(เปลี่ยน|แก้)ชื่อ|ไม่ได้ชื่อ|ชื่อผิด|เรียกชื่อผิด|ไม่ใช่ชื่อ/, async (k, t) => { const r = k.match(/(?:ชื่อ(?:ผม|ฉัน|หนู|เรา)?(?:ใหม่)?(?:เป็น|ว่า)|(?:ต้อง|ให้)?เรียก(?:ผม|ฉัน|หนู)?ว่า|(?:ผม|ฉัน|หนู)ชื่อ)(?!ผิด)(.+)$/), n = r && nameOf(r[1]); return n ? setName(n) : askName(); }],
+  [/(ผม|ฉัน|หนู|เรา|พี่)ชื่อ|^ชื่อ|เรียก(ผม|ฉัน|หนู|เรา|พี่)?ว่า|เรียก(ผม|ฉัน)(พี่|น้อง|ลุง|ป้า)/, (k, t) => { const n = nameOf(t); return n && n.length < 25 ? setName(n) : askName(); }],
+  // เสียง
+  [/(?<!เ)ปิดเสียง|เงียบ(ๆ|หน่อย|ก่อน|ที)?$|หยุดพูด|ไม่ต้องพูด/, async () => { setVoice(false); await tell('ปิดเสียงบอกทางแล้วครับ อยากเปิดก็กดไมค์แล้วบอกว่าเปิดเสียง'); return END; }],
+  [/เปิดเสียง(?!ผู้)/, () => { setVoice(true); return 'เปิดเสียงบอกทางแล้วครับ'; }],
+  [/เสียง(ของ)?(ผู้|เป็น)*(ชาย|หญิง)|เปลี่ยนเป็น(ผู้)?(ชาย|หญิง)|พูด(ครับ|ค่ะ)แทน/, k => { const g = /หญิง|ค่ะ/.test(k) ? 'f' : 'm'; setVs({ g, p: g === 'm' ? .75 : 1.1, n: '' }); return any('เปลี่ยนเสียงแล้วครับ แบบนี้ดีไหมครับ', 'เสียงใหม่เป็นแบบนี้ครับ ชอบไหมครับ'); }],
+  [/เปลี่ยนเสียง|เสียงอื่น/, () => { setVs({ g: vs.g === 'm' ? 'f' : 'm', p: vs.g === 'm' ? 1.1 : .75, n: '' }); return 'เปลี่ยนให้แล้วครับ ถ้าอยากปรับละเอียด กดปุ่มเปลี่ยนเสียงด้านบนได้ครับ'; }],
+  [/(พูด|เสียง).*(ช้า|เร็ว)|^(ช้า|เร็ว)(ลง|ขึ้น|ไป|กว่านี้)/, k => { const slow = /ช้า(?!ไป)|เร็วไป/.test(k); setVs({ r: Math.max(.7, Math.min(1.4, vs.r + (slow ? -.15 : .15))) }); return slow ? 'พูดช้าลงแล้วครับ ประมาณนี้ได้ไหมครับ' : 'พูดเร็วขึ้นแล้วครับ ประมาณนี้ได้ไหมครับ'; }],
+  [/(พูด|เสียง).*(ดัง|เบา)|^(ดัง|เบา)(ๆ|หน่อย|ขึ้น|ลง|ไป|กว่านี้)/, k => { const up = /ดัง(?!ไป)|เบาไป/.test(k), was = vs.v; setVs({ v: Math.max(.3, Math.min(1, vs.v + (up ? .25 : -.25))) }); return up && was >= 1 ? 'เสียงในเว็บดังสุดแล้วครับ ลองเพิ่มเสียงที่ตัวเครื่อง' : up ? 'ดังขึ้นแล้วครับ' : 'เบาลงแล้วครับ'; }],
+  [/เสียง.*(ทุ้ม|ต่ำ|สูง|แหลม)|(ทุ้ม|แหลม)(กว่า|ลง|ขึ้น)/, k => { setVs({ p: Math.max(.5, Math.min(1.5, vs.p + (/ทุ้ม|ต่ำ|แหลมไป|สูงไป/.test(k) ? -.15 : .15))) }); return 'ปรับเสียงแล้วครับ แบบนี้ดีไหมครับ'; }],
+  // เริ่ม จบ และเส้นทาง
+  [/จบ(การ)?เดินทาง|หยุด(การ)?นำทาง|เลิกนำทาง|จบทริป|ถึงแล้ว$/, async () => { if (!follow) return clearSay(); if (!isYes(await askYou('ให้จบการเดินทางเลยไหมครับ', ['ใช่', 'ไม่ใช่']) || '')) return 'ได้ครับ ไปต่อ'; setFollow(false); await tell(any('จบการเดินทางแล้วครับ พักผ่อนให้เต็มที่นะครับ', `จบการเดินทางแล้วครับ ขอบคุณที่ให้@ไปด้วยครับ`)); return END; }],
+  [/(ยกเลิก|ลบ|ล้าง|เคลียร์)(ปลายทาง|เส้นทาง|ทั้งหมด)/, () => clearSay()],
+  [/(ยกเลิก|ลบ|ไม่ต้อง|ไม่)(จุด)?แวะ/, () => { if (!vias.length) return 'ตอนนี้ไม่มีจุดแวะครับ'; const n = vias.map(v => v.name).join(' กับ '); vias = []; pin = null; route(); return `เอาจุดแวะ ${n} ออกแล้วครับ`; }],
+  [/^(เริ่ม|ออก)(เดินทาง|นำทาง|เลย|ได้เลย|กันเลย|รถ)|^(ไปกันเลย|ลุยเลย|ไปเลย|นำทางเลย|ไปกัน)$/, async () => follow ? 'กำลังนำทางอยู่แล้วครับ' : end ? startNow() : goTo('')],
+  [/(ตั้ง|บันทึก|จำ|เซฟ).*(ที่นี่|ตรงนี้|ตำแหน่งนี้|จุดนี้)/, async k => { if (!me && !await locate(true)) return 'ยังไม่ได้ตำแหน่งของคุณครับ'; const w = /ทำงาน|ออฟฟิศ|บริษัท/.test(k) ? 'work' : /บ้าน/.test(k) ? 'home' : /ที่ทำงาน/.test(await askYou('ให้บันทึกเป็นบ้านหรือที่ทำงานครับ', ['บ้าน', 'ที่ทำงาน']) || '') ? 'work' : 'home'; savePlace(w, { name: SAVED[w], p: me }); return `บันทึกที่นี่เป็น${SAVED[w]}แล้วครับ`; }],
+  [/^(ที่)?(บ้าน|ที่ทำงาน|ทำงาน|ออฟฟิศ)(ของ)?(ผม|ฉัน|หนู|เรา)?อยู่(ที่|แถว)?(.+)/, async k => { const w = /^(ที่)?บ้าน/.test(k) ? 'home' : 'work', o = await findPlace(cleanT(k.replace(/^.*?อยู่(ที่|แถว)?/, ''))); if (!o) return 'หาไม่เจอครับ ลองบอกชื่อหมู่บ้านหรือสถานที่ใกล้ๆ'; savePlace(w, { name: o.name, p: o.p }); return `บันทึก${SAVED[w]}ไว้ที่ ${o.name} แล้วครับ`; }, /ไหน/],
+  [/^(ที่)?(บ้าน|ที่ทำงาน|ทำงาน|ออฟฟิศ)(ของ)?(ผม|ฉัน|หนู|เรา)?อยู่(ที่)?ไหน/, k => { const w = /^(ที่)?บ้าน/.test(k) ? 'home' : 'work', o = mem.get('saved', {})[w]; return !o ? `ยังไม่ได้บันทึก${SAVED[w]}ไว้ครับ บอกได้เลยว่า ${SAVED[w]}อยู่ที่ไหน` : `${SAVED[w]}บันทึกไว้${o.name === SAVED[w] ? (town(o.p) ? 'แถว' + town(o.p) : 'แล้ว') : 'ที่ ' + o.name}${me ? ` ห่างจากตรงนี้ราว ${sFar(km(me, o.p))}` : ''} ครับ`; }],
+  [/กลับบ้าน|(ไป|พาไป)(ที่)?บ้าน(ผม|ฉัน|เรา)?$/, async () => { const o = await findPlace('บ้าน'); return o ? setEnd(o) : 'ได้ครับ'; }], [/(ไป|พาไป)(ที่)?(ทำงาน|ออฟฟิศ|บริษัท)$/, async () => { const o = await findPlace('ที่ทำงาน'); return o ? setEnd(o) : 'ได้ครับ'; }],
+  [/(ที่|ปลายทาง)(เดิม|ล่าสุด|เมื่อกี้|ก่อนหน้า)/, () => { const o = mem.get('recent', []).find(o => !end || o.name !== end.name || o.p[0] !== end.p[0]) || end; return o ? setEnd(o) : 'ยังไม่มีที่ที่เคยไปครับ จะไปไหนดีครับ'; }],
+  [/^(จะ|อยาก)?(ไป|เปลี่ยน)(ที่อื่น|ปลายทาง(ใหม่)?|ที่ใหม่)$|^เปลี่ยน(ที่|ใจ)$|^นำทาง$/, () => goTo('')],
+  [/(มี)?(ทาง|เส้นทาง|เส้น)(อื่น|ลัด|เลี่ยง|เร็วกว่า)|กี่เส้นทาง|เส้นไหน(เร็ว|ดี)|เปลี่ยนเส้น/, async k => { if (!end) return 'ยังไม่ได้ตั้งปลายทางครับ จะไปไหนดีครับ'; const l = alts.filter(o => !o.noTime).sort((a, b) => (a.diff || 0) - (b.diff || 0)), o = l[0]; if (!o) return 'ตอนนี้ไม่เจอเส้นทางอื่นที่เวลาใกล้กันครับ'; const d = Math.round((o.diff || 0) / 60), n = o.tag || (o.mid && town(o.mid) ? 'ผ่าน' + town(o.mid) : 'อีกเส้น'), r = await askYou(`มี${n} ${Math.abs(d) < 2 ? 'เวลาเท่าๆ กัน' : d > 0 ? `ช้ากว่าเส้นนี้ ${sDur(d * 60)}` : `เร็วกว่าเส้นนี้ ${sDur(-d * 60)}`} ให้เปลี่ยนไหมครับ`, ['เปลี่ยนเลย', 'ใช้เส้นเดิม']); if (/^(ไม่|ใช้เส้นเดิม|เส้นเดิม)/.test(r || 'ไม่')) return 'ได้ครับ ใช้เส้นเดิม'; takeAlt(o); return `เปลี่ยนเป็น${n}แล้วครับ`; }],
+  [/(เลี่ยง|ไม่(ขึ้น|เอา|ผ่าน)|หลีกเลี่ยง)(ทาง)?(ด่วน|เก็บเงิน|เสียเงิน|ด่าน|มอเตอร์เวย์)|ไม่อยากเสีย(ค่า|เงิน)/, () => { mem.set('noToll', noToll = true); drawStops(); if (end) route(); return `เลี่ยงทางเก็บเงินให้แล้วครับ${end ? ' กำลังคำนวณใหม่' : ''}`; }],
+  [/(ขึ้น|ใช้|ผ่าน|เอา)(ทาง)?(ด่วน|เก็บเงิน|มอเตอร์เวย์)(ได้|เลย|ก็ได้)?/, () => { mem.set('noToll', noToll = false); drawStops(); if (end) route(); return 'ใช้ทางเก็บเงินได้แล้วครับ'; }, /ไหม/],
+  // ร่างกาย
+  [/ง่วง|เพลีย|เหนื่อย|ตาจะปิด|หลับใน|ล้าแล้ว/, async () => { const o = end && (AHEAD.rest()[0] || (lastK = null, AHEAD.fuel()[0])); if (!o || !o.p) return 'ถ้าง่วงอย่าฝืนนะครับ จอดในที่ปลอดภัยแล้วงีบสัก 15 ถึง 20 นาที'; const r = await askYou(`อย่าฝืนนะครับ${vo()} ${o.n} อีก ${sFar(o.d)} แวะพักสักหน่อยไหมครับ`, ['แวะพัก', 'ไหวอยู่']); return r && isYes(r + (/แวะ|พัก/.test(r) ? 'ใช่' : '')) && !/ไหว/.test(r) ? addVia({ name: o.n, p: o.p }) : 'ได้ครับ แต่ถ้าเริ่มหาวบ่อยให้จอดพักเลยนะครับ'; }],
+  [/หิว|กินข้าว|หาอะไรกิน|ของกิน|ร้านอาหาร|ร้านข้าว|มื้อ/, () => nearTalk('food')], [/กาแฟ|คาเฟ่/, () => nearTalk('cafe')], [/เซเว่น|7-?11|ร้านสะดวกซื้อ|มินิมาร์ท|โลตัสโก/i, () => nearTalk('store')],
+  [/โรงพยาบาล(?!.{3,})|ไม่สบาย|ปวดท้อง|หาหมอ/, () => nearTalk('hosp')], [/สถานีตำรวจ|โรงพัก/, () => nearTalk('police')], [/ที่พัก|โรงแรม(?!.{3,})|รีสอร์ท$|ที่นอน/, () => nearTalk('hotel')], [/เอทีเอ็ม|atm|กดเงิน/i, () => nearTalk('atm')],
+  [/ห้องน้ำ|ปวดฉี่|เข้าส้วม|สุขา/, async () => { const o = end && (lastK = null, AHEAD.fuel()[0]); if (!o) return nearTalk('fuel'); const r = await askYou(`${o.n} อีก ${sFar(o.d)} น่าจะมีห้องน้ำ แวะไหมครับ`, ['แวะเลย', 'ไม่เป็นไร']); return r && isYes(r + (/แวะ/.test(r) ? 'ใช่' : '')) && !/ไม่/.test(r) ? addVia(o) : 'ได้ครับ'; }],
+  // แวะ
+  [/แวะ/, async (k, t) => { const b = BRANDS.find(b => b[0].test(k)); if (/ปั๊ม|น้ำมัน|เติม/.test(k) || b) { if (!end) return nearTalk('fuel'); lastK = { brand: b && b[1] }; const o = AHEAD.fuel()[0]; lastK = null; if (!o) return 'ไม่เจอปั๊มข้างหน้าในข้อมูลครับ'; return isYes(await askYou(`แวะ ${o.n} อีก ${sFar(o.d)} ใช่ไหมครับ`, ['ใช่', 'ไม่ใช่']) || '') ? addVia(o) : 'ได้ครับ ไม่แวะ'; } const q = destOf(t) || destOf(await askYou('จะแวะที่ไหนครับ', ['ปั๊ม', 'ยกเลิก']) || ''); if (!q || /ยกเลิก/.test(q)) return 'ได้ครับ'; if (q === 'ปั๊ม') return act('แวะปั๊ม'); const o = await findPlace(q); return o ? addVia(o) : o === null ? `หา${q}ไม่เจอครับ` : 'ได้ครับ'; }],
+  // แผนที่
+  [/ดาวเทียม|แผนที่(ปกติ|ธรรมดา)/, k => { sat = /ดาวเทียม/.test(k) && !/(?<!เ)ปิด|ไม่/.test(k); mem.set('sat', sat); setBase(); return sat ? 'เปิดภาพดาวเทียมแล้วครับ' : 'กลับเป็นแผนที่ปกติแล้วครับ'; }],
+  [/(สาม|3|สอง|2)(มิติ|d|ดี)|มุมเอียง/i, k => { d3 = /สาม|3|เอียง/.test(k); mem.set('d3', d3); drawGo(); return follow ? 'เปลี่ยนมุมมองแล้วครับ' : 'ตั้งไว้แล้วครับ จะเห็นตอนเริ่มเดินทาง'; }],
+  [/(โหมด|จอ|หน้าจอ)(กลางคืน|มืด|กลางวัน|สว่าง)/, k => { const n = /กลางคืน|มืด/.test(k) && !/(?<!เ)ปิด/.test(k); setNight(n); mem.set('dark', n); return n ? 'เปิดโหมดกลางคืนแล้วครับ' : 'เปิดโหมดกลางวันแล้วครับ'; }],
+  [/ทั้งเส้น|ภาพรวม|เส้นทางทั้งหมด/, () => { if (!end) return 'ยังไม่มีเส้นทางครับ'; fit(); return 'นี่คือทั้งเส้นทางครับ'; }], [/(กลับมา|ไป)ที่รถ|ตรงกลาง|ตามรถ/, () => { follow ? back() : $('me').onclick(); return 'ได้ครับ'; }], [/ซูม|ขยายแผนที่|ย่อแผนที่/, k => { map.zoom(map.zoom() + (/ออก|ย่อ/.test(k) ? -1 : 1), true); return 'ได้ครับ'; }],
+  [/ซ่อน(แถบ|เมนู|ทุกอย่าง)|เต็มจอ/, () => { setClean(true); return 'ซ่อนให้แล้วครับ'; }], [/(แสดง|เปิด)(แถบ|เมนู)/, () => { setClean(false); return 'แสดงให้แล้วครับ'; }], [/(ดู|เปิด)กล้อง(?!.*ความเร็ว)|กล้องจราจร|กล้องวงจรปิด/, async () => { if (!end) return 'ต้องมีเส้นทางก่อนครับ จะไปไหนดีครับ'; show('cam'); await tell('เปิดรายการกล้องบนเส้นทางให้แล้วครับ'); return END; }],
+  // ถามต่อจากเรื่องเดิม
+  [/^(แล้ว)?(อัน|จุด|ที่)?(ต่อไป|ถัดไป|ถัดจากนั้น|ต่อจากนั้น|อีกอัน)|^แล้ว.*(ต่อไป|ถัดไป|อันอื่น)/, k => { const n = [[/ปั๊ม/, 'fuel'], [/แยก|ไฟแดง/, 'light'], [/กล้อง/, 'cam'], [/ด่าน/, 'toll'], [/พัก/, 'rest'], [/เลี้ยว/, 'turn'], [/ติด/, 'jam']].find(x => x[0].test(k)); return lastK?.kind && (!n || n[1] === lastK.kind) ? nextOf(lastK.kind, lastK.i + 1, lastK.brand) : undefined; }],
+  // เวลา อากาศ
+  [/กี่โมงแล้ว|ตอนนี้กี่โมง|วันที่เท่า|วันนี้วัน|วันอะไร|เวลาเท่าไ|ขอเวลา/, () => `วันนี้${today()} ครับ`], [/อากาศ|ร้อนไหม|หนาวไหม|กี่องศา|อุณหภูมิ/, () => weather()],
+  [/ฝน/, () => end && rainSay() ? rainSay() + ' ครับ' : weather()], [/มืด|พระอาทิตย์|แดด|ค่ำ/, () => { const d = dayInfo(); return d.day ? `จะมืดราว ${sClock(d.next)} ครับ` : 'ตอนนี้มืดแล้วครับ เปิดไฟหน้าด้วยนะครับ'; }],
+  // ถึงเมื่อไร
+  [/(ทัน|ก่อน|ภายใน|เกิน|ไม่เกิน).*(ทุ่ม|โมง|เที่ยง|ตี|บ่าย|นาฬิกา|\d[:.]\d)|(ทุ่ม|โมง|เที่ยง|ตี\S|บ่าย).*(ทัน|ถึงไหม|ถึงมั้ย)/, k => { if (!len()) return 'ยังไม่มีเส้นทางครับ จะไปไหนดีครับ'; const T = timeOf(k), a = Date.now() + leftSecs * 1000; if (!T) return undefined; const d = Math.abs(T - a) / 1000; return a <= T ? `ทันครับ น่าจะถึง ${sClock(a)} ก่อนเวลาราว ${sDur(d)}` : `น่าจะไม่ทันครับ คาดว่าถึง ${sClock(a)} ช้าไปราว ${sDur(d)} ไม่ต้องรีบนะครับ`; }],
+  [/ผ่านจังหวัด|จังหวัดอะไรบ้าง|ผ่านที่ไหน|ผ่านไหน|ผ่านอะไร/, () => { const l = [...new Set(provs.filter(p => p.b > meS()).map(p => p.n))]; return l.length ? `จะผ่าน ${l.join(' ')} ครับ` : end ? 'กำลังโหลดชื่อจังหวัดอยู่ครับ' : 'ยังไม่มีเส้นทางครับ'; }],
+  [/(ตอนนี้|นี่|เรา)?อยู่(ที่|ตรง|แถว)?ไหน|แถวไหน|อยู่จังหวัด|จังหวัดอะไร|ถนนอะไร|นี่ที่ไหน|นี่คือที่ไหน/, () => { const m = meS(), tn = me && town(me), pv = provAt(m), rd = sName(road(m)); return me ? `ตอนนี้อยู่${tn ? 'แถว' + tn : pv ? '' : 'นอกเมือง'}${pv && pv !== tn ? ' จังหวัด' + pv : ''}${rd ? ' บน' + rd : ''} ครับ` : 'ผมยังไม่ได้ตำแหน่งของคุณครับ'; }, /ด่าน|ปั๊ม|ไฟแดง|ทำงาน|กล้อง|พัก|โรงพยาบาล|ชาร์จ|บ้าน|เลี้ยว|ติด/],
+  [/ทิศไหน|หันไปทาง|ทิศอะไร/, () => faceH === null ? 'ยังไม่รู้ทิศครับ ลองขยับรถก่อน' : `กำลังไปทาง${ROSE[Math.round(((faceH % 360) + 360) % 360 / 45) % 8].replace('ต.อ.', 'ตะวันออก').replace('ต.ต.', 'ตะวันตก')} ครับ`],
+  [/ข้างหน้ามีอะไร|มีอะไรข้างหน้า/, () => { const l = points().filter(p => p.s > meS() + .05).slice(0, 3); return l.length ? `ข้างหน้ามี ${l.map(p => `${p.t} อีก ${sFar(p.s - meS())}`).join(' แล้วก็ ')} ครับ` : 'ยังไม่มีเส้นทางครับ'; }],
+  [/กล้อง.*ความเร็ว|จับความเร็ว|กล้องจับ|ด่านตรวจความเร็ว/, () => end ? nextOf('cam') : 'ต้องมีเส้นทางก่อนครับ จะไปไหนดีครับ'],
+  [/ความเร็ว|ขับเร็ว|วิ่งเท่าไ|เร็วไปไหม/, () => { if (!fix || lost()) return 'ยังวัดความเร็วไม่ได้ครับ'; const v = Math.round(speedNow * 3.6); return `ตอนนี้ราว ${v} กิโลเมตรต่อชั่วโมงครับ${v > 120 ? ' เร็วไปแล้วนะครับ ผ่อนหน่อย' : ''}`; }],
+  [/ไฟแดง|ไฟจราจร|ไฟเขียว|สี่แยก/, k => !end ? 'ต้องมีเส้นทางก่อนครับ จะไปไหนดีครับ' : /กี่(แยก|จุด|อัน)|ทั้งหมด/.test(k) ? `เจอ ${lights().length} แยกบนเส้นทางที่เหลือครับ บางแยกอาจไม่มีในข้อมูล` : nextOf('light')],
+  [/ด่าน|ทางด่วน|ค่าทาง/, k => end ? (/ค่าทาง|เท่าไ/.test(k) ? 'ผมไม่มีข้อมูลราคาค่าทางครับ ' : '') + nextOf('toll') : 'ต้องมีเส้นทางก่อนครับ จะไปไหนดีครับ'], [/ชาร์จ|\bev\b/i, () => end ? nextOf('ev') : nearTalk('ev')], [/(จุด|ที่)พัก|พักรถ/, () => { if (!end) return nearTalk('fuel'); const r = nextOf('rest'); return AHEAD.rest().length ? r : 'ไม่เจอจุดพักรถครับ แต่' + nextOf('fuel'); }],
+  [/ปั๊ม|น้ำมัน|ปตท|บางจาก|เชลล์|พีที|คาลเท็กซ์/, k => { const b = BRANDS.find(b => b[0].test(k)); return end ? nextOf('fuel', 0, b && b[1]) : nearTalk('fuel'); }],
+  [/เลน/, () => { const m = meS(), q = laneNow(); return q.c ? `ช่วงนี้ฝั่งเรามี ${q.c.n} เลน${q.nx ? ` อีก ${sFar(q.nx.a - m)} ${laneWord(q.c, q.nx)}` : ''} ครับ` : 'ยังไม่มีข้อมูลเลนช่วงนี้ครับ'; }],
+  [/รถติด|ติดไหม|ติดมั้ย|จราจร|รถเยอะ|ทางโล่ง|ติดตรงไหน|ติดหนัก/, () => { if (!len()) return 'ยังไม่มีเส้นทางครับ จะไปไหนดีครับ'; const l = jams(), i = Math.max(0, l.findIndex(j => j.lv > 1)); return nextOf('jam', l.length ? i : 0) .replace(/^ถัดไปเป็น /, ''); }],
+  [/เลี้ยว|ทางไหน|ไปทางไหน|ไปยังไง|ตรงไป|ชิดซ้าย|ชิดขวา/, () => len() ? nextOf('turn') : 'ยังไม่มีเส้นทางครับ จะไปไหนดีครับ'],
+  [/ไปไหน(อยู่)?$|ปลายทางคือ|กำลังไป/, () => end ? `กำลังไป${end.name}ครับ เหลืออีก ${sFar(len() - meS())}` : 'ยังไม่ได้ตั้งปลายทางครับ จะไปไหนดีครับ'],
+  [/กี่(กิโล|กม|นาที|ชั่วโมง|ชม)|กี่โมง|เมื่อไ|อีกนาน|นานไหม|นานแค่|นานเท่า|ไกลไหม|ไกลมั้ย|ไกลเท่า|ไกลแค่|ห่าง|ใช้เวลา|ใกล้ถึง|เหลือ(อีก)?/, async k => { const x = cleanT(k).replace(/(อีก)?(กี่|นาน|ไกล)(กิโลเมตร|กิโล|กม|นาที|ชั่วโมง|ชม|โมง|ไหม|มั้ย|แค่ไหน|เท่าไหร่|เท่าไร|กว่า)+/g, '').replace(/กว่า|แล้ว|ถ้า|จาก(ที่)?(นี่|นี้|ตรงนี้)|อีก|ต้อง|จะ|ใช้เวลา|นาน.*$|ไกล.*$|กี่.*$|เท่าไ.*$|เมื่อไ.*$|ห่าง.*$|เหลือ|ใกล้|ประมาณ|ราวๆ?|ขับ|เดินทาง|ไหม|มั้ย|หรือยัง|ถึง|ไป|เรา|คือ|ตอน|เวลา/g, ''); if (x.length > 1 && !(end && (end.name.includes(x) || x.includes('ปลายทาง') || x === 'บ้าน' && end.name === 'บ้าน'))) return howFar(x); return len() ? any(`เหลืออีก ${sFar(len() - meS())} ราว ${sDur(leftSecs)} จะถึง${end.name}ประมาณ ${sClock(Date.now() + leftSecs * 1000)} ครับ`, `อีก ${sDur(leftSecs)} ครับ ถึง${end.name}ราว ${sClock(Date.now() + leftSecs * 1000)} เหลือ ${sFar(len() - meS())}`) : 'ยังไม่มีเส้นทางครับ จะไปไหนดีครับ'; }],
+  // คุยเล่น
+  [/^(สวัสดี|หวัดดี|ฮัลโหล|ฮาโหล|เฮ้|ดี)(ตอน\S+|อีกที)?$/, () => any(`สวัสดีครับ${vo()} มีอะไรให้ช่วยไหมครับ`, `หวัดดีครับ${vo()} วันนี้ไปไหนดีครับ`)], [/สบายดีไหม|เป็นไงบ้าง|เป็นยังไงบ้าง|ทำอะไรอยู่/, () => any(`สบายดีครับ พร้อมบอกทางเต็มที่ ${me2()}ล่ะครับ`, 'กำลังดูทางให้อยู่ครับ มีอะไรให้ช่วยไหม')],
+  [/ขอบ(คุณ|ใจ)|แต๊ง|thank/i, async () => { await tell(any('ยินดีครับ เดินทางปลอดภัยนะครับ', `ด้วยความยินดีครับ${vo()}`, 'ไม่เป็นไรครับ เรียกได้ตลอด')); return END; }], [/^(ไม่มี(แล้ว|อะไร(แล้ว)?)?|พอแล้ว|แค่นี้(แหละ|ก่อน|พอ)?|ไม่เป็นไร|บาย|ลาก่อน|แค่นั้น|จบ|ปิด|เลิกคุย)$/, async () => { await tell(any('ได้ครับ เรียกได้ตลอดนะครับ', 'โอเคครับ ขับดีๆ นะครับ')); return END; }],
+  [/(เล่า|มี|ขอ)?(มุก|เรื่องตลก|เรื่องขำ)|เบื่อ|เหงา/, () => any(...JOKE)], [/เก่ง|ดีมาก|เยี่ยม|สุดยอด|น่ารัก|ชอบจัง/, () => any('ขอบคุณครับ ดีใจที่ช่วยได้', 'เขินเลยครับ มีอะไรให้ช่วยอีกไหม')], [/ห่วย|แย่|โง่|ไม่ดีเลย|ใช้ไม่ได้|น่ารำคาญ/, () => any('ขอโทษครับ ลองพูดสั้นๆ อีกครั้ง หรือแตะตัวอย่างด้านล่างได้ครับ', 'ขอโทษด้วยครับ บอกได้เลยว่าอยากให้ช่วยอะไร')], [/ร้องเพลง|เปิดเพลง/, () => 'เรื่องเพลงผมยังทำไม่ได้ครับ แต่เล่ามุกได้นะครับ'],
+  // ไปที่...
+  [/^(ช่วย|รบกวน|ขอ)?(อยาก|จะ|ต้อง(การ)?|ขอ)?(ไป|พา(ผม|ฉัน|หนู|เรา)?ไป|นำทาง|เดินทางไป|ขับไป|เปลี่ยน(ปลายทาง)?(เป็น|ไป)|หาทางไป|ค้นหา|หา)./, (k, t) => goTo(destOf(t)), /ไหนดี|อะไรดี/], [/ไปไหนดี|เที่ยวไหนดี/, () => 'เรื่องแนะนำที่เที่ยวผมยังไม่เก่งครับ ลองบอกชื่อที่อยากไปได้เลย เดี๋ยวพาไปครับ']
+];
+const askN = () => { const y = askNext; askNext = false; return y; }; let askNext = false, helpOn = false;
+const known = t => { const k = cleanT(t).replace(/\s+/g, ''); return INT.some(([re, , no]) => re.test(k) && !(no && no.test(k))); };
+function clearSay() { const had = !!end; clearTrip(); return had ? 'ล้างเส้นทางแล้วครับ จะไปไหนต่อดีครับ' : 'ยังไม่มีเส้นทางครับ จะไปไหนดีครับ'; }
+async function startNow() { startTrip(false, true); await tell(any(`เริ่มเดินทางแล้วครับ${vo()} จะบอกทางด้วยเสียงให้ตลอด อยากถามอะไรกดไมค์ได้เลย`, `ไปกันเลยครับ${vo()} @จะบอกทางให้ตลอด มีอะไรกดไมค์ถามได้`)); return END; }
+async function act(t) {
+  const c = cleanT(t), k = c.replace(/\s+/g, ''), was = expect; expect = ''; helpOn = false;
+  if (was === 'start') { if (/^(ใช่|ได้|โอเค|โอเคร|เอา|เริ่ม|ไปเลย|ไปกัน|ลุย|จัด|ตกลง|พร้อม|อือ|อืม|เออ|ครับ|ค่ะ|ok)/i.test(k) || !k) return startNow(); if (/^(ไม่|ยัง|เดี๋ยว|รอก่อน)/.test(k) && k.length < 12) return any('ได้ครับ พร้อมเมื่อไหร่บอกว่าเริ่มเดินทาง หรือกดปุ่มสีน้ำเงินได้เลย', 'ได้ครับ ไว้พร้อมแล้วค่อยเริ่ม'); }
+  for (const [re, f, no] of INT) if (re.test(k) && !(no && no.test(k))) { const o = await f(k, c); if (o !== undefined) { if (askN()) return askName(); return o; } }
+  if (/^(ใช่|ได้|โอเค|ดี|ดีแล้ว|ดีครับ|อือ|อืม|เออ|ชอบ|พอดี)/.test(k) && k.length < 9 || !k) return any('ครับ มีอะไรให้ช่วยอีกไหมครับ', 'โอเคครับ ว่ามาได้เลย'); if (/^(ไม่|ยัง)/.test(k) && k.length < 9) return any('ได้ครับ แล้วให้ช่วยอะไรดีครับ', 'โอเคครับ ลองบอกใหม่ได้เลย');
+  if ((!Q.test(k) || likeTown(c)) && k.length < 32) { const o = await findPlace(c); if (o) { if (was === 'dest' || !end) return setEnd(o); const r = await askYou(`ให้ไป${o.name}ใช่ไหมครับ`, ['ใช่', 'แวะระหว่างทาง', 'ไม่ใช่']); return /แวะ/.test(r || '') ? addVia(o) : isYes(r || '') ? setEnd(o) : 'ได้ครับ'; } if (o === undefined) return 'ได้ครับ ว่ามาได้เลย'; }
+  helpOn = true; return any('เรื่องนี้ผมยังตอบไม่ได้ครับ ลองแบบตัวอย่างด้านล่างได้', `ยังไม่เข้าใจครับ${vo()} ลองพูดสั้นๆ หรือแตะตัวอย่างได้ครับ`);
+}
+const destChips = () => [...(mem.get('saved', {}).home ? ['กลับบ้าน'] : []), ...mem.get('recent', []).slice(0, 2).map(o => 'ไป' + short(o.name)), 'ยกเลิก'];
+const chipsNow = () => expect === 'start' ? ['เริ่มเลย', 'ยังก่อน', 'มีทางอื่นไหม', 'ไปที่อื่น'] : !end ? [...destChips().slice(0, -1), 'ปั๊มใกล้ฉัน', 'พูดอะไรได้บ้าง'] : follow ? ['อีกกี่นาทีถึง', 'รถติดไหม', lastK?.kind ? 'แล้วอันต่อไปล่ะ' : 'ปั๊มถัดไป', 'พูดอะไรได้บ้าง'] : ['เริ่มเดินทาง', 'รถติดไหม', 'ไปที่อื่น', 'พูดอะไรได้บ้าง'];
+async function run(t) { for (;;) try { return await act(t); } catch (e) { if (!e?.cmd) throw e; t = e.cmd; } }   // ถ้าระหว่างถามใช่ไหม ผู้ใช้สั่งเรื่องอื่น ให้ไปทำเรื่องนั้นแทน
+const plainYN = /^(ใช่|ได้|โอเค|เอา|ครับ|ค่ะ|อือ|อืม|เออ|ตกลง|เปลี่ยนเลย|ไม่|ยัง|ยกเลิก|พอ|แค่|(แวะ|ไป|เอา|เปลี่ยน)(เลย|พัก|สิ|ก็ได้|ก่อน|อันนี้)?$)/;
 async function talk() {
-  if (talkOn) return endTalk(); talkOn = true; talkId++; $('talk').hidden = false; $('talkU').textContent = '';
-  try { if (!mem.get('name', '')) await askName(true); if (follow) return await chat();
-    const cur = start.me && len() && end.name, r = await askYou(`สวัสดีครับ${me2()} วันนี้${today()} ${cur ? `ตอนนี้ตั้งปลายทางไว้ที่${end.name} ไปที่นี่เลย หรือจะไปไหนดีครับ` : `${me2()}จะเดินทางไปไหนดีครับ`}`, [cur ? 'ไป' + end.name : 'สุโขทัย', 'ถามอย่างอื่น']);
-    const t = cleanT(r || ''); if (/ถามอย่างอื่น|ถามหน่อย/.test(t)) return await chat(); if (cur && (/ที่นี่|ที่เดิม|เหมือนเดิม/.test(t) || !isNo(t) && /^(ใช่|ไปเลย|เริ่ม|โอเค|ได้|ครับ|)$/.test(t) && r)) { await go2(); return endTalk(); }
-    const a = answerTo(t); if (a && !/^ไป/.test(t)) return await chat(a); await setDest(isNo(t) ? '' : destOf(t)); endTalk();
-  } catch (e) { if (e !== 'stop') { console.error(e); endTalk(); } }
+  if (talkOn) return endTalk(); talkOn = true; talkId++; $('talk').hidden = false; $('talkU').textContent = ''; expect = ''; helpOn = false; let l = '', miss = 0;
+  try {
+    if (!mem.get('name', '') && !mem.get('noname', false)) { const r = await askName(true); if (r?.t) l = await run(r.t); else l = r + ' ' + (end ? '' : 'จะเดินทางไปไหนดีครับ'); if (!end) expect ||= 'dest'; if (!greeted) { greeted = Date.now(); if (!r?.t) l = `สวัสดีครับ${vo()} วันนี้${today()} ` + (follow ? 'ให้ช่วยอะไรดีครับ' : end ? `ตั้งปลายทางไว้ที่${end.name} เริ่มเดินทางเลยไหมครับ` : `${me2()}จะเดินทางไปไหนดีครับ`); if (end && !follow) expect = 'start'; } }
+    else if (follow) l = any(`ครับ${vo()} ว่ามาได้เลย`, `ครับ${vo()}`, 'มีอะไรให้ช่วยครับ'); else if (!greeted) { greeted = Date.now(); expect = end ? 'start' : 'dest'; l = `สวัสดีครับ${vo()} วันนี้${today()} ` + (end ? `ตั้งปลายทางไว้ที่${end.name} เริ่มเดินทางเลยไหมครับ` : any('จะเดินทางไปไหนดีครับ', 'วันนี้ไปไหนดีครับ')); } else { l = end ? any('ว่ามาได้เลยครับ', `ครับ${vo()} ให้ช่วยอะไรดี`) : any('จะไปไหนดีครับ', `จะไปที่ไหนครับ${vo()}`); if (!end) expect = 'dest'; }
+    for (;;) { if (l === END) return endTalk(); const r = await askYou(l, chipsNow(), true); if (!r) { if (follow || miss++) return endTalk(); l = any('ยังอยู่นะครับ มีอะไรให้ช่วยไหมครับ', 'ไม่ได้ยินครับ ลองพูดอีกครั้งได้ไหมครับ'); continue; } miss = 0; l = await run(r); }
+  } catch (e) { if (e !== 'stop') { console.error(e); $('talkB').textContent = 'มีบางอย่างผิดพลาดครับ กดไมค์ลองใหม่อีกครั้ง'; setTimeout(endTalk, 2500); } }
 }
 $('talkV').onclick = () => { endTalk(); $('lay').onclick(); drawVs(); $('vHead').scrollIntoView(); }; $('mic').onclick = talk; $('talkX').onclick = endTalk; $('talkM').onclick = () => { if (ear) return stopEar(true); try { speechSynthesis?.cancel(); } catch {} setTimeout(hear, 150); };
 $('talkQ').onclick = e => { const b = e.target.closest('button'); if (b) reply(b.textContent); }; $('talkF').onsubmit = e => { e.preventDefault(); const v = $('talkI').value; $('talkI').value = ''; $('talkI').blur(); reply(v); };
@@ -1278,8 +1441,8 @@ function drawGo() {
   b.innerHTML = { start: '<svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg>เริ่มเดินทาง', back: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>กลับมาที่รถ', end: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>จบเดินทาง' }[m];
 }
 async function startTrip(auto, silent) {
-  if (!ready) return toast('แผนที่กำลังโหลด'); if (!auto && !(fix && Date.now() - fix.t < 60000) && !await locate()) return; autoFollowed = true; if (!start.me) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); }
-  if (view !== 'route') show('route'); lookUntil = 0; camKey = ''; jumped = true; setFollow(true); setClean(true); mem.set('trip', Date.now()); glide(); drawGo(); drawPins(); if (!auto && !silent && len()) say(`เริ่มเดินทางไป${end.name} อีก ${sFar(len() - meS())} จะถึงประมาณ ${sClock(Date.now() + leftSecs * 1000)}`); toast(northUp ? 'ล็อกรถไว้บนจอแล้ว' : 'ล็อกรถไว้บนจอแล้ว หน้ารถหันขึ้นด้านบน');
+  if (!ready) return toast('แผนที่กำลังโหลด'); if (!end) return auto ? undefined : edit('end'); if (!auto && !(fix && Date.now() - fix.t < 60000) && !await locate()) return; autoFollowed = true; if (!start.me) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); }
+  if (view !== 'route') show('route'); lookUntil = 0; camKey = ''; jumped = true; setFollow(true); setClean(true); mem.set('trip', Date.now()); mem.set('last', { end, vias, t: Date.now() }); glide(); drawGo(); drawPins(); if (!auto && !silent && len()) say(`เริ่มเดินทางไป${end.name} อีก ${sFar(len() - meS())} จะถึงประมาณ ${sClock(Date.now() + leftSecs * 1000)}`); toast(northUp ? 'ล็อกรถไว้บนจอแล้ว' : 'ล็อกรถไว้บนจอแล้ว หน้ารถหันขึ้นด้านบน');
 }
 $('go').onclick = () => { const m = $('go').dataset.m; if (m === 'start') startTrip(); else if (m === 'back') back(); else setFollow(false); };
 $('comp').onclick = () => { northUp = !northUp; mem.set('north', northUp); toast(northUp ? 'ทิศเหนืออยู่ด้านบน' : 'หน้ารถหันขึ้นด้านบน'); if (Date.now() < lookUntil) back(); };
@@ -1298,11 +1461,11 @@ $('turnX').onclick = () => setFollow(false);
 const noGps = () => toast('ใช้ตำแหน่งไม่ได้ เปิด GPS และอนุญาตในเบราว์เซอร์');
 function locate(quiet) { return new Promise(r => { const bad = () => { quiet || noGps(); r(false); }; navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { moved(p.coords, p.timestamp); startWatch(); r(true); }, bad, { enableHighAccuracy: true, timeout: 12000, maximumAge: 3000 }) : bad(); }); }
 let lock; async function setFollow(v) {
-  if (follow === v) return; follow = v; $('me').classList.toggle('on', v); drawTurn(); drawGo(); if (!v) { lock?.release?.(); lock = null; mem.set('trip', 0); setRot(0); tilt(false); drawPins(); drawAlert(); if (meEl && faceH !== null) meEl.style.transform = `rotate(${Math.round(faceH)}deg)`; setClean(false); if (me && ready) map.location(aim(shownP || me), false); return; }
+  if (follow === v) return; follow = v; $('me').classList.toggle('on', v); drawTurn(); drawGo(); if (!v) { lock?.release?.(); lock = null; mem.set('trip', 0); mem.set('last', null); setRot(0); tilt(false); drawPins(); drawAlert(); if (meEl && faceH !== null) meEl.style.transform = `rotate(${Math.round(faceH)}deg)`; setClean(false); if (me && ready) map.location(aim(shownP || me), false); return; }
   if (watch === null) startWatch();
   try { lock = await navigator.wakeLock?.request('screen'); } catch {}
 }
-$('me').onclick = async () => { if (follow) return back(); if (!await locate()) return; if (!start.me) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); } goto(me, 15); };
+$('me').onclick = async () => { if (follow) return back(); if (!await locate()) return; if (!start.me) { start = mine(); route(); } goto(me, 15); };
 $('copy').onclick = async () => { if (!await locate()) return; const t = `ฉันอยู่ที่นี่ https://www.google.com/maps?q=${me[1]},${me[0]}`; try { await navigator.clipboard.writeText(t); toast('คัดลอกแล้ว วางในแชตได้เลย'); } catch { $('pos').textContent = t; } };
 
 /* ---------- ข้อมูลสด ---------- */
@@ -1324,8 +1487,8 @@ function setBase() {
   try { map.zoomRange({ min: 1, max: sat ? 18 : 20 }); if (sat && map.zoom() > 18) map.zoom(18, false); } catch {}
 }
 $('base').onclick = e => { const b = e.target.dataset.b; if (!b || !ready) return; sat = b === 'sat'; mem.set('sat', sat); setBase(); $('layers').close(); };
-const ttState = () => $('ttS').textContent = TT() ? (source ? 'ใช้งานอยู่ อัปเดตทุก 2 นาที' : 'มีคีย์แล้ว แต่ตอนนี้ใช้ข้อมูลสำรอง') : 'ยังไม่ได้ใส่คีย์ ใส่แล้วรถติดจะละเอียดเป็นช่วงสั้นๆ คีย์เก็บในเครื่องนี้เท่านั้น';
-$('ttB').onclick = () => { mem.set('tt', $('ttK').value.trim()); $('ttK').value = ''; $('layers').close(); toast(TT() ? 'กำลังใช้ TomTom' : 'เลิกใช้ TomTom แล้ว'); route(); };
+const ttState = () => $('ttS').textContent = (!ttInfo ? 'พร้อมใช้ จะเริ่มดึงเมื่อตั้งปลายทาง' : ttInfo.ok ? `ใช้งานอยู่ อัปเดตล่าสุด ${clock(ttInfo.t)} น. ดึงใหม่ทุก 2 นาที` : `${ttInfo.why} ตอนนี้ใช้ข้อมูล Longdo แทน รถติดจะหยาบกว่าเดิม และจะลองใหม่เองทุก 2 นาที`) + (ownBad ? ' คีย์ที่คุณใส่ใช้ไม่ได้ จึงใช้คีย์ของเว็บ' : '');
+$('ttB').onclick = () => { ownBad = false; mem.set('tt', $('ttK').value.trim()); $('ttK').value = ''; $('layers').close(); toast(mem.get('tt', '') ? 'ใช้คีย์ของคุณแล้ว' : 'กลับไปใช้คีย์ของเว็บ'); route(); };
 $('lay').onclick = () => { ttState(); press('base', sat ? 'sat' : 'map', 'b'); $('layers').showModal(); }; $('s-traffic').onclick = () => setTraffic(!trafficOn); $('s-night').onclick = () => { if (ready) { setNight(!night); mem.set('dark', night); } };
 $('s-traffic').setAttribute('aria-pressed', false); $('s-night').setAttribute('aria-pressed', false);
 const bind = (n, f) => { try { map.Event.bind(n, f); } catch {} };
@@ -1333,8 +1496,9 @@ async function boot() {
   if (ready) return; ready = true; if (mem.get('dark', false)) setNight(true); else if (sat) setBase();
   bind('guideComplete', done); bind('guideError', noRoute); bind('drag', () => { if (follow) away(10); }); bind('zoom', () => { if (follow && Math.abs(map.zoom() - wantZ) > .01) userZ = true; }); bind('overlayClick', o => { (hit.get(o) || altHit.get(o))?.(); return false; });
   try { map.Ui.Crosshair.visible(false); } catch {}
-  loadCams(); loadEvents(); route(); fit();
-  if (await locate(true)) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); fit(); if (shot.on) shotOn(true); if (Date.now() - mem.get('trip', 0) < 432e5) startTrip(true); }
+  loadCams(); loadEvents(); route(); fit(); setInterval(() => { if (follow) { mem.set('trip', Date.now()); mem.set('last', { end, vias, t: Date.now() }); } }, 3e4);
+  const l = mem.get('last', null), live = l && Date.now() - mem.get('trip', 0) < 9e5; if (live) { end = l.end; vias = l.vias || []; show('route'); route(); }   // หน้าเว็บโหลดใหม่กลางทาง กลับมานำทางต่อ
+  if (await locate(true)) { if (start.wait) start = mine(); if (end) { route(); fit(); } else { drawStops(); drawHome(); peek(); goto(me, 14); $('fit').hidden = true; } if (shot.on) shotOn(true); if (live) startTrip(true); }
   setInterval(() => { if (!document.hidden) loadEvents(); }, 12e4); setInterval(refresh, 12e4);
   setInterval(() => { if (!document.hidden && !$('cam').open && !scanning) { if (start.me && me) start.p = me; route(true); } }, 6e5);
 }
@@ -1345,7 +1509,7 @@ function init() {
 function setup(m) { if (m) $('kmsg').textContent = m; $('host').textContent = location.hostname; if (!$('setup').open) $('setup').showModal(); }
 $('rekey').onclick = () => { $('layers').close(); setup(); };
 $('kform').onsubmit = e => { e.preventDefault(); const k = $('key2').value.trim(); if (k) mem.set('key', k); location.reload(); };
-show('route'); route(); document.fonts?.ready.then(peek);
+show('home'); drawStops(); document.fonts?.ready.then(peek);
 script(`https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`).then(init, init);
 </script>
 </body>
