@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b47a8">
+<title>แผนที่เดินทาง ชลบุรี–สุโขทัย</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121a28);--ink:light-dark(#111a2b,#eef2f8);--soft:light-dark(#56607a,#aab4c6);--line:light-dark(#e2e6ee,#2a3548);--fill:light-dark(#f0f3f9,#1d2738);--blue:#0b47a8;--link:light-dark(#0b47a8,#9cc2ff);--yel:#ffd200;--red:#c81e2a;--grn:#0b7a53;--sheet:46%}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 Sarabun,"Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+h2,h3,.num{font-family:Kanit,Sarabun,sans-serif;margin:0;font-weight:600;line-height:1.3}h2{font-size:21px}h3{font-size:17px}
+p{margin:4px 0}a{color:var(--link)}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}[hidden]{display:none!important}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#map{position:fixed;inset:0}
+.top{position:fixed;z-index:20;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 0;pointer-events:none}.top>*{pointer-events:auto}
+#find{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:0 6px 0 14px;box-shadow:0 2px 12px #0004}
+#find input{flex:1;height:50px;border:0;background:none;outline:0;font-size:16px}#find button{min-width:44px;height:44px;display:grid;place-items:center}
+#hits{background:var(--bg);border-radius:14px;margin-top:6px;max-height:calc(100vh - var(--sheet) - 90px);min-height:0;overflow:auto;box-shadow:0 2px 12px #0004}
+#hits button,#hits p{display:block;width:100%;text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);margin:0}#hits small{display:block;color:var(--soft)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips button{flex:none;display:flex;align-items:center;gap:5px;height:42px;padding:0 11px;border-radius:21px;background:var(--bg);box-shadow:0 1px 6px #0004;font-weight:600}
+.chips svg{width:18px;height:18px}.chips [aria-pressed=true]{background:var(--blue);color:#fff}
+.fab{position:fixed;z-index:15;right:12px;bottom:calc(var(--sheet) + 14px);display:grid;gap:10px;transition:bottom .25s}
+.fab button{width:50px;height:50px;border-radius:50%;background:var(--bg);box-shadow:0 2px 8px #0005;display:grid;place-items:center}.fab .on{background:var(--blue);color:#fff}
+#sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;height:var(--sheet);background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -2px 16px #0004;display:flex;flex-direction:column;transition:height .25s}
+#sheet.drag,.drag~.fab{transition:none}
+#grip{touch-action:none;padding:9px 0 7px;width:100%;flex:none}#grip::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--soft);opacity:.5;margin:auto}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);flex:none;border-bottom:1px solid var(--line)}
+#tabs button{display:grid;justify-items:center;gap:1px;padding:4px 0 8px;font-size:13px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
+#tabs [aria-selected=true]{color:var(--link);border-color:var(--link)}#tabs .sos{color:var(--red)}
+#panes{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.sum{display:flex;align-items:end;gap:6px 18px;flex-wrap:wrap;margin:10px 0}.sum .num{font-size:24px;line-height:1.15}.sum span{color:var(--soft)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;width:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--fill);border-radius:12px;padding:4px;margin:10px 0}
+.seg button{min-height:42px;border-radius:9px;font-weight:600;font-size:15px;padding:2px 4px}.seg [aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0003;color:var(--link)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row>div{flex:1}.row small{color:var(--soft);display:block;font-size:14px}
+.mini{min-height:44px;padding:0 14px;border-radius:10px;background:var(--fill);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:var(--link);flex:none}
+.warn{background:var(--yel);color:#1a1600;border-radius:14px;padding:12px 14px;margin:10px 0}.note{font-size:14px;color:var(--soft)}
+.tel{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.tel a{background:var(--red);color:#fff;border-radius:14px;padding:10px 14px;text-decoration:none;font-size:14px}.tel .num{display:block;font-size:28px}
+ol{padding-left:22px;margin:6px 0}
+.pin{padding:3px 9px;border:2px solid #fff;border-radius:14px;color:#fff;font:600 13px Sarabun,sans-serif;white-space:nowrap;box-shadow:0 1px 5px #0006;transform:translate(-50%,-50%);position:absolute}
+.me{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 8px #1a73e833;transform:translate(-50%,-50%);position:absolute}
+dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,400px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0007}
+dialog input{width:100%;height:48px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:none;margin:8px 0 14px}
+#toast{position:fixed;z-index:50;left:50%;top:130px;transform:translateX(-50%);background:#111a2b;color:#fff;padding:10px 18px;border-radius:22px;max-width:90vw;text-align:center}
+@media(min-width:800px){#sheet{left:12px;right:auto;top:12px;bottom:12px;width:390px;height:auto!important;border-radius:20px}#grip{visibility:hidden}.top{left:404px}.fab{bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="top">
+  <form id="find" role="search"><input id="q" type="search" placeholder="ค้นหาสถานที่หรือปลายทาง" aria-label="ค้นหาสถานที่" autocomplete="off" enterkeyhint="search"><button aria-label="ค้นหา"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+  <div id="hits" hidden></div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<section id="sheet" aria-label="ข้อมูลการเดินทาง">
+  <button id="grip" aria-label="ขยายหรือย่อแผง"></button>
+  <div id="tabs" role="tablist"></div>
+  <div id="panes">
+    <div id="p-route">
+      <h2 id="rtitle">ชลบุรี ไป สุโขทัย</h2>
+      <div class="sum"><div><span>ใช้เวลา</span><div class="num" id="rtime">กำลังคำนวณ</div></div><div><span>ระยะทาง</span><div class="num" id="rdist">–</div></div><div><span>ถึงราว</span><div class="num" id="reta">–</div></div></div>
+      <a class="go" id="nav" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg>นำทางด้วย Google Maps</a>
+      <div class="seg" id="from"><button data-v="cb">เริ่มจากชลบุรี</button><button data-v="me">เริ่มจากตำแหน่งฉัน</button></div>
+      <div class="seg" id="via"><button data-v="kp">ผ่านกำแพงเพชร</button><button data-v="pl">ผ่านพิษณุโลก</button></div>
+      <button class="mini" id="reset" hidden>กลับไปปลายทางสุโขทัย</button>
+      <p class="note">เวลาไม่รวมพัก คำนวณโดย Longdo Map <button class="mini" id="again">คำนวณใหม่</button></p>
+    </div>
+    <div id="p-alert" hidden>
+      <h2>จุดที่ต้องระวัง</h2>
+      <div id="alerts"></div>
+      <h3 style="margin-top:14px">ทางเลี่ยงอ่างทอง–สิงห์บุรี (ราว 31 กม.)</h3>
+      <ol><li>ทล.32 กม.52+550 ทางเข้าวัดตาลเจ็ดช่อ เลี้ยวซ้ายเข้า อท.2034</li><li>14 กม. ถึงแยกวัดไชโยวรวิหาร ต่อ สห.4014</li><li>17 กม. เลี้ยวขวากลับ ทล.32 ที่ กม.81+100 ตลาดปากบาง</li></ol>
+    </div>
+    <div id="p-cam" hidden>
+      <h2>กล้องวงจรปิด</h2><p>แตะช่วงถนน แผนที่จะซูมไปให้ แล้วแตะไอคอนกล้องเพื่อดูภาพ</p>
+      <div id="spots"></div>
+      <p style="margin-top:12px"><a class="mini" href="https://www.onehelp24.com/cameras" target="_blank" rel="noopener">เปิดกล้องสำรอง OneHelp24</a></p>
+    </div>
+    <div id="p-fuel" hidden>
+      <h2>ปั๊มและที่ชาร์จ</h2><p class="note" id="fnote">เรียงตามทางจากใต้ขึ้นเหนือ เปิด 24 ชม. ตามข้อมูล Google</p>
+      <div id="fuels"></div>
+      <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ปั๊มน้ำมัน">ปั๊มใกล้ฉัน</a><a class="mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานีชาร์จรถยนต์ไฟฟ้า">ที่ชาร์จใกล้ฉัน</a></p>
+    </div>
+    <div id="p-sos" hidden>
+      <h2>โทรฉุกเฉิน</h2>
+      <div class="tel" id="tel"></div>
+      <button class="go" id="copy" style="background:var(--grn)">คัดลอกพิกัดฉันส่งให้คนช่วย</button>
+      <p id="pos" class="note"></p>
+      <h3 style="margin-top:12px">รถเสียหรือชน</h3>
+      <ol><li>เปิดไฟฉุกเฉิน เข้าซ้ายให้มากที่สุดถ้ายังขยับได้</li><li>พาทุกคนไปยืนหลังราวกั้น ห่างจากรถ</li><li>มีคนเจ็บโทร 1669 ก่อน แล้วโทร 1193 บอกหมายเลขทาง หลัก กม. และฝั่ง</li></ol>
+      <button class="mini" id="rekey">เปลี่ยนคีย์แผนที่</button>
+    </div>
+  </div>
+</section>
+
+<div class="fab">
+  <button id="base" aria-label="สลับแผนที่กลางวันกลางคืน"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></button>
+  <button id="fit" aria-label="ดูทั้งเส้นทาง"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="me" aria-label="ติดตามตำแหน่งฉัน"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="setup"><form method="dialog" id="kform"><h2>คีย์ Longdo Map</h2><p id="kmsg">คีย์ใหม่จะเก็บไว้ในเครื่องนี้เท่านั้น</p><p class="note">ใน Longdo Console ช่อง Authorized Domains ต้องมี <b id="host"></b></p><label for="key">คีย์</label><input id="key" autocomplete="off"><button class="go">บันทึกและเปิดแผนที่</button></form></dialog>
+
+<script>
+const DEFAULT_KEY = 'eedfdffe4fb8980eec7bd8694aa5dc43';  // เปลี่ยนคีย์ตรงนี้ หรือกด "เปลี่ยนคีย์แผนที่" ในแท็บฉุกเฉิน
+
+/* ---------- ข้อมูล ---------- */
+const CHON = [100.9833,13.3619], SUKHO = [99.8264,17.0057], EAST = [100.7002,13.9501], NSN = [100.1200,15.6001];
+const VIA = { kp: [EAST, NSN, [99.4871,16.4872]], pl: [EAST, NSN, [100.2601,16.8264]] };
+const CHECKED = new Date('2026-12-27T11:58:00+07:00');   // เวลาที่ตรวจจุดระวัง
+const ALERTS = [
+  ['ทล.32 เหนืออ่างทอง ขาขึ้น', 'มีช่วงปิดถนนและงานก่อสร้าง รถสะสมก่อนถึงบ้านหุ่นเหล็ก', 100.4704, 14.619, 14],
+  ['วงแหวนตะวันตก (M9)', 'นนทบุรี–บางปะอินปิดหลายจุด ให้ใช้วงแหวนตะวันออก', 100.42, 14.07, 11],
+  ['M7 ก่อนถึงสุวรรณภูมิ', 'รถติดเป็นช่วง', 100.83, 13.68, 12]
+];
+const SPOTS = [['ชลบุรี','ต้นทาง',100.985,13.37],['บางปะอิน','ต่างระดับ ทางเข้าสายเอเชีย',100.605,14.235],['อ่างทอง–ไชโย','จุดที่มักติด',100.46,14.65],['สิงห์บุรี','ทล.32',100.40,14.89],['นครสวรรค์','ทางแยก ทล.1 และ ทล.117',100.12,15.69],['กำแพงเพชร','ทล.1',99.53,16.45],['สุโขทัย','ปลายทาง',99.82,17.0]];
+const FUEL = [
+  [100.6122,14.2665,'ปตท. บางปะอิน','ทล.32 อาหารเยอะ · ไม่ยืนยันฝั่ง'],
+  [100.5202,14.5020,'ปตท. บางปะหัน','ทล.32 ฝั่งขาขึ้น'],
+  [100.4893,14.5745,'ปตท. มหาราช','ทล.32 LPG, EV · ไม่ยืนยันฝั่ง'],
+  [100.3084,15.0815,'บางจาก อินทร์บุรี','ทล.32 EV · ไม่ยืนยันฝั่ง'],
+  [99.9426,15.8158,'ปตท. หนองกระโดน','ทล.1 EV · ไม่ยืนยันฝั่ง'],
+  [99.7036,16.2099,'บางจาก คลองขลุง','ทล.1 ฝั่งขาขึ้น EV ห้องอาบน้ำ'],
+  [99.4956,16.4703,'ปตท. นครชุม','ทล.1 NGV, EV · ไม่ยืนยันฝั่ง']
+];
+const TEL = [['1669','เจ็บป่วยฉุกเฉิน'],['1193','ตำรวจทางหลวง'],['191','เหตุด่วนเหตุร้าย'],['1586','กรมทางหลวง'],['1146','ทางหลวงชนบท'],['1543','การทางพิเศษฯ']];
+const ICON = {
+  route:'<path d="M6 19V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V5"/><path d="m15 8 3-3 3 3"/>', alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v5M12 17.5v.1"/>',
+  cam:'<rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/>', fuel:'<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 12h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+  sos:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', traffic:'<rect x="8" y="2" width="8" height="20" rx="3"/><path d="M12 7v.1M12 12v.1M12 17v.1"/>' };
+
+/* ---------- ตัวช่วย ---------- */
+const $ = id => document.getElementById(id);
+const svg = n => `<svg viewBox="0 0 24 24">${ICON[n]}</svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('trip.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('trip.' + k, JSON.stringify(v)); } catch {} } };
+const pt = ([lon, lat]) => ({ lon, lat });
+const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[1]-a[1])*r/2)**2 + Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2; return 12742 * Math.asin(Math.sqrt(x)); };
+let tt; const toast = m => { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 3500); };
+
+let map, ready = false, me = null, meMark = null, watch = null, follow = false, dest = null, night = false, calcTimer, places = [];
+const on = { traffic: true, cam: true, event: true, fuel: true, ...mem.get('layers', {}) };
+let from = 'cb', via = mem.get('via', 'kp');
+
+/* ---------- แผงด้านล่าง ---------- */
+const TABS = [['route','เส้นทาง'],['alert','ระวัง'],['cam','กล้อง'],['fuel','ปั๊ม'],['sos','ฉุกเฉิน']];
+$('tabs').innerHTML = TABS.map(([k, t]) => `<button role="tab" id="t-${k}" data-t="${k}" class="${k === 'sos' ? 'sos' : ''}">${svg(k)}${t}</button>`).join('');
+function tab(k) { $('hits').hidden = true; TABS.forEach(([x]) => { $('p-' + x).hidden = x !== k; $('t-' + x).setAttribute('aria-selected', x === k); }); $('panes').scrollTop = 0; }
+const SNAP = [18, 46, 88]; let snap = 1;
+const setSheet = p => document.documentElement.style.setProperty('--sheet', p + '%');
+function snapTo(i) { snap = i; setSheet(SNAP[i]); }
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab(b.dataset.t); if (snap === 0) snapTo(1); } };
+{ let y0 = null, h0, moved;
+  $('grip').onpointerdown = e => { y0 = e.clientY; h0 = $('sheet').offsetHeight / innerHeight * 100; moved = false; $('grip').setPointerCapture(e.pointerId); $('sheet').classList.add('drag'); };
+  $('grip').onpointermove = e => { if (y0 === null) return; const d = (y0 - e.clientY) / innerHeight * 100; if (Math.abs(d) > 1) moved = true; if (moved) setSheet(Math.min(90, Math.max(14, h0 + d))); };
+  $('grip').onpointerup = $('grip').onpointercancel = () => { if (y0 === null) return; y0 = null; $('sheet').classList.remove('drag'); const h = $('sheet').offsetHeight / innerHeight * 100; if (moved) snapTo(SNAP.reduce((b, v, i) => Math.abs(v - h) < Math.abs(SNAP[b] - h) ? i : b, 0)); };
+  $('grip').onclick = () => { if (!moved) snapTo((snap + 1) % 3); moved = false; }; }
+
+/* ---------- เนื้อหาในแผง ---------- */
+function drawAlerts() {
+  const h = (Date.now() - CHECKED) / 36e5;
+  $('alerts').innerHTML = `<div class="warn"><b>อุบัติเหตุและถนนปิดล่าสุดดูบนแผนที่</b><br>แตะไอคอนเหตุการณ์ หรือโทรถาม 1193</div>` +
+    (h > 24 ? '' : `<p class="note">รายการด้านล่างตรวจเมื่อ 27 ธ.ค. 11:58 น.${h > 2 ? ' ข้อมูลเก่าแล้ว ดูแผนที่สดแทน' : ''}</p>` + ALERTS.map((a, i) => `<div class="row"><div><b>${a[0]}</b><small>${a[1]}</small></div><button class="mini" data-a="${i}">ดูบนแผนที่</button></div>`).join(''));
+}
+$('alerts').onclick = e => { const b = e.target.closest('[data-a]'); if (b) { const a = ALERTS[b.dataset.a]; layer('traffic', true); layer('event', true); goto([a[2], a[3]], a[4]); } };
+$('spots').innerHTML = SPOTS.map((s, i) => `<div class="row"><div><b>${s[0]}</b><small>${s[1]}</small></div><button class="mini" data-s="${i}">ดูกล้องแถวนี้</button></div>`).join('');
+$('spots').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { const s = SPOTS[b.dataset.s]; layer('cam', true); goto([s[2], s[3]], 12); } };
+const gnav = (lon, lat) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`;
+function drawFuel() {
+  const l = FUEL.map(f => ({ f, d: me ? km(me, f) : null })); if (me) l.sort((a, b) => a.d - b.d);
+  if (me) $('fnote').textContent = 'เรียงจากใกล้คุณที่สุด (ระยะเส้นตรง)';
+  $('fuels').innerHTML = l.map(({ f, d }) => `<div class="row"><div><b>${f[2]}</b><small>${d === null ? '' : d.toFixed(0) + ' กม. · '}${f[3]}</small></div><button class="mini" data-f="${f[0]},${f[1]}" aria-label="ดู ${f[2]} บนแผนที่">แผนที่</button><a class="mini" target="_blank" rel="noopener" href="${gnav(f[0], f[1])}">นำทาง</a></div>`).join('');
+}
+$('fuels').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { layer('fuel', true); goto(b.dataset.f.split(',').map(Number), 14); } };
+$('tel').innerHTML = TEL.map(t => `<a href="tel:${t[0]}"><span class="num">${t[0]}</span>${t[1]}</a>`).join('');
+
+/* ---------- ชั้นข้อมูล ---------- */
+const CHIPS = [['traffic','จราจร','traffic'],['cam','กล้อง','cam'],['event','อุบัติเหตุ','alert'],['fuel','ปั๊ม','fuel']];
+$('chips').innerHTML = CHIPS.map(([k, t, i]) => `<button id="c-${k}" data-k="${k}" aria-pressed="${!!on[k]}">${svg(i)}${t}</button>`).join('');
+$('chips').onclick = e => { const b = e.target.closest('button'); if (b) layer(b.dataset.k, !on[b.dataset.k]); };
+let fuelPins = [];
+function paint(k, v) {
+  if (!ready) return;
+  if (k === 'traffic') map.Layers[v ? 'add' : 'remove'](longdo.Layers.TRAFFIC);
+  if (k === 'cam') map.Overlays[v ? 'load' : 'unload'](longdo.Overlays.cameras);
+  if (k === 'event') map.Overlays[v ? 'load' : 'unload'](longdo.Overlays.events);
+  if (k === 'fuel') fuelPins.forEach(m => map.Overlays[v ? 'add' : 'remove'](m));
+}
+function layer(k, v) { if (on[k] === v) return; on[k] = v; mem.set('layers', on); $('c-' + k).setAttribute('aria-pressed', v); paint(k, v); }
+function goto(p, z) { setFollow(false); $('hits').hidden = true; snapTo(0); if (!ready) return toast('แผนที่กำลังโหลด'); map.zoom(z, false); const d = innerWidth < 800 ? 360 / 2 ** z / 256 * innerHeight * SNAP[snap] / 200 : 0; map.location({ lon: p[0], lat: p[1] - d }, true); }
+const mark = (p, html, extra) => new longdo.Marker(pt(p), { icon: { html, offset: { x: 0, y: 0 } }, ...extra });
+
+/* ---------- เส้นทาง ---------- */
+function press(id, v) { $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
+function ends() { return { a: from === 'me' && me ? me : CHON, b: dest ? dest.p : SUKHO }; }
+function route() {
+  const { a, b } = ends(); press('from', from); press('via', via);
+  $('via').hidden = $('reset').hidden = false; if (dest) $('via').hidden = true; else $('reset').hidden = true;
+  $('rtitle').textContent = `${from === 'me' ? 'ตำแหน่งฉัน' : 'ชลบุรี'} ไป ${dest ? dest.name : 'สุโขทัย'}`;
+  $('nav').href = gnav(b[0], b[1]) + (from === 'me' ? '' : `&origin=${a[1]},${a[0]}`) + (!dest && via === 'pl' ? '&waypoints=16.8264,100.2601' : '');
+  $('rtime').textContent = 'กำลังคำนวณ'; $('rdist').textContent = $('reta').textContent = '–';
+  if (!ready) return;
+  const mid = dest ? [] : VIA[via].filter(p => p[1] > a[1] + .15);   // ข้ามจุดที่ขับผ่านมาแล้ว
+  map.Route.clear();
+  map.Route.add(mark(a, '<div class="pin" style="background:#0b47a8">เริ่ม</div>'));
+  mid.forEach(p => map.Route.add(mark(p, '<i></i>')));
+  map.Route.add(mark(b, '<div class="pin" style="background:#c81e2a">ถึง</div>'));
+  map.Route.search();
+  clearTimeout(calcTimer); calcTimer = setTimeout(() => { if ($('rtime').textContent === 'กำลังคำนวณ') noRoute(); }, 20000);
+}
+function noRoute() { clearTimeout(calcTimer); $('rtime').textContent = 'คำนวณไม่ได้'; toast('ลองกดคำนวณใหม่ หรือใช้ Google Maps'); }
+function done() {
+  const s = +map.Route.interval(), m = +map.Route.distance(); if (!s || !m) return;
+  clearTimeout(calcTimer); const min = Math.round(s / 60), h = Math.floor(min / 60);
+  $('rtime').textContent = (h ? h + ' ชม. ' : '') + min % 60 + ' นาที'; $('rdist').textContent = (m / 1000).toFixed(m < 1e4 ? 1 : 0) + ' กม.';
+  $('reta').textContent = new Date(Date.now() + s * 1000).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
+}
+function fit() {
+  if (!ready) return; const { a, b } = ends(), p = [a, b, ...(dest ? [] : VIA[via])], x = p.map(q => q[0]), y = p.map(q => q[1]);
+  const w = Math.max(.02, Math.max(...x) - Math.min(...x)), t = Math.max(.02, Math.max(...y) - Math.min(...y)), wide = innerWidth >= 800;
+  map.bound({ minLon: Math.min(...x) - w * (wide ? .9 : .15), maxLon: Math.max(...x) + w * .15, minLat: Math.min(...y) - (wide ? .1 : 1.35) * t, maxLat: Math.max(...y) + t * .4 });
+}
+$('from').onclick = async e => { const v = e.target.dataset.v; if (!v) return; if (v === 'me' && !me) { toast('กำลังหาตำแหน่ง'); if (!await locate()) return; } from = v; route(); fit(); };
+$('via').onclick = e => { const v = e.target.dataset.v; if (v) { via = v; mem.set('via', v); route(); fit(); } };
+$('reset').onclick = () => { dest = null; route(); fit(); };
+$('again').onclick = route; $('fit').onclick = () => { setFollow(false); fit(); };
+
+/* ---------- ตำแหน่งฉัน ---------- */
+function moved(c) {
+  me = [c.longitude, c.latitude]; $('pos').textContent = `${me[1].toFixed(5)}, ${me[0].toFixed(5)} แม่นยำราว ${Math.round(c.accuracy)} ม.`; drawFuel();
+  if (ready) { if (meMark) map.Overlays.remove(meMark); meMark = mark(me, '<div class="me"></div>'); map.Overlays.add(meMark); if (follow) map.location(pt(me), true); }
+}
+const noGps = () => toast('ใช้ตำแหน่งไม่ได้ เปิด GPS และอนุญาตในเบราว์เซอร์');
+function locate() { return new Promise(r => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { moved(p.coords); r(true); }, () => { noGps(); r(false); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 15000 }) : (noGps(), r(false))); }
+let lock; async function setFollow(v) {
+  if (follow === v) return; follow = v; $('me').classList.toggle('on', v);
+  if (!v) { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; lock?.release?.(); lock = null; return; }
+  try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+}
+$('me').onclick = async () => {
+  if (follow) return setFollow(false);
+  if (!await locate()) return; if (ready) { map.zoom(14, false); map.location(pt(me), true); }
+  await setFollow(true); watch = navigator.geolocation.watchPosition(p => moved(p.coords), noGps, { enableHighAccuracy: true, maximumAge: 5000 }); toast('ติดตามตำแหน่งแล้ว แตะอีกครั้งเพื่อหยุด');
+};
+$('copy').onclick = async () => { if (!await locate()) return; const t = `ฉันอยู่ที่นี่ https://www.google.com/maps?q=${me[1]},${me[0]}`; try { await navigator.clipboard.writeText(t); toast('คัดลอกแล้ว วางในแชตได้เลย'); } catch { $('pos').textContent = t; } };
+
+/* ---------- ค้นหา ---------- */
+const KEY = mem.get('key', DEFAULT_KEY); let seq = 0, typing;
+async function ask(q, limit) {
+  const r = await fetch(`https://search.longdo.com/mapsearch/json/search?keyword=${encodeURIComponent(q)}&limit=${limit}&key=${encodeURIComponent(KEY)}`); if (!r.ok) throw 0;
+  return ((await r.json()).data || []).filter(d => +d.lat && +d.lon);
+}
+async function search() {
+  const q = $('q').value.trim(), n = ++seq; if (q.length < 2) return void ($('hits').hidden = true);
+  $('hits').hidden = false; $('hits').innerHTML = '<p>กำลังค้นหา</p>';
+  try {
+    let data = await ask(q, 8);
+    const [first, ...rest] = q.split(/\s+/);   // ไม่เจอทั้งวลี ให้หาคำแรกแล้วกรองด้วยคำที่เหลือ
+    if (!data.length && rest.length) { data = await ask(first, 40); const f = data.filter(d => rest.every(w => `${d.name} ${d.address}`.includes(w))); data = (f.length ? f : data).slice(0, 8); }
+    if (n !== seq) return; places = data;
+    $('hits').innerHTML = places.map((d, i) => `<button type="button" data-i="${i}">${esc(d.name)}<small>${esc(d.address)}</small></button>`).join('') || '<p>ไม่พบสถานที่ ลองคำอื่น</p>';
+  } catch { if (n === seq) $('hits').innerHTML = `<p>ค้นหาไม่ได้ <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">ค้นใน Google Maps</a></p>`; }
+}
+$('q').oninput = () => { clearTimeout(typing); typing = setTimeout(search, 450); };
+$('find').onsubmit = e => { e.preventDefault(); clearTimeout(typing); search(); $('q').blur(); };
+$('hits').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const d = places[b.dataset.i]; dest = { name: d.name, p: [+d.lon, +d.lat] }; $('hits').hidden = true; $('q').value = ''; tab('route'); if (snap !== 1) snapTo(1); route(); fit(); };
+
+/* ---------- เริ่มแผนที่ ---------- */
+function setBase(n) { night = n; const L = longdo.Layers, l = n ? L.NIGHT || L.DARK : L.NORMAL; if (l) map.Layers.setBase(l); else toast('แผนที่นี้ไม่มีโหมดกลางคืน'); $('base').classList.toggle('on', n); }
+$('base').onclick = () => { if (ready) { setBase(!night); mem.set('night', night); } };
+function bind(names, f) { names.filter(Boolean).forEach(n => { try { map.Event.bind(n, f); } catch {} }); }
+function boot() {
+  if (ready) return; ready = true;
+  fuelPins = FUEL.map(f => mark([f[0], f[1]], `<div class="pin" style="background:#0b7a53">${f[2]}</div>`, { title: f[2], detail: `${f[3]}<br><a target="_blank" href="${gnav(f[0], f[1])}">นำทาง</a>`, visibleRange: { min: 9, max: 20 } }));
+  Object.keys(on).forEach(k => on[k] && paint(k, true)); if (mem.get('night', false)) setBase(true);
+  bind(['guideComplete', 'pathComplete'], done); bind(['guideError'], noRoute);
+  try { map.Ui.Crosshair.visible(false); } catch {}
+  bind(['overlayClick', longdo.EventName?.OverlayClick], () => { if (innerWidth < 800) snapTo(0); });
+  route(); fit(); setInterval(() => { if (!document.hidden) route(); }, 6e5);
+}
+function init() {
+  if (!window.longdo?.Map) return setup('โหลดแผนที่ไม่ได้ ตรวจอินเทอร์เน็ต คีย์ และโดเมนที่ลงทะเบียน');
+  map = new longdo.Map({ placeholder: $('map'), location: { lon: 100.4, lat: 14.6 }, zoom: 7, lastView: false, language: 'th', ui: longdo.UiComponent?.None });
+  map.Event.bind(longdo.EventName?.Ready || 'ready', boot);
+}
+function setup(m) { if (m) $('kmsg').textContent = m; $('host').textContent = location.hostname; if (!$('setup').open) $('setup').showModal(); }
+$('rekey').onclick = () => setup();
+$('kform').onsubmit = e => { e.preventDefault(); const k = $('key').value.trim(); if (k) mem.set('key', k); location.reload(); };
+
+tab('route'); drawAlerts(); drawFuel(); route();
+{ const s = document.createElement('script'); s.src = `https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`; s.onload = s.onerror = init; document.head.append(s); }
+</script>
+<pre id="dbg" style="position:fixed;inset:0;z-index:99;background:#fff;color:#000;overflow:auto;font-size:12px;white-space:pre-wrap"></pre><script>
+setTimeout(async()=>{const out=[],P=x=>{out.push(x);$('dbg').textContent=out.join('\n')};
+map.zoom(12,false);map.location({lon:100.46,lat:14.65},false);await new Promise(r=>setTimeout(r,5000));
+const l=map.Overlays.list();P('n='+l.length);const c=l.filter(o=>o.data);P('withdata='+c.length);
+const near=c.filter(o=>{const p=o.location&&o.location();return p&&Math.abs(p.lat-14.6)<.4&&Math.abs(p.lon-100.45)<.3});P('near='+near.length);
+near.slice(0,4).forEach(o=>P(JSON.stringify(o.data)+' @'+JSON.stringify(o.location())));
+const types={};c.forEach(o=>{const k=Object.keys(o.data).join();types[k]=(types[k]||0)+1});P(JSON.stringify(types));
+const urls=new Set();near.slice(0,3).forEach(o=>JSON.stringify(o.data).replace(/https?:[^"\\ ]+/g,u=>urls.add(u)));
+urls.add('https://camerai1.iticfoundation.org/pass2/streaming3.highwaytraffic.go.th/PER-12/PER_12_012_OUT.stream/playlist.m3u8');
+for(const u of urls){try{const r=await fetch(u);const t=await r.clone().text();P(u+' -> '+r.status+' '+r.headers.get('content-type')+' '+t.slice(0,120))}catch(e){P(u+' -> '+e)}}
+P(performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/cam|event|feed/i.test(n)).join('\n').replace(/key=[^&]+/g,'key=*'));
+P('Route:'+Object.keys(longdo.RouteType||{})+' | '+Object.keys(longdo.RouteMode||{}));P('done')},9000)</script></body>
+</html>
