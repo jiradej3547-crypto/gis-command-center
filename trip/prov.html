@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf-8><title>r</title><pre id=o style="white-space:pre-wrap;font:12px monospace"></pre><script>
+const P=x=>o.textContent+=x+'\n';(async()=>{const K=(await(await fetch('index.html')).text()).match(/DEFAULT_KEY = '([^']+)'/)[1],V='https://valhalla1.openstreetmap.de/';
+let r=await fetch(V+'route',{method:'POST',body:JSON.stringify({locations:[{lon:100.12,lat:15.75},{lon:99.8264,lat:17.0057}],costing:'auto',units:'kilometers'})}),t=(await r.json()).trip;
+r=await fetch(V+'trace_attributes',{method:'POST',body:JSON.stringify({encoded_polyline:t.legs[0].shape,shape_match:'edge_walk',costing:'auto',filters:{action:'include',attributes:['edge.length','node.admin_index','admin.country_code','admin.state_code','admin.state_text']}})});let x=await r.json();P('admins '+JSON.stringify(x.admins)+' e0 '+JSON.stringify(x.edges?.slice(0,2)));
+for(const [a,b] of [[15.75,100.12],[16.48,99.52],[17.0057,99.8264]])for(const u of [`https://api.longdo.com/map/services/address?lon=${b}&lat=${a}&noelevation=1&key=${K}`])try{const q=await fetch(u);P(q.status+' '+(await q.text()).slice(0,300))}catch(e){P('E '+e)}
+P('finished')})().catch(e=>P('ERR '+e+' finished'))</script>
