@@ -19,6 +19,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #mapw{position:fixed;inset:0;overflow:hidden;background:light-dark(#e8ecef,#0e1626)}#map{position:absolute;inset:0}
 #sky{position:fixed;z-index:3;top:0;left:0;right:0;height:215px;pointer-events:none;background:linear-gradient(var(--s1),var(--s2) 62%,transparent)}
 .fb{width:auto!important;height:24px!important;border-radius:12px!important;padding:0 8px;font:700 12px/20px system-ui,sans-serif;white-space:nowrap;border:2px solid #fff;box-shadow:0 1px 4px #0006}span.fb{display:inline-block;min-width:62px;text-align:center;box-shadow:none;border-color:transparent;flex:none}
+.pin.tl{width:20px;height:38px;border-radius:9px;background:#22262b;border:2px solid #fff;padding:0}.pin.tl svg{width:14px;height:32px}.lim.tl{border-color:#22262b;background:#22262b}.lim.tl svg{width:13px;height:30px}.tlrow{display:flex;gap:10px;align-items:center}.tlrow i{flex:none;width:18px;height:32px;border-radius:7px;background:#22262b;display:grid;place-items:center}.tlrow svg{width:12px;height:27px}
 .pin.s{background:#fff;color:#c3261d;border:3px solid #d93025;font:700 13px system-ui;width:34px;height:34px}
 #alert{position:fixed;z-index:21;left:10px;max-width:calc(100vw - 20px);display:flex;align-items:center;gap:10px;border-radius:16px;padding:8px 14px 8px 10px;background:var(--bg);box-shadow:0 2px 8px #0005;font-weight:600;line-height:1.35}#alert small{display:block;font-weight:400;color:var(--soft);font-size:13px}#alert.cam{border:2px solid #d93025}#alert.over{background:#c3261d;color:#fff}#alert.over small{color:#fff}
 .lim{flex:none;width:40px;height:40px;border-radius:50%;border:4px solid #d93025;background:#fff;color:#111;display:grid;place-items:center;font:700 15px system-ui}.lim svg{width:20px;height:20px;color:#d93025}
@@ -325,10 +326,11 @@ function drawPins() {   // แสดงเฉพาะของที่อย�
   const add = (p, c, i, f, min) => { const m = mark(p, `<div class="pin ${c}">${svg(i)}</div>`, min ? { visibleRange: { min, max: 20 } } : {}); pins.push(m); hit.set(m, f); map.Overlays.add(m); };
   liveEvents().filter(o => o.x.road).forEach(({ v }) => add(v.p, 'e', 'event', () => show('event')));
   camList().filter(o => !o.c.dead).forEach(({ c }) => add(c.p, c.res ? level(c.res.n, c.res.stuck)[0] : '', 'cam', () => openCam(c), view === 'cam' ? 0 : 11));
-  if (roadFor === line) juncs.filter(j => j.k > 1 && j.s > meS() && j.s < meS() + 60).forEach(j => { const m = mark(at(j.s), `<div class="pin j j${j.k}"></div>`, { visibleRange: { min: 13, max: 20 } }); pins.push(m); hit.set(m, () => toast(jText(j))); map.Overlays.add(m); });
+  if (roadFor === line) juncs.filter(j => j.k === 2 && j.s > meS() && j.s < meS() + 60).forEach(j => { const m = mark(at(j.s), `<div class="pin j j${j.k}"></div>`, { visibleRange: { min: 13, max: 20 } }); pins.push(m); hit.set(m, () => toast(jText(j))); map.Overlays.add(m); });
   if (view === 'stop') stops().forEach(({ o, p }) => add(p, 'f', 'stop', () => toast(o[3] || KIND[o[0]])));
   const raw = (p, html, f, min) => { const m = mark(p, html, { visibleRange: { min, max: 20 } }); pins.push(m); hit.set(m, f); map.Overlays.add(m); };
   if (view === 'fuel' || follow) fuelList().filter(o => view === 'fuel' || o.x.d < 60).forEach(({ f }) => raw([f[0], f[1]], badge(f[2], 'div'), () => toast(f[2] + ' ' + f[3]), view === 'fuel' ? 1 : 12));
+  lights().forEach(v => raw(at(v), `<div class="pin tl">${TL}</div>`, () => toast(`แยกไฟแดง อีก ${far(v - meS())}`), 11));
   spdCams().forEach(c => raw(c.p, `<div class="pin s">${c.max || svg('cam')}</div>`, () => toast(c.old ? 'อาจมีกล้องจับความเร็ว ข้อมูลเก่า' : 'กล้องจับความเร็ว' + (c.max ? ' จำกัด ' + c.max : '')), 8));
 }
 function setTraffic(v) { if (trafficOn === v) return; trafficOn = v; $('s-traffic').setAttribute('aria-pressed', v); if (ready) map.Layers[v ? 'add' : 'remove'](longdo.Layers.TRAFFIC); }
@@ -723,17 +725,17 @@ function ours(p, s) { const a = at(Math.max(0, s - .06)), b = at(Math.min(len(),
 async function loadPoi() {
   if (line.length < 2) return;
   const k = [line[0], at(len() / 3), at(len() * 2 / 3), line[line.length - 1]].map((p, i) => i ? p.map(v => v.toFixed(1)).join() : '').join('|') + Math.round(len() / 40); if (poiBusy || poiFor === k) return;
-  const old = mem.get('poi2', null); if (old && old.k === k && Date.now() - old.t < 6048e5) { poi = old.l; poiFor = k; draw(); return; }
-  poiBusy = true; const el = {}, L = len(), N = Math.max(1, Math.ceil(L / 130)), F = [['node','barrier','toll_booth',60],['nwr','highway','rest_area',300],['nwr','highway','services',300],['nwr','amenity','fuel',200],['nwr','amenity','hospital',3500],['nwr','amenity','police',400],['nwr','amenity','charging_station',300],['node','highway','speed_camera',80]]; let ok = 0;
+  const old = mem.get('poi3', null); if (old && old.k === k && Date.now() - old.t < 6048e5) { poi = old.l; poiFor = k; draw(); return; }
+  poiBusy = true; const el = {}, L = len(), N = Math.max(1, Math.ceil(L / 130)), F = [['node','barrier','toll_booth',60],['nwr','highway','rest_area',300],['nwr','highway','services',300],['nwr','amenity','fuel',200],['nwr','amenity','hospital',3500],['nwr','amenity','police',400],['nwr','amenity','charging_station',300],['node','highway','speed_camera',80],['node','highway','traffic_signals',35]]; let ok = 0;
   const snapLine = line; for (let n = 0; n < N; n++) {
     const q = []; for (let x = L * n / N; x <= L * (n + 1) / N; x += 1) q.push(at(x).slice().reverse().map(v => v.toFixed(4)).join());
     const Q = '[out:json][timeout:60];(' + F.map(([t, a, v, d]) => `${t}["${a}"="${v}"](around:${d},${q.join()})`).join(';') + ';);out center tags;';
     for (const h of ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) try { const j = await (await fetch(h, { method: 'POST', body: 'data=' + encodeURIComponent(Q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: AbortSignal.timeout(70000) })).json(); j.elements.forEach(e => el[e.type + e.id] = e); ok++; break; } catch { await sleep(3000); }
     if (line !== snapLine) { poiBusy = false; return loadPoi(); }
   }
-  const T = { toll_booth: 't', rest_area: 'r', services: 'r', fuel: 'f', hospital: 'h', police: 'p', charging_station: 'c', speed_camera: 's' };
+  const T = { toll_booth: 't', rest_area: 'r', services: 'r', fuel: 'f', hospital: 'h', police: 'p', charging_station: 'c', speed_camera: 's', traffic_signals: 'l' };
   const l = Object.values(el).map(e => { const g = e.tags, a = e.center || e; return [T[g.barrier] || T[g.amenity] || T[g.highway], +a.lon.toFixed(5), +a.lat.toFixed(5), (g['name:th'] || g.name || g.brand || '').slice(0, 60), g.opening_hours === '24/7' ? 1 : 0, parseInt(g.maxspeed) || 0]; }).filter(o => o[0]);
-  poiBusy = false; if (l.length) { poi = l; poiFor = k; if (ok === N) mem.set('poi2', { k, l, t: Date.now() }); draw(); drawPins(); }
+  poiBusy = false; if (l.length) { poi = l; poiFor = k; if (ok === N) mem.set('poi3', { k, l, t: Date.now() }); draw(); drawPins(); drawNear(); }
 }
 function along(kinds, tol, gap, left) {   // จุดข้างหน้าบนเส้นทาง ยุบที่ชิดกัน
   const l = []; if (!len()) return l; for (const o of poi) { if (!kinds.includes(o[0])) continue; const p = [o[1], o[2]], x = reach(p, tol); if (!x.road || x.d < -.05 || left && !ours(p, x.s)) continue; l.push({ o, x, p }); }
@@ -850,12 +852,13 @@ const bars = n => `<span class="ln">${'<i></i>'.repeat(Math.min(6, n))}</span>`,
 const laneWord = (c, n) => `${c && n.n < c.n ? 'เหลือ' : 'เป็น'} ${n.n} เลน${n.two && !c?.two ? ' รถสวน' : ''}`;
 function drawNear() {
   const el = $('near'), t3 = $('tiles'); if (!line.length || !mePos) { el.hidden = t3.hidden = true; return; } el.hidden = t3.hidden = false;
-  const s = meS(), E = edges.find(e => s >= e.a - .02 && s < e.b), J = juncs.filter(j => j.s > s + .03), j = J.find(j => j.k > 1) || J[0], u = sunInfo(), day = u.alt > -.8;
+  const s = meS(), E = edges.find(e => s >= e.a - .02 && s < e.b), J = juncs.filter(j => j.s > s + .03 && j.k < 3), j = juncs.find(j => j.s > s + .03 && j.k > 1) || J[0], u = sunInfo(), day = u.alt > -.8;
   const lane = !E ? '…' : E.n ? E.n + ' เลน' : E.two ? '1 เลน' : 'ไม่ระบุ';
-  const Q = laneNow();
-  t3.innerHTML = `<button><small>ฝั่งเรา</small><b>${E?.n ? bars(E.n) : ''}${lane}</b><small>${Q.nx ? `อีก ${far(Q.nx.a - s)} ${laneWord(Q.c, Q.nx)}` : E?.two ? 'รถสวนกัน' : E ? 'แยกฝั่ง' : 'กำลังโหลด'}</small></button><button><small>แยกถัดไป</small><b>${j ? far(j.s - s) : roadFor === line ? 'ไม่มีใกล้ๆ' : '…'}</b><small>${j ? jText(j) : ''}</small></button><button class="${day ? 'sunny' : ''}">${day ? `<small>แดด<strong>${SEAT(u.r)}</strong></small>${SUN(u.r)}` : '<small>แดด</small><b>ตกแล้ว</b><small>เปิดไฟหน้า</small>'}</button>`;
+  const Q = laneNow(), LT = lights();
+  t3.innerHTML = `<button><small>ฝั่งเรา</small><b>${E?.n ? bars(E.n) : ''}${lane}</b><small>${Q.nx ? `อีก ${far(Q.nx.a - s)} ${laneWord(Q.c, Q.nx)}` : E?.two ? 'รถสวนกัน' : E ? 'แยกฝั่ง' : 'กำลังโหลด'}</small></button><button><small>แยกถัดไป</small><b>${j ? far(j.s - s) : roadFor === line ? 'ไม่มีใกล้ๆ' : '…'}</b><small>${LT.length ? 'ไฟแดงอีก ' + far(LT[0] - s) : j ? jText(j) : ''}</small></button><button class="${day ? 'sunny' : ''}">${day ? `<small>แดด<strong>${SEAT(u.r)}</strong></small>${SUN(u.r)}` : '<small>แดด</small><b>ตกแล้ว</b><small>เปิดไฟหน้า</small>'}</button>`;
   const a3 = ahead3();
   el.innerHTML = `<h3>จุดสำคัญข้างหน้า</h3>${points().filter((p, i, a) => p.k !== 'turn' || a.slice(0, i).filter(q => q.k === 'turn').length < 4).slice(0, 9).map(p => `<div class="pt">${ico(p)}<span>${esc(p.t)}</span><small>${kmin(p.s)}<br>ราว ${clock(etaAt(p.s))} น.</small></div>`).join('')}<h3>รถข้างหน้าเยอะไหม</h3>${a3.map(q => `<div class="nr"><span>${q.a ? q.a + '–' : ''}${q.b} กม.</span>${q.v ? `<span><b class="k${q.w}">${q.w ? `มีช่วง${LV[q.w]} ${far(q.wk)}` : 'ไหลดีตลอด'}</b> เฉลี่ย ${Math.round(q.v)} กม./ชม.</span>` : '<span class="soft">กำลังเช็ก</span>'}</div>`).join('')}<p class="soft sm">จากความเร็วรถจริงของ ${source || 'Longdo'} เช็กใหม่ทุก 2 นาที ใช้ได้แม้ไม่มีกล้อง</p>
+  <h3>ไฟแดงข้างหน้า${LT.length ? ` ${LT.length} แยก` : ''}</h3>${LT.slice(0, 8).map(v => `<div class="nr"><span>อีก ${far(v - s)}</span><span class="tlrow"><i>${TL}</i><span>${place(v)} <span class="soft sm">ถึงราว ${clock(etaAt(v))} น.</span></span></span></div>`).join('') || `<p class="soft">${poiBusy ? 'กำลังดึงข้อมูล' : 'ไม่พบแยกไฟแดงบนเส้นทางในข้อมูลเปิด'}</p>`}<p class="soft sm">บอกได้เฉพาะตำแหน่ง ไม่รู้ว่าตอนนี้ไฟเขียวหรือแดง บางแยกอาจไม่มีในข้อมูล</p>
   <h3>เลนและทางแยก</h3><div class="nr"><span>ควรอยู่</span><span>${laneTip(E)}</span></div>${Q.r.slice(0, 6).map(q => `<div class="nr"><span>${q.a <= s + .05 ? 'ตอนนี้' : 'อีก ' + far(q.a - s)}</span><span>${bars(q.n)}<b>${q.n} เลน</b>${q.two ? ' รถสวนกัน' : ''} <span class="soft sm">ยาว ${far(q.b - q.a)}${q.a > s + .05 ? ` · ถึงราว ${clock(etaAt(q.a))} น.` : ''}</span></span></div>`).join('')}${J.slice(0, 5).map(j => `<div class="nr"><span>อีก ${far(j.s - s)}</span><span>${jText(j)}</span></div>`).join('')}<p class="soft sm">GPS มือถือคลาดหลายเมตร จึงบอกไม่ได้ว่ารถอยู่เลนไหนจริง จำนวนเลนและแยกจาก OpenStreetMap บางจุดอาจไม่ครบ</p>
   <h3>แดด</h3><div class="nr"><span>ตอนนี้</span><span>${day ? `เข้า${SEAT(u.r).replace(/^เข้า/, '')}${Math.abs(u.r) >= 20 && Math.abs(u.r) <= 160 ? (u.r < 0 ? ' ด้านผู้โดยสาร' : ' ด้านคนขับ') + (Math.abs(u.r) < 65 ? ' เฉียงหน้า' : Math.abs(u.r) > 115 ? ' เฉียงหลัง' : '') : ''} ${u.alt < 12 ? 'ต่ำมาก' : u.alt < 30 ? 'ค่อนข้างต่ำ' : 'อยู่สูง'}` : 'ไม่มีแดดแล้ว'}</span></div>${u.set ? `<div class="nr"><span>ตกราว</span><span>${clock(u.set)} น.${etaAt(len()) > u.set ? ' ก่อนถึงปลายทาง เตรียมไฟหน้า' : ''}</span></div>` : ''}${u.g ? `<div class="nr"><span>แยงตา</span><span>${u.g.a - s < 4 ? 'ตอนนี้' : `อีก ${far(u.g.a - s)} ${place(u.g.a)}`} ราว ${clock(u.g.t0)}–${clock(u.g.t1)} น. เตรียมแว่นกันแดด</span></div>` : day ? '<div class="nr"><span>แยงตา</span><span>ไม่มีช่วงที่แดดเข้าหน้าตรงๆ</span></div>' : ''}`;
 }
@@ -1087,6 +1090,10 @@ function glide() {
 }
 /* กล้องจับความเร็ว สัญญาณหาย เน็ตหลุด ถึงแล้ว */
 const OLDCAM = [[99.68297, 16.27383], [100.18383, 15.31261]];   // รายชื่อเก่าจากเว็บบอร์ด (คลองขลุง 2, หางน้ำสาคร) ยังไม่ยืนยันว่ายังอยู่
+const TL = '<svg viewBox="0 0 12 28" stroke="none"><circle cx="6" cy="5" r="3.800" fill="#ff4d43"/><circle cx="6" cy="14" r="3.800" fill="#ffc933"/><circle cx="6" cy="23" r="3.800" fill="#37d067"/></svg>';
+function lights() {   // แยกไฟแดงข้างหน้า รวมจากแนวถนนและจุดใน OpenStreetMap ยุบไฟหลายต้นในแยกเดียวกัน
+  if (!line.length) return []; const m = meS(), l = [...(roadFor === line ? juncs.filter(j => j.k === 3).map(j => j.s) : []), ...along(['l'], .035, .02).map(o => o.x.s)].filter(v => v > m + .01).sort((a, b) => a - b); return l.reduce((r, v) => { if (!r.length || v - r[r.length - 1] > .2) r.push(v); return r; }, []);
+}
 function spdCams() {
   if (!line.length) return []; const l = along(['s'], .08, .3).map(({ o, x, p }) => ({ s: x.s, p, max: o[5] || 0 })); for (const p of OLDCAM) { const x = reach(p, .15); if (x.road && x.d > -.05 && !l.some(c => Math.abs(c.s - x.s) < 1)) l.push({ s: x.s, p, max: 0, old: true }); } return l.sort((a, b) => a.s - b.s);
 }
@@ -1100,9 +1107,10 @@ function watchSpd() {
   say(`${nearCam.old ? 'อาจมี' : ''}กล้องจับความเร็ว อีก ${d < 1 ? Math.max(100, Math.round(d * 10) * 100) + ' เมตร' : d.toFixed(1) + ' กิโลเมตร'}${nearCam.max ? ' จำกัด ' + nearCam.max : ''}`);
 }
 function drawAlert() {
-  const el = $('alert'), v = Math.round(speedNow * 3.6), c = nearCam; let h = '', k = '';
+  const el = $('alert'), v = Math.round(speedNow * 3.6), c = nearCam; let h = '', k = '', LL;
   if (lost()) h = `<span class="lim">!</span><span>สัญญาณ GPS หาย<small>รถบนจอหยุดไว้ที่จุดล่าสุด ${Math.round((Date.now() - fix.t) / 1000)} วินาทีที่แล้ว</small></span>`;
   else if (c) { k = c.max && v > c.max ? 'cam over' : 'cam'; h = `<span class="lim">${c.max || svg('cam')}</span><span>${c.old ? 'อาจมีกล้องจับความเร็ว' : 'กล้องจับความเร็ว'} อีก ${far(Math.max(0, c.s - meS()))}<small>${c.max && v > c.max ? `ตอนนี้ ${v} เกินที่จำกัด` : c.old ? 'ข้อมูลเก่า ดูป้ายจริงข้างทาง' : c.max ? `จำกัด ${c.max} กม./ชม.` : 'ดูป้ายจำกัดความเร็วข้างทาง'}</small></span>`; }
+  else if (follow && speedNow > 2 && (LL = lights()[0]) && LL - meS() < .8) h = `<span class="lim tl">${TL}</span><span>แยกไฟแดง อีก ${far(LL - meS())}</span>`;
   else if (!navigator.onLine) h = `<span class="lim">!</span><span>ไม่มีเน็ต ใช้เส้นทางเดิม<small>${scanned ? `ข้อมูลรถติดเมื่อ ${clock(scanned)} น.` : 'ยังไม่มีข้อมูลรถติด'}</small></span>`;
   el.hidden = !h || view !== 'route'; if (el.hidden) return; el.className = k; if (el.innerHTML !== h) el.innerHTML = h; el.style.top = (!$('turn').hidden ? $('turn').getBoundingClientRect().bottom + 8 : clean || follow ? 12 : 170) + 'px';
 }
