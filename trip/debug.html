@@ -536,10 +536,15 @@ script(`https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`).then(init, 
 </script>
 <div id="dbg" style="position:fixed;inset:0;z-index:99;background:#fff;color:#000;overflow:auto;font-size:12px;overflow-wrap:anywhere"></div><script>
 setTimeout(async()=>{const P=x=>{const e=document.createElement('p');e.textContent=x;$('dbg').append(e)};scanId+=1000;
-const g=async(a,b,n)=>{await sleep(1200);const j=JSON.parse(await(await fetch('https://api.longdo.com/RouteService/json/route/guide?flon='+a[0]+'&flat='+a[1]+'&tlon='+b[0]+'&tlat='+b[1]+'&mode=t&type=25&locale=th&key='+encodeURIComponent(KEY))).text()).data[0];P(n+' '+Math.round(j.distance/1000)+'km '+Math.round(j.interval/60)+'m: '+j.guide.map(q=>q.name+' '+(q.distance/1000).toFixed(1)).join(' > '))};
-P('current: '+steps.map(q=>q.name+' '+(q.to-q.from).toFixed(1)).join(' > '));
-const C=CHON.p,S=SUKHO.p;try{await g(C,S,'novia');for(const[k,v]of Object.entries(PRESET)){const p=[C,...v[1],S];for(let i=1;i<p.length;i++)await g(p[i-1],p[i],k+i)}}catch(e){P(''+e)}
-for(const la of [13.75,13.85,13.9,13.94,14.0,14.05,15.4,15.55,15.62,15.75,16.0,16.4,16.45,16.5,16.55]){const q=line.map((p,i)=>[p,i]).filter(([p,i])=>i&&(line[i-1][1]-la)*(p[1]-la)<=0).map(([p])=>p.map(x=>x.toFixed(5)).join());P(la+' '+q.join(' | '))}
+const V=async(name,locs,opt={})=>{await sleep(1500);try{const r=await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',body:JSON.stringify({locations:locs,costing:'auto',units:'kilometers',...opt})});const j=await r.json();if(!j.trip)return P(name+' '+r.status+' '+JSON.stringify(j).slice(0,200));
+for(const t of [j.trip,...(j.alternates||[]).map(a=>a.trip)])P(name+' legs'+t.legs.length+' '+t.summary.length.toFixed(0)+'km '+Math.round(t.summary.time/60)+'m toll'+t.summary.has_toll+': '+t.legs.flatMap(l=>l.maneuvers).map(m=>m.type+':'+(m.street_names||m.begin_street_names||[]).slice(0,2).join('/')+' '+m.length.toFixed(1)).join(' > '))}catch(e){P(name+' '+e)}};
+const L=(p,x={})=>({lon:p[0],lat:p[1],...x}),T=(p,h)=>L(p,{type:'through',heading:h,heading_tolerance:60,radius:400});
+const C=L(CHON.p),S=L(SUKHO.p);
+await V('plain',[C,S],{alternates:2});
+await V('kp',[C,T([100.7002,13.9501],0),T([99.72,16.21],320),S]);
+await V('pl',[C,T([100.7002,13.9501],0),T([100.35,16.10],10),L([100.2601,16.8264],{type:'through',radius:3000}),S]);
+await V('notoll',[C,S],{costing_options:{auto:{use_tolls:0}}});
+await V('short',[C,S],{costing_options:{auto:{shortest:true}}});
 P('camlist '+camList().map(o=>o.x.d.toFixed(0)+' f'+o.f+' '+o.c.title).join(' ; '));
-P('dropped '+cams.map(c=>({c,x:reach(c.p,.15)})).filter(o=>o.x.road&&!facing(o.c,o.x.s)).map(o=>o.x.d.toFixed(0)+' '+o.c.title).join(' ; '));P('finished')},14000)</script></body>
+P('dropped '+cams.map(c=>({c,x:reach(c.p,.15)})).filter(o=>o.x.road&&!facing(o.c,o.x.s)).map(o=>o.x.d.toFixed(0)+' '+o.c.title).join(' ; '));P('finished')},12000)</script></body>
 </html>
