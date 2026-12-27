@@ -18,7 +18,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .top{position:fixed;z-index:20;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 0;pointer-events:none}.top>*{pointer-events:auto}
 #find{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:0 6px 0 14px;box-shadow:0 2px 12px #0004}
 #find input{flex:1;height:50px;border:0;background:none;outline:0;font-size:16px}#find button{min-width:44px;height:44px;display:grid;place-items:center}
-#hits{background:var(--bg);border-radius:14px;margin-top:6px;max-height:50vh;overflow:auto;box-shadow:0 2px 12px #0004}
+#hits{background:var(--bg);border-radius:14px;margin-top:6px;max-height:calc(100vh - var(--sheet) - 90px);min-height:0;overflow:auto;box-shadow:0 2px 12px #0004}
 #hits button,#hits p{display:block;width:100%;text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);margin:0}#hits small{display:block;color:var(--soft)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
 .chips button{flex:none;display:flex;align-items:center;gap:5px;height:42px;padding:0 11px;border-radius:21px;background:var(--bg);box-shadow:0 1px 6px #0004;font-weight:600}
@@ -152,7 +152,7 @@ let from = 'cb', via = mem.get('via', 'kp');
 /* ---------- แผงด้านล่าง ---------- */
 const TABS = [['route','เส้นทาง'],['alert','ระวัง'],['cam','กล้อง'],['fuel','ปั๊ม'],['sos','ฉุกเฉิน']];
 $('tabs').innerHTML = TABS.map(([k, t]) => `<button role="tab" id="t-${k}" data-t="${k}" class="${k === 'sos' ? 'sos' : ''}">${svg(k)}${t}</button>`).join('');
-function tab(k) { TABS.forEach(([x]) => { $('p-' + x).hidden = x !== k; $('t-' + x).setAttribute('aria-selected', x === k); }); $('panes').scrollTop = 0; }
+function tab(k) { $('hits').hidden = true; TABS.forEach(([x]) => { $('p-' + x).hidden = x !== k; $('t-' + x).setAttribute('aria-selected', x === k); }); $('panes').scrollTop = 0; }
 const SNAP = [18, 46, 88]; let snap = 1;
 const setSheet = p => document.documentElement.style.setProperty('--sheet', p + '%');
 function snapTo(i) { snap = i; setSheet(SNAP[i]); }
@@ -194,7 +194,7 @@ function paint(k, v) {
   if (k === 'fuel') fuelPins.forEach(m => map.Overlays[v ? 'add' : 'remove'](m));
 }
 function layer(k, v) { if (on[k] === v) return; on[k] = v; mem.set('layers', on); $('c-' + k).setAttribute('aria-pressed', v); paint(k, v); }
-function goto(p, z) { setFollow(false); if (snap === 2) snapTo(1); if (!ready) return toast('แผนที่กำลังโหลด'); map.zoom(z, false); const d = innerWidth < 800 ? 360 / 2 ** z / 256 * innerHeight * SNAP[snap] / 200 : 0; map.location({ lon: p[0], lat: p[1] - d }, true); }
+function goto(p, z) { setFollow(false); $('hits').hidden = true; snapTo(0); if (!ready) return toast('แผนที่กำลังโหลด'); map.zoom(z, false); const d = innerWidth < 800 ? 360 / 2 ** z / 256 * innerHeight * SNAP[snap] / 200 : 0; map.location({ lon: p[0], lat: p[1] - d }, true); }
 const mark = (p, html, extra) => new longdo.Marker(pt(p), { icon: { html, offset: { x: 0, y: 0 } }, ...extra });
 
 /* ---------- เส้นทาง ---------- */
@@ -220,12 +220,12 @@ function done() {
   const s = +map.Route.interval(), m = +map.Route.distance(); if (!s || !m) return;
   clearTimeout(calcTimer); const min = Math.round(s / 60), h = Math.floor(min / 60);
   $('rtime').textContent = (h ? h + ' ชม. ' : '') + min % 60 + ' นาที'; $('rdist').textContent = (m / 1000).toFixed(m < 1e4 ? 1 : 0) + ' กม.';
-  $('reta').textContent = new Date(Date.now() + s * 1000).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+  $('reta').textContent = new Date(Date.now() + s * 1000).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
 }
 function fit() {
   if (!ready) return; const { a, b } = ends(), p = [a, b, ...(dest ? [] : VIA[via])], x = p.map(q => q[0]), y = p.map(q => q[1]);
   const w = Math.max(.02, Math.max(...x) - Math.min(...x)), t = Math.max(.02, Math.max(...y) - Math.min(...y)), wide = innerWidth >= 800;
-  map.bound({ minLon: Math.min(...x) - w * (wide ? .9 : .15), maxLon: Math.max(...x) + w * .15, minLat: Math.min(...y) - (wide ? .1 : 1.05) * t, maxLat: Math.max(...y) + t * .4 });
+  map.bound({ minLon: Math.min(...x) - w * (wide ? .9 : .15), maxLon: Math.max(...x) + w * .15, minLat: Math.min(...y) - (wide ? .1 : 1.35) * t, maxLat: Math.max(...y) + t * .4 });
 }
 $('from').onclick = async e => { const v = e.target.dataset.v; if (!v) return; if (v === 'me' && !me) { toast('กำลังหาตำแหน่ง'); if (!await locate()) return; } from = v; route(); fit(); };
 $('via').onclick = e => { const v = e.target.dataset.v; if (v) { via = v; mem.set('via', v); route(); fit(); } };
@@ -253,12 +253,18 @@ $('copy').onclick = async () => { if (!await locate()) return; const t = `ฉั
 
 /* ---------- ค้นหา ---------- */
 const KEY = mem.get('key', DEFAULT_KEY); let seq = 0, typing;
+async function ask(q, limit) {
+  const r = await fetch(`https://search.longdo.com/mapsearch/json/search?keyword=${encodeURIComponent(q)}&limit=${limit}&key=${encodeURIComponent(KEY)}`); if (!r.ok) throw 0;
+  return ((await r.json()).data || []).filter(d => +d.lat && +d.lon);
+}
 async function search() {
   const q = $('q').value.trim(), n = ++seq; if (q.length < 2) return void ($('hits').hidden = true);
   $('hits').hidden = false; $('hits').innerHTML = '<p>กำลังค้นหา</p>';
   try {
-    const r = await fetch(`https://search.longdo.com/mapsearch/json/search?keyword=${encodeURIComponent(q)}&limit=8&key=${encodeURIComponent(KEY)}`); if (!r.ok) throw 0;
-    const { data = [] } = await r.json(); if (n !== seq) return; places = data.filter(d => +d.lat && +d.lon);
+    let data = await ask(q, 8);
+    const [first, ...rest] = q.split(/\s+/);   // ไม่เจอทั้งวลี ให้หาคำแรกแล้วกรองด้วยคำที่เหลือ
+    if (!data.length && rest.length) { data = await ask(first, 40); const f = data.filter(d => rest.every(w => `${d.name} ${d.address}`.includes(w))); data = (f.length ? f : data).slice(0, 8); }
+    if (n !== seq) return; places = data;
     $('hits').innerHTML = places.map((d, i) => `<button type="button" data-i="${i}">${esc(d.name)}<small>${esc(d.address)}</small></button>`).join('') || '<p>ไม่พบสถานที่ ลองคำอื่น</p>';
   } catch { if (n === seq) $('hits').innerHTML = `<p>ค้นหาไม่ได้ <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">ค้นใน Google Maps</a></p>`; }
 }
@@ -269,12 +275,14 @@ $('hits').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) retur
 /* ---------- เริ่มแผนที่ ---------- */
 function setBase(n) { night = n; const L = longdo.Layers, l = n ? L.NIGHT || L.DARK : L.NORMAL; if (l) map.Layers.setBase(l); $('base').classList.toggle('on', n); }
 $('base').onclick = () => { if (ready) { setBase(!night); mem.set('night', night); } };
-function bind(names, f) { names.forEach(n => { try { map.Event.bind(n, f); } catch {} }); }
+function bind(names, f) { names.filter(Boolean).forEach(n => { try { map.Event.bind(n, f); } catch {} }); }
 function boot() {
   if (ready) return; ready = true;
   fuelPins = FUEL.map(f => mark([f[0], f[1]], `<div class="pin" style="background:#0b7a53">${f[2]}</div>`, { title: f[2], detail: `${f[3]}<br><a target="_blank" href="${gnav(f[0], f[1])}">นำทาง</a>`, visibleRange: { min: 9, max: 20 } }));
   Object.keys(on).forEach(k => on[k] && paint(k, true)); if (mem.get('night', false)) setBase(true);
   bind(['guideComplete', 'pathComplete'], done); bind(['guideError'], noRoute);
+  try { map.Ui.Crosshair.visible(false); } catch {}
+  bind(['overlayClick', longdo.EventName?.OverlayClick], () => { if (innerWidth < 800) snapTo(0); });
   route(); fit(); setInterval(() => { if (!document.hidden) route(); }, 6e5);
 }
 function init() {
