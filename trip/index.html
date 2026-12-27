@@ -273,7 +273,7 @@ $('find').onsubmit = e => { e.preventDefault(); clearTimeout(typing); search(); 
 $('hits').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const d = places[b.dataset.i]; dest = { name: d.name, p: [+d.lon, +d.lat] }; $('hits').hidden = true; $('q').value = ''; tab('route'); if (snap !== 1) snapTo(1); route(); fit(); };
 
 /* ---------- เริ่มแผนที่ ---------- */
-function setBase(n) { night = n; const L = longdo.Layers, l = n ? L.NIGHT || L.DARK : L.NORMAL; if (l) map.Layers.setBase(l); $('base').classList.toggle('on', n); }
+function setBase(n) { night = n; const L = longdo.Layers, l = n ? L.NIGHT || L.DARK : L.NORMAL; if (l) map.Layers.setBase(l); else toast('แผนที่นี้ไม่มีโหมดกลางคืน'); $('base').classList.toggle('on', n); }
 $('base').onclick = () => { if (ready) { setBase(!night); mem.set('night', night); } };
 function bind(names, f) { names.filter(Boolean).forEach(n => { try { map.Event.bind(n, f); } catch {} }); }
 function boot() {
@@ -293,10 +293,9 @@ function init() {
 function setup(m) { if (m) $('kmsg').textContent = m; $('host').textContent = location.hostname; if (!$('setup').open) $('setup').showModal(); }
 $('rekey').onclick = () => setup();
 $('kform').onsubmit = e => { e.preventDefault(); const k = $('key').value.trim(); if (k) mem.set('key', k); location.reload(); };
-const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
 
 tab('route'); drawAlerts(); drawFuel(); route();
-{ const s = document.createElement('script'); s.src = `https://api.longdo.com/${gl ? 'map3' : 'map'}/?key=${encodeURIComponent(KEY)}`; s.onload = s.onerror = init; document.head.append(s); }
+{ const s = document.createElement('script'); s.src = `https://api.longdo.com/map/?key=${encodeURIComponent(KEY)}`; s.onload = s.onerror = init; document.head.append(s); }
 </script>
 </body>
 </html>
