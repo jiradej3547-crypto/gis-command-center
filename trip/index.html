@@ -163,7 +163,7 @@ const KEY = mem.get('key', DEFAULT_KEY);
 
 let map, ready = false, me = null, head = 0, watch = null, follow = false, night = false, trafficOn = false, calcTimer, places = [], target = 'end', view = 'route';
 let start = CHON, end = SUKHO, vias = [], preset = mem.get('preset', 'kp'), mode = mem.get('mode', 'Traffic'), noToll = mem.get('noToll', false);
-let line = [], cum = [], total = 0, secs = 0, steps = [], segs = [], cams = [], events = [], camSort = 'route', scan = '';
+let line = [], cum = [], total = 0, secs = 0, steps = [], segs = [], cams = [], events = [] , scan = '';
 
 /* ---------- ระยะตามเส้นทาง ---------- */
 function setLine(l) { line = l; cum = l.length ? [0] : []; for (let i = 1; i < l.length; i++) cum.push(cum[i-1] + km(l[i-1], l[i])); }
@@ -193,7 +193,7 @@ const LV = ['ไหลดี', 'ชะลอ', 'ติด', 'ติดหนั�
 const grade = (v, free) => { const r = v / free; return r >= .75 ? 0 : r >= .55 ? 1 : r >= .38 ? 2 : 3; };
 let scanId = 0, lastAsk = 0, scanned = null; const cache = new Map();
 async function speed(a, b, m, id) {   // m: 't' ความเร็วตอนนี้, 'c' ตอนถนนโล่ง
-  const k = m + [...a, ...b].map(x => x.toFixed(4)), c = cache.get(k); if (c && Date.now() - c.t < 48e4) return c;
+  const k = m + [...a, ...b].map(x => x.toFixed(4)), c = cache.get(k); if (c && Date.now() - c.t < 11e4) return c;
   for (let n = 0; n < 4; n++) {
     await sleep(Math.max(0, lastAsk + 900 - Date.now())); if (id !== scanId) return null; lastAsk = Date.now();   // Longdo จำกัดจำนวนครั้ง จึงถามห่างกัน
     try {
@@ -228,19 +228,24 @@ async function traffic(force) {
   }
   scanned = Date.now(); drawBar();
 }
+async function refresh() {   // ช่วงใกล้ตัวเปลี่ยนเร็ว ถามซ้ำทุก 2 นาทีโดยไม่แตะช่วงไกล
+  if (!scanned || document.hidden) return; const id = scanId; cache.clear();
+  for (const g of segs.filter(g => g.b >= meS() && g.a < meS() + 45)) { await measure(g, id, g.lv > 0 ? g.free : 0); if (id !== scanId) return; paintSeg(g); }
+  scanned = Date.now(); drawBar(); draw();
+}
 function jams() { const l = []; for (const g of segs) { const p = l[l.length - 1]; if (!(g.lv > 0)) continue; if (p && p.b === g.a && p.lv === g.lv) { p.v = (p.v * (p.b - p.a) + g.v * (g.b - g.a)) / (g.b - p.a); p.b = g.b; } else l.push({ ...g }); } return l.filter(g => g.b > meS()); }
 function drawBar() {
   const L = len(); if (!L) { $('bar').innerHTML = '<button class="cx" style="flex:1" aria-label="กำลังคำนวณ"></button>'; $('ticks').innerHTML = $('jams').innerHTML = ''; $('say').innerHTML = '<span class="soft">กำลังคำนวณเส้นทาง</span>'; return; }
-  $('bar').innerHTML = segs.map((g, i) => `<button class="${g.lv >= 0 ? 'c' + g.lv : 'cx'}" data-g="${i}" style="width:${(g.b - g.a) / L * 100}%" aria-label="${place((g.a + g.b) / 2)} ${g.lv >= 0 ? LV[g.lv] : 'กำลังเช็ก'}"></button>`).join('') + `<span class="car" style="left:${Math.min(98, Math.max(2, meS() / L * 100))}%">${CAR}</span>`;
+  $('bar').innerHTML = segs.map((g, i) => `<button class="${g.lv >= 0 ? 'c' + g.lv : 'cx'}" data-g="${i}" style="width:${(g.b - g.a) / L * 100}%" aria-label="${place((g.a + g.b) / 2)} ${g.lv >= 0 ? LV[g.lv] : 'กำลังเช็ก'}"></button>`).join('') + `<span class="car" ${me ? '' : 'hidden'} style="left:${Math.min(98, Math.max(2, meS() / L * 100))}%">${CAR}</span>`;
   const big = BIG.map(n => { const t = TOWN.find(t => t[0] === n), q = snap2([t[1], t[2]]); return q.off < 15 ? [n, q.s / L * 100] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]); let last = 18; const mid = big.filter(t => t[1] - last > 17 && t[1] < 82 ? (last = t[1], true) : false);
   $('ticks').innerHTML = `<span style="left:0">${esc(short(start.name))}</span>` + mid.map(t => `<span style="left:${t[1]}%">${t[0]}</span>`).join('') + `<span style="left:100%">${esc(short(end.name))}</span>`;
   const done = segs.filter(g => g.lv >= 0).length, j = jams(), w = [...j].sort((a, b) => b.lv - a.lv || a.v / a.free - b.v / b.free)[0], busy = !scanned;
   const ahead = g => g.a <= meS() ? 'ช่วงนี้เลย' : 'อีก ' + far(g.a - meS());
   $('say').dataset.p = w ? (w.a + w.b) / 2 : '';
-  $('say').innerHTML = w ? `<span><b class="k${w.lv}">${LV[w.lv]}${place((w.a + w.b) / 2)}</b> ${ahead(w)}<br><span class="soft sm">วิ่งได้ราว ${Math.round(w.v)} กม./ชม. ปกติ ${Math.round(w.free)}${busy ? ` · เช็กแล้ว ${done}/${segs.length} ช่วง` : ''}</span></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>` :
+  $('say').innerHTML = w ? `<span><b class="k${w.lv}">${LV[w.lv]}${place((w.a + w.b) / 2)}</b> ${ahead(w)}<br><span class="soft sm">วิ่งได้ราว ${Math.round(w.v)} กม./ชม. ปกติ ${Math.round(w.free)} · ${busy ? `เช็กแล้ว ${done}/${segs.length} ช่วง` : `อัปเดต ${clock(scanned)}`}</span></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>` :
     busy ? `<span class="soft">กำลังเช็กรถติดทีละช่วง ${done}/${segs.length}</span>` : done ? `<span><b class="k0">ไม่พบช่วงติด</b><br><span class="soft sm">${done < segs.length ? `เช็กได้ ${done} จาก ${segs.length} ช่วง · ` : ''}${clock(scanned)} น.</span></span>` : '<span>เช็กรถติดไม่ได้ตอนนี้ ลองใหม่อีกสักครู่</span>';
   $('jams').innerHTML = j.map(g => `<button class="row" data-s="${(g.a + g.b) / 2}"><i class="dot c${g.lv}"></i><div><b>${LV[g.lv]} ${place((g.a + g.b) / 2)}</b><br><span class="soft sm">${ahead(g)} · ยาว ${far(g.b - g.a)} · ราว ${Math.round(g.v)} กม./ชม.</span></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('') || `<p class="soft">${busy ? 'กำลังเช็ก' : done ? 'ไม่พบช่วงที่รถช้ากว่าปกติมาก' : 'ยังไม่มีข้อมูล'}</p>`;
-  if (scanned && j.length) $('jams').innerHTML += `<p class="soft sm" style="margin-top:8px">เช็กเมื่อ ${clock(scanned)} น.${done < segs.length ? ` ได้ ${done} จาก ${segs.length} ช่วง` : ''}</p>`;
+  if (scanned && j.length) $('jams').innerHTML += `<p class="soft sm" style="margin-top:8px">อัปเดต ${clock(scanned)} น.${done < segs.length ? ` ได้ ${done} จาก ${segs.length} ช่วง` : ''}</p>`;
   peek();
 }
 const short = s => s.length > 12 ? s.slice(0, 11) + '…' : s;
@@ -253,17 +258,17 @@ $('jams').onclick = e => { const b = e.target.closest('[data-s]'); if (b) zoomTo
 const drop = o => { if (o) [].concat(o).forEach(x => { try { map.Overlays.remove(x); } catch {} }); };
 const mark = (p, html, extra) => new longdo.Marker(pt(p), { icon: { html, offset: { x: 0, y: 0 } }, ...extra });
 let casing = null, ends = [], pins = [], meMark = null; const hit = new Map();
-function clearLine() { drop(casing); drop(lineOv); lineOv = []; casing = null; if (!ready || !line.length) return; casing = new longdo.Polyline(line.map(pt), { lineWidth: 9, lineColor: 'rgba(255,255,255,1)' }); map.Overlays.add(casing); }
+function clearLine() { drop(casing); drop(lineOv); lineOv = []; casing = null; if (!ready || !line.length) return;  }
 let lineOv = [];
-function paintSeg(g) { if (!ready || !line.length) return; drop(g.ov); g.ov = new longdo.Polyline(slice(g.a, g.b).map(pt), { lineWidth: 6, lineColor: `rgba(${g.lv >= 0 ? HEX[g.lv] : '66,133,244'},1)` }); lineOv.push(g.ov); map.Overlays.add(g.ov); }
+function paintSeg(g) { if (!ready || !line.length) return; drop(g.ov); g.ov = new longdo.Polyline(slice(g.a, g.b).map(pt), { lineWidth: 7, lineColor: `rgba(${g.lv >= 0 ? HEX[g.lv] : '66,133,244'},1)` }); lineOv.push(g.ov); map.Overlays.add(g.ov); }
 function drawEnds() {
   if (!ready) return; drop(ends); ends = [...(start.me ? [] : [mark(start.p, '<div class="pin a"></div>')]), ...vias.map((v, i) => mark(v.p, `<div class="pin v">${i + 1}</div>`)), mark(end.p, `<div class="pin b">${svg('flag')}</div>`)]; ends.forEach(o => map.Overlays.add(o));
 }
 function drawPins() {   // แสดงเฉพาะของที่อยู่บนเส้นทาง และเฉพาะหมวดที่เปิดดู เหตุบนทางแสดงเสมอ
   if (!ready) return; drop(pins); pins = []; hit.clear();
-  const add = (p, c, i, f) => { const m = mark(p, `<div class="pin ${c}">${svg(i)}</div>`); pins.push(m); hit.set(m, f); map.Overlays.add(m); };
+  const add = (p, c, i, f, min) => { const m = mark(p, `<div class="pin ${c}">${svg(i)}</div>`, min ? { visibleRange: { min, max: 20 } } : {}); pins.push(m); hit.set(m, f); map.Overlays.add(m); };
   liveEvents().filter(o => o.x.road).forEach(({ v }) => add(v.p, 'e', 'event', () => show('event')));
-  if (view === 'cam') camList(camSort).forEach(({ c }) => add(c.p, c.res?.n ? level(c.res.n, c.res.stuck)[0] : '', 'cam', () => openCam(c)));
+  camList().forEach(({ c }) => add(c.p, c.res?.n ? level(c.res.n, c.res.stuck)[0] : '', 'cam', () => openCam(c), view === 'cam' ? 0 : 11));
   if (view === 'fuel') fuelList().forEach(({ f }) => add([f[0], f[1]], 'f', 'fuel', () => toast(f[2])));
 }
 function setTraffic(v) { if (trafficOn === v) return; trafficOn = v; $('s-traffic').setAttribute('aria-pressed', v); if (ready) map.Layers[v ? 'add' : 'remove'](longdo.Layers.TRAFFIC); }
@@ -295,9 +300,16 @@ const dist = x => `<span class="dist">${x.d < -.05 && x.road ? 'ผ่านแ�
 const from = () => me ? 'ตำแหน่งคุณ' : 'ต้นทาง';
 
 /* ---------- กล้อง ---------- */
-function camList(kind) {
-  const l = cams.map(c => ({ c, x: reach(c.p, .3) }));
-  return kind === 'route' ? l.filter(o => o.x.road && o.x.d > -.05).sort((a, b) => a.x.d - b.x.d) : l.map(o => ({ c: o.c, x: { d: km(here(), o.c.p), road: false } })).sort((a, b) => a.x.d - b.x.d).slice(0, 25);
+// เฉพาะกล้องบนเส้นทางข้างหน้า และหันฝั่งที่เราวิ่ง ("มุ่งหน้า X" ต้องเป็นเมืองที่ยังไม่ผ่าน) จุดเดียวกันเก็บตัวเดียว
+function facing(c, s) {
+  const m = c.title.match(/(?:มุ่งหน้า|ขาเข้า|ขาออก)\s*(.*)/); if (!m) return 1; if (/^ขาเข้า/.test(m[0])) return 0;
+  const t = [['กรุงเทพ', 100.60, 13.80], ...TOWN].filter(t => m[1].includes(t[0])).sort((a, b) => b[0].length - a[0].length)[0]; if (!t) return 1;
+  const q = snap2([t[1], t[2]]); return q.off > 40 ? 1 : q.s > s ? 2 : 0;
+}
+function camList() {
+  const l = []; if (!len()) return l;
+  for (const c of cams) { const x = reach(c.p, .15); if (!x.road || x.d < -.05) continue; const f = facing(c, x.s); if (f) l.push({ c, x, f }); }
+  l.sort((a, b) => a.x.d - b.x.d); return l.reduce((o, n) => { const p = o[o.length - 1]; if (p && n.x.d - p.x.d < .5) { if (n.f > p.f) o[o.length - 1] = n; } else o.push(n); return o; }, []);
 }
 const level = (n, stuck) => stuck ? ['h', 'รถแทบไม่ขยับ'] : n >= 15 ? ['h', 'รถเยอะมาก'] : n >= 7 ? ['m', 'รถปานกลาง'] : ['l', 'รถน้อย'];
 const result = c => !c.res ? '' : !c.res.n ? `<span class="tag">AI ไม่เห็นรถ ดูภาพประกอบ</span> <span class="soft sm">${clock(c.res.t)} น.</span>` : `<span class="tag ${level(c.res.n, c.res.stuck)[0]}">${level(c.res.n, c.res.stuck)[1]} · อย่างน้อย ${c.res.n} คัน</span> <span class="soft sm">${clock(c.res.t)} น.</span>`;
@@ -305,13 +317,12 @@ const camName = c => { const n = c.title.replace(/\b[A-Z]{2,}[-\d]+\w*\b/g, '').
 const segOf = x => x.road ? segs.find(g => x.s >= g.a && x.s <= g.b && g.lv >= 0) : null;
 const flow = x => { const g = segOf(x); return g ? `<span class="sm k${g.lv}">ถนนช่วงนี้${LV[g.lv]} ราว ${Math.round(g.v)} กม./ชม.</span>` : ''; };
 function drawCams() {
-  const l = camList(camSort);
-  $('v-cam').innerHTML = top2('กล้องและปริมาณรถ') + `<button class="btn main wide" data-scan ${scanning ? 'disabled' : ''}>${scanning ? 'กำลังนับรถ' : 'ให้ AI นับรถจาก 3 กล้องข้างหน้า'}</button><p class="soft sm" aria-live="polite">${scan || 'AI ดูวิดีโอสดแล้วบอกว่ารถน้อย ปานกลาง หรือเยอะ มักนับขาดและอาจรวมรถสองฝั่ง ดูคู่กับความเร็วของถนน'}</p>
-  <div class="opt"><button data-sort="route" aria-pressed="${camSort === 'route'}">บนเส้นทาง</button><button data-sort="near" aria-pressed="${camSort === 'near'}">ใกล้ฉัน</button></div>` +
-  (l.map(({ c, x }) => `<button class="row" data-c="${esc(c.id)}">${dist(x)}<div><b>${esc(camName(c))}</b><br>${result(c)}${c.res ? '<br>' : ''}${flow(x)}</div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('') || `<p class="soft">${cams.length ? 'ไม่พบกล้องบนเส้นทางข้างหน้า ลองดูใกล้ฉัน' : 'กำลังโหลดกล้อง'}</p>`) +
-  `<p class="soft sm" style="margin:10px 0">${camSort === 'route' ? 'ระยะตามถนน' : 'ระยะเส้นตรง'}จาก${from()}</p><a class="mini" href="https://www.onehelp24.com/cameras" target="_blank" rel="noopener">กล้องสำรอง OneHelp24</a>`;
+  const l = camList();
+  $('v-cam').innerHTML = top2('กล้องและปริมาณรถ') + `<button class="btn main wide" data-scan ${scanning ? 'disabled' : ''}>${scanning ? 'กำลังนับรถ' : 'ให้ AI นับรถจาก 3 กล้องข้างหน้า'}</button><p class="soft sm" aria-live="polite">${scan || 'AI ดูวิดีโอสดแล้วบอกว่ารถน้อย ปานกลาง หรือเยอะ มักนับขาดและอาจรวมรถสองฝั่ง ดูคู่กับความเร็วของถนน'}</p>` +
+  (l.map(({ c, x }) => `<button class="row" data-c="${esc(c.id)}">${dist(x)}<div><b>${esc(camName(c))}</b><br>${result(c)}${c.res ? '<br>' : ''}${flow(x)}</div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('') || `<p class="soft">${cams.length ? 'ไม่พบกล้องบนเส้นทางข้างหน้า' : 'กำลังโหลดกล้อง'}</p>`) +
+  `<p class="soft sm" style="margin:10px 0">แสดงเฉพาะกล้องบนเส้นทางที่ยังไม่ผ่านและหันฝั่งเดียวกับเรา เท่าที่ชื่อกล้องบอก ระยะตามถนนจาก${from()}</p><a class="mini" href="https://www.onehelp24.com/cameras" target="_blank" rel="noopener">กล้องสำรอง OneHelp24</a>`;
 }
-$('v-cam').onclick = e => { const s = e.target.dataset.sort; if (s) { camSort = s; drawCams(); drawPins(); } if (e.target.closest('[data-scan]')) scanCams(); };
+$('v-cam').onclick = e => { if (e.target.closest('[data-scan]')) scanCams(); };
 $('ahead').onclick = () => { show('cam'); scanCams(); };
 let hls, cur = null, model;
 function stopVideo(v) { v.hls?.destroy(); v.hls = null; v.removeAttribute('src'); v.load(); }
@@ -371,8 +382,7 @@ $('count').onclick = async () => {
 let scanning = false;
 async function scanCams() {
   if (scanning) return; if (!line.length || !cams.length) return toast('รอโหลดเส้นทางและกล้องก่อน');
-  scanning = true; camSort = 'route'; const all = camList('route'), up = end.p[1] > here()[1], list = [];
-  for (const o of all) { const j = list.findIndex(q => Math.abs(q.x.d - o.x.d) < .5); if (j < 0) list.push(o); else if (up && /กรุงเทพ/.test(list[j].c.title) && !/กรุงเทพ/.test(o.c.title)) list[j] = o; }   // มุ่งหน้าเหนือ เลี่ยงกล้องที่หันฝั่งเข้ากรุงเทพ
+  scanning = true; const list = camList();
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; let good = 0;
   for (const { c, x } of list.slice(0, 7)) {
     if (good >= 3) break; scan = `กำลังดูกล้องอีก ${far(x.d)} ข้างหน้า (${good}/3)${model ? '' : ' ครั้งแรกต้องโหลด AI ก่อน'}`; draw();
@@ -511,8 +521,8 @@ async function boot() {
   try { map.Ui.Crosshair.visible(false); } catch {}
   loadCams(); loadEvents(); route(); fit();
   if (await locate(true)) { start = { name: 'ตำแหน่งของคุณ', p: me, me: true }; route(); fit(); }
-  setInterval(() => { if (!document.hidden) loadEvents(); }, 3e5);
-  setInterval(() => { if (!document.hidden && !$('cam').open && !scanning) { if (start.me && me) start.p = me; route(true); } }, 9e5);
+  setInterval(() => { if (!document.hidden) loadEvents(); }, 12e4); setInterval(refresh, 12e4);
+  setInterval(() => { if (!document.hidden && !$('cam').open && !scanning) { if (start.me && me) start.p = me; route(true); } }, 6e5);
 }
 function init() {
   if (!window.longdo?.Map) return setup('โหลดแผนที่ไม่ได้ ตรวจอินเทอร์เน็ต คีย์ และโดเมนที่ลงทะเบียน');
