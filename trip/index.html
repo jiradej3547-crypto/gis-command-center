@@ -60,6 +60,7 @@ ol{padding-left:22px;margin:6px 0}
 .pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#1967d2;box-shadow:0 1px 4px #0006;border:2px solid #fff}.pin svg{width:17px;height:17px}
 .way{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#3c4043;border-radius:14px;padding:5px 11px;font:600 13px "Noto Sans Thai",sans-serif;box-shadow:0 1px 5px #0005;cursor:pointer}
 #v-cam details{border-top:1px solid var(--line)}#v-cam summary{min-height:48px;padding:12px 4px;color:var(--soft);cursor:pointer}
+#esri{position:fixed;z-index:5;left:10px;bottom:calc(var(--sheet) + 6px);font-size:11px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}
 .shot{border:1px solid var(--line);border-radius:16px;padding:2px 14px 12px;margin:4px 0 14px}.shot .sw{border:0;line-height:1.5}.shot article{position:relative;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.shot article>img{display:block;width:100%;border-radius:10px;margin:6px 0}.shot article>i{position:absolute;border:3px solid #27d17c;border-radius:3px;pointer-events:none}.cands{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.cands button{flex:none;border:3px solid transparent;border-radius:10px;overflow:hidden;width:84px;height:84px}.cands img{width:100%;height:100%;object-fit:cover;display:block}.cands [aria-pressed=true]{border-color:#27d17c}.shot .opt{margin:4px 0 10px}
 .pin.a{width:18px;height:18px;border:5px solid #1967d2}.pin.b{background:#d93025;color:#fff}.pin.v{background:#5b6066;color:#fff;font:600 14px "Noto Sans Thai",sans-serif}.pin.f{background:#137a43;color:#fff}.pin.e{background:#ffcf33;color:#3a2a00}
 .pin.l{background:#137a43;color:#fff}.pin.m{background:#f5a300;color:#2b1a00}.pin.h{background:#c3261d;color:#fff}
@@ -121,7 +122,8 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
 <dialog id="find"><div class="vh"><h2 id="findT"></h2><button id="findX" aria-label="ปิด">×</button></div><input id="q" type="search" placeholder="พิมพ์ชื่อสถานที่" aria-label="ค้นหาสถานที่" autocomplete="off" enterkeyhint="search">
   <div class="quick"><button data-e="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>ตำแหน่งฉันตอนนี้</button><button data-e="pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12.500A7 7 0 0 0 5 9.500C5 15 12 22 12 22z"/><circle cx="12" cy="9.500" r="2"/></svg>ปักหมุดบนแผนที่</button></div><div id="hits"></div></dialog>
 <dialog id="cam"><div id="camF"><div id="view"><video id="vid" muted playsinline autoplay></video><canvas id="box"></canvas><p id="vmsg"></p><span id="live"></span><span id="tally" hidden></span><button id="rot" aria-label="หมุนจอ"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/></svg></button><button id="big" aria-label="ขยายเต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="b"><h3 id="camT"></h3><p id="camD" class="soft sm"></p><div id="camC" aria-live="polite" style="margin-top:8px"></div><p class="soft sm">ลากเส้นเหลืองให้ขวางเลนที่จะไป กรอบเขียวมีเลข = นับแล้ว กรอบขาว = เห็นแล้ว รอข้ามเส้น</p><div class="acts" id="camA"><button class="btn" id="camX">ปิด</button><button class="btn" id="alt" hidden>อีกฝั่ง</button><button class="btn" id="flip">สลับฝั่ง</button><button class="btn main" id="count">เริ่มนับรถ</button></div></div></div></dialog>
-<dialog id="layers"><div class="vh"><h2>แผนที่</h2><button id="layX" aria-label="ปิด">×</button></div><button class="sw" id="s-traffic">สีจราจรของทุกถนน</button><button class="sw" id="s-night">โหมดกลางคืน</button><h3 style="margin-top:16px">รถติดและเส้นทางจาก TomTom</h3><p class="soft sm" id="ttS"></p><input id="ttK" autocomplete="off" aria-label="คีย์ TomTom" placeholder="วางคีย์ TomTom"><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://developer.tomtom.com/user/register">ขอคีย์ฟรี</a><button class="btn main" id="ttB">บันทึกคีย์</button></div><button class="mini" id="rekey" style="margin-top:14px">เปลี่ยนคีย์ Longdo</button></dialog>
+<span id="esri" hidden>ภาพ: Esri, Maxar, Earthstar Geographics</span>
+<dialog id="layers"><div class="vh"><h2>แผนที่</h2><button id="layX" aria-label="ปิด">×</button></div><div class="opt" id="base"><button data-b="map">แผนที่</button><button data-b="sat">ภาพดาวเทียม</button></div><button class="sw" id="s-traffic">สีจราจรของทุกถนน</button><button class="sw" id="s-night">โหมดกลางคืน</button><h3 style="margin-top:16px">รถติดและเส้นทางจาก TomTom</h3><p class="soft sm" id="ttS"></p><input id="ttK" autocomplete="off" aria-label="คีย์ TomTom" placeholder="วางคีย์ TomTom"><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://developer.tomtom.com/user/register">ขอคีย์ฟรี</a><button class="btn main" id="ttB">บันทึกคีย์</button></div><button class="mini" id="rekey" style="margin-top:14px">เปลี่ยนคีย์ Longdo</button></dialog>
 <dialog id="setup"><form method="dialog" id="kform"><h2>คีย์ Longdo Map</h2><p id="kmsg">คีย์ใหม่จะเก็บไว้ในเครื่องนี้เท่านั้น</p><p class="soft sm">ใน Longdo Console ช่อง Authorized Domains ต้องมี <b id="host"></b></p><input id="key2" autocomplete="off" aria-label="คีย์"><button class="btn main wide">บันทึกและเปิดแผนที่</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -497,7 +499,7 @@ async function countLine(v, c, sec, onStep, alive) {
 async function openCam(c) {
   const same = camList().find(o => o.c === c || o.alt === c), other = same && (same.c === c ? same.alt : same.c); $('alt').hidden = !other; $('alt').onclick = () => openCam(other);
   cur = c; const x = reach(c.p, 1.5); $('camT').textContent = camName(c);
-  $('camD').innerHTML = (x.road ? (x.d < 0 ? 'ผ่านมาแล้ว ' : 'อีก ') + far(Math.abs(x.d)) + ' ตามถนน' : far(x.d) + ' เส้นตรง') + `จาก${from()} · ${esc(c.org)}<br>${flow(x)}`;
+  $('camD').innerHTML = (x.road ? (x.d < 0 ? 'ผ่านมาแล้ว ' : 'อีก ') + far(Math.abs(x.d)) + ' ตามถนน' : far(x.d) + ' เส้นตรง') + `จาก${from()} · ${esc(c.org)}<br>${flow(x)}<br><a class="mini" target="_blank" rel="noopener" style="display:inline-flex;margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=${c.p[1]},${c.p[0]}">ดูจุดกล้องใน Google Maps</a>`;
   $('camC').innerHTML = result(c); $('vmsg').hidden = false; $('vmsg').textContent = 'กำลังโหลดวิดีโอเก็บไว้ก่อน จะได้ไม่สะดุด'; $('view').style.background = ''; $('live').textContent = ''; $('count').disabled = true; $('count').textContent = 'เริ่มนับรถ'; counting = 0; $('box').hidden = true;
   $('camF').append($('toast')); if (!$('cam').open) $('cam').showModal();
   if (c.dead) $('vmsg').textContent = 'กล้องนี้ปิดอยู่ กำลังลองอีกครั้ง';
@@ -916,14 +918,23 @@ async function loadEvents() {
 }
 
 /* ---------- เริ่มแผนที่ ---------- */
-function setNight(n) { night = n; document.documentElement.style.colorScheme = n ? 'dark' : 'light'; $('s-night').setAttribute('aria-pressed', n); const L = longdo.Layers, l = n ? L.NIGHT || L.DARK : L.NORMAL; if (l) map.Layers.setBase(l); }
+function setNight(n) { night = n; document.documentElement.style.colorScheme = n ? 'dark' : 'light'; $('s-night').setAttribute('aria-pressed', n); setBase(); }
+// ภาพดาวเทียมจาก Esri พร้อมชื่อถนนและสถานที่ทับด้านบน
+let sat = mem.get('sat', false), satL = null, satOn = false;
+function setBase() {
+  press('base', sat ? 'sat' : 'map', 'b'); $('esri').hidden = !sat; if (!ready) return; const L = longdo.Layers, esri = (n, p) => new longdo.Layer(n, { type: longdo.LayerType.Custom, url: (_, t, z) => `https://server.arcgisonline.com/ArcGIS/rest/services/${p}/MapServer/tile/${z}/${t.v}/${t.u}` });
+  if (sat) satL ||= [esri('sat', 'World_Imagery'), esri('satroad', 'Reference/World_Transportation'), esri('satname', 'Reference/World_Boundaries_and_Places')];
+  map.Layers.setBase(sat ? satL[0] : (night && (L.NIGHT || L.DARK)) || L.NORMAL); if (sat !== satOn) { satL.slice(1).forEach(l => map.Layers[sat ? 'add' : 'remove'](l)); satOn = sat; }
+  try { map.zoomRange({ min: 1, max: sat ? 18 : 20 }); if (sat && map.zoom() > 18) map.zoom(18, false); } catch {}
+}
+$('base').onclick = e => { const b = e.target.dataset.b; if (!b || !ready) return; sat = b === 'sat'; mem.set('sat', sat); setBase(); $('layers').close(); };
 const ttState = () => $('ttS').textContent = TT() ? (source ? 'ใช้งานอยู่ อัปเดตทุก 2 นาที' : 'มีคีย์แล้ว แต่ตอนนี้ใช้ข้อมูลสำรอง') : 'ยังไม่ได้ใส่คีย์ ใส่แล้วรถติดจะละเอียดเป็นช่วงสั้นๆ คีย์เก็บในเครื่องนี้เท่านั้น';
 $('ttB').onclick = () => { mem.set('tt', $('ttK').value.trim()); $('ttK').value = ''; $('layers').close(); toast(TT() ? 'กำลังใช้ TomTom' : 'เลิกใช้ TomTom แล้ว'); route(); };
-$('lay').onclick = () => { ttState(); $('layers').showModal(); }; $('s-traffic').onclick = () => setTraffic(!trafficOn); $('s-night').onclick = () => { if (ready) { setNight(!night); mem.set('dark', night); } };
+$('lay').onclick = () => { ttState(); press('base', sat ? 'sat' : 'map', 'b'); $('layers').showModal(); }; $('s-traffic').onclick = () => setTraffic(!trafficOn); $('s-night').onclick = () => { if (ready) { setNight(!night); mem.set('dark', night); } };
 $('s-traffic').setAttribute('aria-pressed', false); $('s-night').setAttribute('aria-pressed', false);
 const bind = (n, f) => { try { map.Event.bind(n, f); } catch {} };
 async function boot() {
-  if (ready) return; ready = true; if (mem.get('dark', false)) setNight(true);
+  if (ready) return; ready = true; if (mem.get('dark', false)) setNight(true); else if (sat) setBase();
   bind('guideComplete', done); bind('guideError', noRoute); bind('drag', () => { if (follow) lookUntil = Date.now() + 10000; }); bind('overlayClick', o => { (hit.get(o) || altHit.get(o))?.(); return false; });
   try { map.Ui.Crosshair.visible(false); } catch {}
   loadCams(); loadEvents(); route(); fit();
