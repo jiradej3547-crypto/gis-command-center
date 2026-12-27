@@ -249,12 +249,12 @@ async function traffic(force) {
     for (const s of sub) { await measure(s, id, g.free); if (id !== scanId) return; }
     if (sub.every(s => s.v)) { segs.splice(segs.indexOf(g), 1, ...sub); dropLine(g.ov); sub.forEach(paintSeg); drawBar(); }
   }
-  scanned = Date.now(); drawBar();
+  scanned = Date.now(); drawBar(); if (alts.length) drawAlts(); drawNear();
 }
 async function refresh() {   // ช่วงใกล้ตัวเปลี่ยนเร็ว ถามซ้ำทุก 2 นาทีโดยไม่แตะช่วงไกล
   if (!scanned || document.hidden) return; if (source) { if (start.me && me) start.p = me; return route(true); } const id = scanId; cache.clear();
   for (const g of segs.filter(g => g.b >= meS() && g.a < meS() + 45)) { await measure(g, id, g.lv > 0 ? g.free : 0); if (id !== scanId) return; paintSeg(g); }
-  scanned = Date.now(); drawBar(); draw();
+  scanned = Date.now(); drawBar(); draw(); if (alts.length) drawAlts(); drawNear();
 }
 function jams() { const l = []; for (const g of segs) { const p = l[l.length - 1]; if (!(g.lv > 0)) continue; if (p && p.b === g.a && p.lv === g.lv) { p.v = (p.v * (p.b - p.a) + g.v * (g.b - g.a)) / (g.b - p.a); p.b = g.b; } else l.push({ ...g }); } return l.filter(g => g.b > meS()); }
 function drawBar() { if (total) remain();
