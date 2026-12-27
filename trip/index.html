@@ -78,7 +78,7 @@ dialog input{width:100%;height:50px;border:1px solid var(--line);border-radius:2
 #camF.full{position:fixed;inset:0;z-index:50;width:100vw;height:100dvh;display:flex;flex-direction:column}.full #rot{display:grid}.full #view{flex:none}.full .b{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}.full #camA{margin-top:auto;padding-top:12px}.full #camA .btn{min-height:56px}.full #camC b{font-size:44px!important}
 @media(orientation:landscape){.full #view{position:absolute;inset:0;aspect-ratio:auto}#camF.full .b{position:absolute;left:0;right:0;bottom:0;flex:none;padding:0 12px 10px;pointer-events:none;overflow:visible}#camF.full .b>:not(#camA){display:none}.full #camA{flex-wrap:nowrap;padding:0;gap:8px;pointer-events:auto}.full #camA .btn{min-height:44px;flex:0 1 auto;padding:0 16px;background:#000b;color:#fff}.full #camA #count{flex:0 1 190px;margin-left:auto;background:var(--blue)}.full #big,.full #rot{bottom:auto;top:8px}.full #live{right:114px;top:18px}.full #tally{font-size:22px}}
 #view p{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:20px;text-align:center}
-.sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border-bottom:1px solid var(--line);text-align:start}.sw::after{content:"ปิด";color:var(--soft)}.sw[aria-pressed=true]::after{content:"เปิด";color:var(--link);font-weight:600}
+.sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border-bottom:1px solid var(--line);text-align:start}.sw::after{content:"";flex:none;width:50px;height:30px;border-radius:15px;background:radial-gradient(circle at 15px 50%,#fff 11px,#0000 11.5px) #8d9298}.sw[aria-pressed=true]::after{background:radial-gradient(circle at 35px 50%,#fff 11px,#0000 11.5px) #137a43}
 #toast{position:fixed;z-index:60;left:50%;top:180px;transform:translateX(-50%);background:#2b2d30;color:#fff;padding:10px 18px;border-radius:22px;width:max-content;max-width:90vw;text-align:center}
 @media(min-width:800px){.top{right:auto;width:420px}#sheet{left:10px;right:auto;width:400px;border-radius:20px;bottom:10px;height:min(var(--sheet),calc(100vh - 210px))}.fab{bottom:24px}#pick{right:auto;width:420px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -331,7 +331,7 @@ function facing(c, s) {   // 2 = หันทางเรา 1 = ไม่ระ
 }
 function camList() {   // ทุกจุดบนเส้นทางข้างหน้า จุดเดียวกันเลือกตัวที่หันทางเรา อีกตัวเก็บไว้เป็น alt
   const l = []; if (!len()) return l;
-  for (const c of cams) { const x = reach(c.p, 1.5); if (!x.road || x.d < -.05) continue; l.push({ c, x, f: facing(c, x.s), off: snapAt(c.p).off, alt: null }); }
+  for (const c of cams) { const x = reach(c.p, 1.5); if (!x.road || x.d < -.05) continue; l.push({ c, x, f: c.face = facing(c, x.s), off: snapAt(c.p).off, alt: null }); }
   l.sort((a, b) => a.x.d - b.x.d); return l.reduce((o, n) => { const p = o[o.length - 1]; if (p && n.x.d - p.x.d < .8) { if ((n.c.dead ? -1 : n.f) > (p.c.dead ? -1 : p.f)) { n.alt = p.c; o[o.length - 1] = n; } else p.alt ??= n.c; } else o.push(n); return o; }, []);
 }
 const level = (n, stuck) => stuck ? ['h', 'รถแทบไม่ขยับ'] : n >= 45 ? ['h', 'รถเยอะ'] : n >= 18 ? ['m', 'รถปานกลาง'] : ['l', 'รถน้อย'];
@@ -341,7 +341,7 @@ const segOf = x => x.road ? segs.find(g => x.s >= g.a && x.s <= g.b && g.lv >= 0
 const flow = x => { const g = segOf(x); return g ? `<span class="sm k${g.lv}">ถนนช่วงนี้${LV[g.lv]} ราว ${Math.round(g.v)} กม./ชม.</span>` : ''; };
 function drawCams() {
   const l = camList(), off0 = l.filter(o => o.c.dead), row = ({ c, x, f, off }) => `<button class="row" data-c="${esc(c.id)}">${dist(x)}<div><b>${esc(camName(c))}</b><br>${c.dead ? `<span class="tag">${c.dead}</span> ` : ''}${result(c)}${c.res ? '<br>' : ''}${flow(x)}${f ? '' : '<br><span class="soft sm">หันฝั่งสวน เห็นเลนเราอยู่ไกล</span>'}${off > .3 ? `<br><span class="soft sm">อยู่ห่างเส้นทาง ${far(off)}</span>` : ''}</div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`, was = $('v-cam').querySelector('details')?.open;
-  $('v-cam').innerHTML = top2('กล้องและปริมาณรถ') + `<div id="shotSlot"></div><button class="btn main wide" data-scan ${scanning ? 'disabled' : ''}>${scanning ? 'กำลังนับรถ' : 'ให้ AI นับรถจาก 3 กล้องข้างหน้า'}</button><p class="soft sm" aria-live="polite">${scan || 'AI นับเฉพาะรถที่ข้ามเส้นไปทางเดียวกับเรา แตะกล้องเพื่อดูสดและเลื่อนเส้นเอง'}</p>` +
+  $('v-cam').innerHTML = top2('กล้องและปริมาณรถ') + `<div id="shotSlot"></div>${l.some(o => !o.c.dead) || scanning || !cams.length ? `<button class="btn main wide" data-scan ${scanning ? 'disabled' : ''}>${scanning ? 'กำลังนับรถ' : 'ให้ AI นับรถจาก 3 กล้องข้างหน้า'}</button><p class="soft sm" aria-live="polite">${scan || 'AI นับเฉพาะรถที่ข้ามเส้นไปทางเดียวกับเรา แตะกล้องเพื่อดูสดและเลื่อนเส้นเอง'}</p>` : ''}` +
   (l.filter(o => !o.c.dead).map(row).join('') || `<p class="soft">${cams.length ? l.length ? 'กล้องข้างหน้าปิดอยู่ทั้งหมด' : 'ไม่พบกล้องบนเส้นทางข้างหน้า' : 'กำลังโหลดกล้อง'}</p>`) + (off0.length ? `<details ${was ? 'open' : ''}><summary>กล้องที่ปิดอยู่ตอนนี้ ${off0.length} จุด</summary>${off0.map(row).join('')}</details>` : '') +
   `<p class="soft sm" style="margin:10px 0">กล้องสาธารณะทุกจุดที่ยังไม่ผ่าน ระยะตามถนนจาก${from()}</p><a class="mini" href="https://www.onehelp24.com/cameras" target="_blank" rel="noopener">กล้องสำรอง OneHelp24</a>`; $('shotSlot').replaceWith(shotEl); drawShot();
 }
@@ -418,7 +418,7 @@ async function checkCams() {
 $('camX').onclick = () => $('cam').close(); $('cam').onclose = () => { document.body.append($('toast')); shrink(); $('tally').hidden = true; cur = null; counting = 0; clearInterval($('vid').guard); $('vid').guard = null; stopVideo($('vid')); };
 /* ---------- นับรถที่วิ่งข้ามเส้น ---------- */
 // เส้นเก็บเป็นสัดส่วนของภาพ [x1,y1,x2,y2] dir 1 = วิ่งออกจากกล้อง (ฝั่งเรา) -1 = วิ่งเข้าหากล้อง
-const lineOf = c => mem.get('ln.' + c.id, { l: [.03, .56, .97, .56], dir: 1 });
+const lineOf = c => mem.get('ln.' + c.id, { l: [.03, .56, .97, .56], dir: c.face === 0 ? -1 : 1 });
 class Counter {
   constructor(l, dir, W, H) { this.set(l, dir, W, H); this.tr = []; this.n = 0; this.t0 = null; this.t = 0; this.id = 0; this.ev = []; }
   set(l, dir, W, H) { this.W = W; this.H = H; this.l = [l[0] * W, l[1] * H, l[2] * W, l[3] * H]; if (this.l[0] > this.l[2]) this.l = [this.l[2], this.l[3], this.l[0], this.l[1]]; this.dir = dir; }
@@ -554,7 +554,10 @@ async function scanCams() {
 /* ---------- ถ่ายรถฉันตอนผ่านกล้อง ---------- */
 // กล้องเก็บภาพย้อนหลังแค่ราว 10 วินาที จึงเริ่มอัดก่อนถึง แล้วเทียบเวลา GPS กับรถที่ข้ามเส้นในภาพ
 const PAINT = { white: 'ขาว', gray: 'เทา/เงิน', black: 'ดำ', red: 'แดง', blue: 'น้ำเงิน', green: 'เขียว', yellow: 'เหลือง/ทอง', brown: 'น้ำตาล' };
-let shot = mem.get('shot', { on: false, color: '' }), lag = mem.get('lag', []), rec = null, passes = [], shots = [], shotMsg = '', shotLock = null; const track = new Map, urls = new Map;
+const LANE = { l: 'ซ้าย', m: 'กลาง', r: 'ขวา' };
+let shot = mem.get('shot', { on: false, color: '', lane: '' }), lag = mem.get('lag', []), rec = null, passes = [], shots = [], shotMsg = '', shotLock = null; const track = new Map, urls = new Map;
+let shotLog = mem.get('shotlog', []), lastFix = null;
+const note = m => { shotLog.unshift({ t: Date.now(), m }); shotLog = shotLog.slice(0, 12); mem.set('shotlog', shotLog); drawShot(); };
 const lagNow = () => lag.length ? [...lag].sort((a, b) => a - b)[lag.length >> 1] : 6;
 const mux = async () => { if (!window.muxjs) await script('https://cdn.jsdelivr.net/npm/mux.js@7.0.3/dist/mux.min.js'); };
 const store = (() => { let p; const open = () => p ||= new Promise((ok, no) => { const q = indexedDB.open('trip-me', 1); q.onupgradeneeded = () => q.result.createObjectStore('s', { keyPath: 'id' }); q.onsuccess = () => ok(q.result); q.onerror = no; }); const run = async (m, f) => { const d = await open(); return new Promise((ok, no) => { const q = f(d.transaction('s', m).objectStore('s')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); };
@@ -577,18 +580,20 @@ function toMp4(parts) {
   const moov = off => box('moov', mv, box('trak', tk, box('mdia', md, raw('moov/trak/mdia/hdlr'), box('minf', raw('moov/trak/mdia/minf/vmhd'), raw('moov/trak/mdia/minf/dinf'), box('stbl', raw('moov/trak/mdia/minf/stbl/stsd'), box('stts', u32(0, stts.length / 2, ...stts)), box('ctts', new Uint8Array([1, 0, 0, 0]), u32(ctts.length / 2, ...ctts.map(x => x >>> 0))), box('stss', u32(0, sync.length, ...sync)), box('stsc', u32(0, 1, 1, S.length, 1)), box('stsz', u32(0, 0, S.length, ...S.map(s => s.n))), box('stco', u32(0, 1, off)))))));
   const head = moov(0).length + ftyp.length + 8; return { blob: new Blob([ftyp, moov(head), u32(size + 8), 'mdat', ...data], { type: 'video/mp4' }), at: first / 90000, sec: total / 90000 };
 }
-const camAhead = () => camList().filter(o => o.f && !o.c.dead && o.off < .3 && o.x.d > 0);
+const camAhead = () => camList().filter(o => !o.c.dead && o.off < .3 && o.x.d > 0);
 function watchCam(ts) {   // เรียกทุกครั้งที่ได้พิกัดใหม่
   if (!start.me || !mePos || !line.length) return; const now = Date.now(); if (Math.abs(now - ts) > 15000) ts = now;
+  if (shot.on && lastFix && now - lastFix.t > 12000) { const q = snap2(lastFix.p); if (q.off < .3) for (const c of cams) { const k = snapAt(c.p); if (k.off < .3 && k.s > q.s && k.s <= mePos.s && !track.has(c.id) && !c.dead) { note(`ผ่าน${camName(c)}ตอนหน้าเว็บไม่ได้เปิดอยู่ จึงไม่ได้อัด`); } } }
+  lastFix = { p: me, t: now };
   const l = camAhead(); for (const o of l) if (o.x.d < 3 && !track.has(o.c.id)) track.set(o.c.id, { c: o.c, d: o.x.d, t: ts });
   for (const [id, k] of track) { const x = reach(k.c.p, 1.5); if (!x.road || x.d > 4) { track.delete(id); continue; }
     if (x.d <= 0) { track.delete(id); const sure = ts - k.t < 12000 && mePos.off < .1; passed(k.c, sure ? k.t + (ts - k.t) * k.d / Math.max(.001, k.d - x.d) : null); } else { k.d = x.d; k.t = ts; } }
   const n = l[0]; if (shot.on && !rec && n && n.x.d < 3 && n.x.d * 1000 / Math.max(3, speedNow) < 45) record(n.c); if (rec && !rec.T && !track.has(rec.c.id)) rec.stop = true; if (view === 'cam') drawShot();
 }
-function passed(c, T) { passes.unshift({ c, T: T || Date.now(), sure: !!T }); passes.length = Math.min(passes.length, 20); if (rec?.c.id === c.id) { if (T) rec.T = T; else { rec.stop = true; toast('GPS ขาดช่วงตอนผ่านกล้อง หารถไม่ได้'); } } if (shot.on) toast(`ผ่าน${camName(c)}แล้ว${rec?.T ? ' เก็บภาพอีกครู่' : ''}`); }
+function passed(c, T) { passes.unshift({ c, T: T || Date.now(), sure: !!T }); passes.length = Math.min(passes.length, 20); if (rec?.c.id === c.id) { if (T) rec.T = T; else { rec.stop = true; note(`ผ่าน${camName(c)} แต่ GPS ขาดช่วงหรือสลับไปแอปอื่น จึงไม่ได้คลิป`); } } else if (shot.on) note(`ผ่าน${camName(c)} แต่ไม่ได้อัด ${rec ? 'กำลังอัดกล้องก่อนหน้าอยู่' : 'หน้าเว็บไม่ได้เปิดอยู่ก่อนถึงกล้อง'}`); if (shot.on) toast(`ผ่าน${camName(c)}แล้ว${rec?.T ? ' เก็บภาพอีกครู่' : ''}`); }
 async function record(c) {
   const R = rec = { c, segs: [], k: Infinity, T: null, stop: false }, t0 = Date.now(), pull = async (q, u, dur, seen) => { const s = { q, dur, buf: null }; R.segs.push(s); for (let n = 0; n < 4 && !s.buf; n++) try { const r = await fetch(u, { signal: AbortSignal.timeout(15000) }); if (r.status === 404) break; if (!r.ok) throw 0; const b = await r.arrayBuffer(); s.pts = firstPts(b); s.buf = b; } catch { await sleep(500); } if (s.buf && seen && s.pts !== null) R.k = Math.min(R.k, seen / 1000 - s.pts - dur); };
-  shotMsg = 'กำลังอัดภาพจากกล้องข้างหน้า'; let url = c.url, last = -1; mux().catch(() => {});
+  shotMsg = 'กำลังอัดภาพจากกล้องข้างหน้า'; note(`เริ่มอัด${camName(c)}`); let url = c.url, last = -1; mux().catch(() => {});
   while (!R.stop && shot.on && Date.now() - t0 < 12e5) {
     try { let r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(9000) }), t = await r.text(); if (/STREAM-INF/.test(t)) { url = new URL(t.split(/\r?\n/).find(x => x && x[0] !== '#'), r.url).href; continue; } if (!r.ok) throw 0;
       const seen = Date.now(), L = t.split(/\r?\n/).filter(Boolean), l = []; let q = +(t.match(/MEDIA-SEQUENCE:(\d+)/) || [0, 0])[1], d = 2; for (const x of L) { const m = x.match(/^#EXTINF:([\d.]+)/); if (m) d = +m[1]; else if (x[0] !== '#') l.push({ q: q++, d, u: new URL(x, r.url).href }); }
@@ -596,12 +601,12 @@ async function record(c) {
     } catch (e) { shotMsg = 'เน็ตช้า กำลังพยายามอัดภาพต่อ'; }
     if (!R.T && R.segs.length > 40) R.segs.splice(0, R.segs.length - 40); if (R.T && Date.now() > R.T + (lag.length ? lagNow() + 20 : 34) * 1000) break; await sleep(2200);
   }
-  if (rec === R) rec = null; shotMsg = ''; if (R.T) finish(R).catch(e => { console.error(e); toast('ภาพจากกล้องนี้ไม่ครบ หารถไม่ได้'); });
+  if (rec === R) rec = null; shotMsg = ''; if (R.T) finish(R).catch(e => { console.error(e); note('ภาพจากกล้องไม่ครบ ทำคลิปไม่ได้'); });
 }
 async function finish(R) {
   await sleep(1500); const e = R.T / 1000 - R.k + lagNow(), [A, B] = lag.length ? [6, 6] : [9, 15], S = R.segs.filter(s => s.buf && s.pts !== null && s.pts + s.dur > e - A && s.pts < e + B).sort((a, b) => a.q - b.q);
-  if (!S.length || !isFinite(R.k)) { toast('ภาพช่วงที่ผ่านกล้องโหลดไม่ทัน'); return; } await mux(); const m = toMp4(S.map(s => s.buf)), o = { id: R.T, cam: camName(R.c), key: R.c.id, T: R.T, k: R.k, clip: m.blob, at: m.at, sec: m.sec, cands: [], pick: -1, sure: false, state: 'กำลังหาคันของคุณในคลิป' };
-  shots.unshift(o); shots.splice(20).forEach(x => store.del(x.id)); store.put(o); drawShot(); save(o.clip, name(o, 'mp4'));
+  if (!S.length || !isFinite(R.k)) { note('เน็ตช้า ภาพช่วงที่ผ่านกล้องโหลดไม่ทัน'); return; } await mux(); const m = toMp4(S.map(s => s.buf)), o = { id: R.T, cam: camName(R.c), key: R.c.id, T: R.T, k: R.k, clip: m.blob, at: m.at, sec: m.sec, cands: [], pick: -1, sure: false, back: lineOf(R.c).dir < 0, state: 'กำลังหาคันของคุณในคลิป' };
+  shots.unshift(o); shots.splice(20).forEach(x => store.del(x.id)); store.put(o); drawShot(); save(o.clip, name(o, 'mp4')); note(`ได้คลิปจาก${o.cam} ส่งบันทึกลงเครื่องแล้ว`);
   await find(o, R.c); if (o.sure) { save(await photo(o), name(o, 'jpg')); toast("บันทึกรูปคันที่น่าจะเป็นของคุณแล้ว"); } else if (o.cands.length) toast('ได้คลิปแล้ว จอดเมื่อไหร่ค่อยเลือกว่าคันไหนของคุณ');
 }
 async function find(o, c) {
@@ -624,6 +629,8 @@ function paint(g, [x, y, w, h]) {   // สีตัวถังโดยปร�
 const NEAR = { white: 'gray', gray: 'white black blue', black: 'gray', brown: 'yellow red', yellow: 'brown', red: 'brown', blue: 'gray' };
 function rank(o) {   // ใกล้เวลาที่ GPS บอก และสีตรง ได้คะแนนสูง
   const e = o.T / 1000 - o.k + lagNow(), s = lag.length ? 2 : 6; for (const c of o.cands) c.z = -(((c.p - e) / s) ** 2) + (!shot.color ? 0 : c.col === shot.color ? 3 : (NEAR[shot.color] || '').includes(c.col) ? 1 : -1);
+  const xs = o.cands.map(c => c.b[0] + c.b[2] / 2), x0 = Math.min(...xs), x1 = Math.max(...xs), want = { l: 0, m: .5, r: 1 }[o.back ? { l: 'r', m: 'm', r: 'l' }[shot.lane] : shot.lane];   // เลนเทียบจากตำแหน่งซ้ายขวาของรถทุกคันตอนข้ามเส้น
+  if (want !== undefined && xs.length > 3 && x1 - x0 > 60) o.cands.forEach((c, i) => c.z += 1.5 - 3 * Math.abs((xs[i] - x0) / (x1 - x0) - want));
   const l = o.cands.map((c, i) => [c.z, i]).sort((a, b) => b[0] - a[0]); o.pick = l.length ? l[0][1] : -1; const same = o.cands.filter(c => c.col === shot.color && Math.abs(c.p - e) < s * 2).length;
   o.sure = !!l.length && (lag.length ? l.length < 2 || l[0][0] - l[1][0] > 1.2 : !!shot.color && same === 1 && o.cands[o.pick].col === shot.color);
 }
@@ -636,11 +643,15 @@ async function photo(o) {
 const shotEl = document.createElement('section'); shotEl.className = 'shot';
 function drawShot() {
   const n = start.me && mePos ? camAhead()[0] : null, p = passes[0], eta = n && speedNow > 3 ? n.x.d * 1000 / speedNow : 0;
-  const head = `<button class="sw" data-on aria-pressed="${shot.on}"><span><b>ถ่ายรถฉันตอนผ่านกล้อง</b><br><small class="soft">อัดคลิปแล้วบันทึกลงเครื่องให้เอง</small></span></button>` + (shot.on ? `<p class="soft sm" style="margin-top:10px">รถฉันสี</p><div class="opt">${Object.entries(PAINT).map(([k, t]) => `<button data-col="${k}" aria-pressed="${shot.color === k}">${t}</button>`).join('')}</div><p aria-live="polite">${shotMsg || (rec ? 'กำลังอัดภาพ' : n ? `ถัดไป ${esc(camName(n.c))} อีก ${far(n.x.d)}${eta ? ' ราว ' + dur(eta) : ''}` : start.me ? 'ไม่มีกล้องข้างหน้าบนเส้นทาง' : 'เปิดตำแหน่งก่อน จึงจะรู้ว่าผ่านกล้องตอนไหน')}</p>` : '') + (p ? `<p class="soft sm">ผ่านแล้วล่าสุด ${esc(camName(p.c))} เวลา ${new Date(p.T).toLocaleTimeString('th-TH', { timeZone: 'Asia/Bangkok' })}${p.sure ? '' : ' โดยประมาณ'}</p>` : '') + (shot.on ? '<p class="soft sm">เปิดหน้านี้ค้างไว้ตอนผ่านกล้อง ครั้งแรกอาจต้องเลือกคันเอง 1 ครั้ง ใช้เน็ตราว 4–20 MB ต่อกล้อง</p>' : '');
+  const head = `<button class="sw" data-on aria-pressed="${shot.on}"><span><b>ถ่ายรถฉันตอนผ่านกล้อง</b><br><small class="soft">${shot.on ? 'เปิดอยู่ จะอัดและบันทึกให้เอง' : 'ปิดอยู่ ยังไม่บันทึก แตะเพื่อเปิด'}</small></span></button>` + (shot.on ? `<p class="soft sm" style="margin-top:10px">รถฉันสี</p><div class="opt">${Object.entries(PAINT).map(([k, t]) => `<button data-col="${k}" aria-pressed="${shot.color === k}">${t}</button>`).join('')}</div><p class="soft sm">เลนที่จะขับตอนผ่านกล้อง</p><div class="opt">${Object.entries(LANE).map(([k, t]) => `<button data-lane="${k}" aria-pressed="${shot.lane === k}">${t}</button>`).join('')}</div><p aria-live="polite">${shotMsg || (rec ? 'กำลังอัดภาพ' : n ? `ถัดไป ${esc(camName(n.c))} อีก ${far(n.x.d)}${eta ? ' ราว ' + dur(eta) : ''}` : start.me ? 'ไม่เหลือกล้องข้างหน้าบนเส้นทางนี้แล้ว จึงยังไม่มีอะไรให้อัด' : 'เปิดตำแหน่งก่อน จึงจะรู้ว่าผ่านกล้องตอนไหน')}</p>` : '') + (p ? `<p class="soft sm">ผ่านแล้วล่าสุด ${esc(camName(p.c))} เวลา ${new Date(p.T).toLocaleTimeString('th-TH', { timeZone: 'Asia/Bangkok' })}${p.sure ? '' : ' โดยประมาณ'}</p>` : '') + (shot.on ? `<p class="soft sm">ต้องเห็นหน้าเว็บนี้บนจอตอนผ่านกล้อง ถ้าใช้ Google Maps ด้วย ให้แบ่งครึ่งจอ ไฟล์อยู่ในโฟลเดอร์ดาวน์โหลด ชื่อขึ้นต้น my-car</p><button class="mini" data-test style="margin:10px 0">ทดสอบบันทึกลงเครื่อง</button>` : '') + (shot.on || shotLog.length ? `<p class="soft sm"><b>ที่ผ่านมา</b>${shotLog.length ? shotLog.slice(0, 5).map(q => `<br>${clock(q.t)} ${esc(q.m)}`).join('') : '<br>ยังไม่ได้ผ่านกล้องตั้งแต่เปิดใช้'}</p>` : '');
   const key = JSON.stringify([head, shots.map(o => [o.id, o.pick, o.sure, o.state, o.cands.length, o.ok])]); if (shotEl.dataset.k === key) return; shotEl.dataset.k = key; const sx = {}; shotEl.querySelectorAll('.cands').forEach(x => sx[x.dataset.i] = x.scrollLeft);
   shotEl.innerHTML = head + shots.map(o => { const c = o.cands[o.pick]; return `<article data-i="${o.id}"><b>${esc(o.cam)}</b> <span class="soft sm">${clock(o.T)} น.</span>${o.state ? `<p class="soft sm">${o.state}</p>` : ''}${c ? `<img src="${c.full}" alt="ภาพตอนผ่านกล้อง"><i style="left:${c.b[0] / 7.68}%"></i>` : ''}${c ? `<p class="sm">${o.ok ? 'คันของคุณ' : o.sure ? 'น่าจะเป็นคันนี้ ถ้าไม่ใช่ แตะคันที่ถูก' : 'ยังไม่แน่ใจ แตะคันของคุณ รอบต่อไปจะหาแม่นขึ้น'}</p><div class="cands" data-i="${o.id}">${o.cands.map((q, i) => `<button data-n="${i}" aria-pressed="${i === o.pick}" aria-label="คันที่ ${i + 1} สี${PAINT[q.col] || ''}"><img src="${q.img}" alt=""></button>`).join('')}</div>` : ''}<div class="acts">${c ? '<button class="btn" data-jpg>บันทึกรูป</button>' : ''}<button class="btn" data-mp4>บันทึกคลิป</button><button class="mini" data-del>ลบ</button></div></article>`; }).join('');
   shotEl.querySelectorAll('.cands').forEach(x => x.scrollLeft = sx[x.dataset.i] || 0);
   shots.forEach(o => { const c = o.cands[o.pick], a = shotEl.querySelector(`article[data-i="${o.id}"]`), i = a.querySelector('i'); if (!c || !i) return; const m = a.querySelector('img'), f = () => { const k = m.clientWidth / m.naturalWidth; Object.assign(i.style, { left: m.offsetLeft + c.b[0] * k + 'px', top: m.offsetTop + c.b[1] * k + 'px', width: c.b[2] * k + 'px', height: c.b[3] * k + 'px' }); }; m.complete ? f() : m.onload = f; });
+}
+async function testSave() {   // ไฟล์ที่สองทำให้ Chrome ถามสิทธิ์ดาวน์โหลดหลายไฟล์ตั้งแต่ตอนนี้
+  for (const i of [1, 2]) { const a = document.createElement('canvas'), g = a.getContext('2d'); a.width = 640; a.height = 360; g.fillStyle = '#137a43'; g.fillRect(0, 0, 640, 360); g.fillStyle = '#fff'; g.font = '600 34px "Noto Sans Thai", sans-serif'; g.textAlign = 'center'; g.fillText(`ทดสอบบันทึก ${i} จาก 2`, 320, 190); save(await new Promise(r => a.toBlob(r, 'image/jpeg', .9)), `my-car-test-${i}.jpg`); }
+  toast('ส่งรูปทดสอบ 2 รูปแล้ว ถ้า Chrome ถาม ให้กดอนุญาต');
 }
 async function shotOn(v) {
   shot.on = v; mem.set('shot', shot); drawShot();
@@ -648,7 +659,7 @@ async function shotOn(v) {
   drawShot();
 }
 shotEl.onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return; if ('on' in b.dataset) return shotOn(!shot.on); if (b.dataset.col) { shot.color = shot.color === b.dataset.col ? '' : b.dataset.col; mem.set('shot', shot); return drawShot(); }
+  const b = e.target.closest('button'); if (!b) return; if ('on' in b.dataset) return shotOn(!shot.on); if ('test' in b.dataset) return testSave(); if (b.dataset.lane) { shot.lane = shot.lane === b.dataset.lane ? '' : b.dataset.lane; mem.set('shot', shot); return drawShot(); } if (b.dataset.col) { shot.color = shot.color === b.dataset.col ? '' : b.dataset.col; mem.set('shot', shot); return drawShot(); }
   const o = shots.find(x => String(x.id) === b.closest('article')?.dataset.i); if (!o) return;
   if (b.dataset.n) { const first = !o.ok; o.pick = +b.dataset.n; o.ok = o.sure = true; const L = o.cands[o.pick].p - (o.T / 1000 - o.k); if (first) lag.push(L); else lag[lag.length - 1] = L; lag = lag.slice(-5); mem.set('lag', lag); store.put(o); drawShot(); save(await photo(o), name(o, 'jpg')); return toast('บันทึกรูปแล้ว และจำจังหวะไว้ใช้กับกล้องต่อไป'); }
   if ('jpg' in b.dataset) save(await photo(o), name(o, 'jpg')); if ('mp4' in b.dataset) save(o.clip, name(o, 'mp4')); if ('del' in b.dataset) { shots = shots.filter(x => x !== o); store.del(o.id); drawShot(); }
