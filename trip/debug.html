@@ -566,15 +566,14 @@ const P=x=>{const e=document.createElement('p');e.textContent=x;document.getElem
 addEventListener('unhandledrejection',e=>P('ERR '+e.reason));
 const raw=await jsonp('https://camera.longdo.com/feed/?command=json');const all=raw.filter(d=>d&&d.hls_url);
 try{
-const core=(await import('https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js')).default;
-const ff=await core({locateFile:f=>'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/'+f});let lg=[];ff.setLogger(x=>lg.push(x.message));P('ffmpeg ok');
+const wk=new Worker(URL.createObjectURL(new Blob([`import core from 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js';
+let ff;onmessage=async e=>{ff??=await core({mainScriptUrlOrBlob:'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js#'+btoa(JSON.stringify({wasmURL:'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm',workerURL:''}))});const lg=[];ff.setLogger(x=>lg.push(x.message));ff.FS.writeFile('a.ts',e.data);ff.setTimeout(-1);const t=performance.now();ff.exec('-t','8','-i','a.ts','-vf','fps=6,scale=640:-1','-q:v','5','f%d.jpg');ff.reset();const o=[];for(let i=1;i<60;i++){try{o.push(ff.FS.readFile('f'+i+'.jpg'));ff.FS.unlink('f'+i+'.jpg')}catch{break}}postMessage({o,ms:performance.now()-t,i:(lg.filter(x=>/Video:/.test(x))[0]||lg.slice(-2).join())})}`],{type:'text/javascript'})),{type:'module'});wk.onerror=e=>P('WERR '+e.message);
+const dec=b=>new Promise(r=>{wk.onmessage=e=>r(e.data);wk.postMessage(b)});P('ffmpeg ok');
 const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5');const det=await T.pipeline('object-detection','onnx-community/dfine_n_coco-ONNX',{dtype:'fp32'});P('det ok');
 for(const k of ['PER-6-013 มุ่งหน้า','PER-4-011 ทิศทางมุ่งหน้า จ.อ่าง','PER-11-018 ทิศทางมุ่งหน้าเข้า','PER-6-002 มุ่งหน้า','PER-16-011'])try{
 const d=all.find(d=>d.title.includes(k));let r=await fetch(d.hls_url),t=await r.text(),u=r.url;if(/STREAM-INF/.test(t)){r=await fetch(new URL(t.split('\n').find(x=>x&&x[0]!='#'),u));t=await r.text();u=r.url}
-const seg=t.split('\n').filter(x=>x&&x[0]!='#').pop().trim();const b=new Uint8Array(await(await fetch(new URL(seg,u))).arrayBuffer());ff.FS.writeFile('a.ts',b);lg=[];
-ff.setTimeout(-1);ff.exec('-i','a.ts','-vf','fps=2,scale=640:-1','-frames:v','8','f%d.jpg');ff.reset();const fi=lg.filter(x=>/Video:/.test(x))[0]||'';P(d.title+' bytes '+b.length+' '+fi.slice(0,160));
-for(const n of [2,3]){const jp=ff.FS.readFile('f'+n+'.jpg');const im=await T.RawImage.fromBlob(new Blob([jp],{type:'image/jpeg'}));const t0=performance.now();const o=(await det(im,{threshold:.3})).filter(x=>['car','truck','bus','motorcycle'].includes(x.label));const ms=Math.round(performance.now()-t0);
+const seg=t.split('\n').filter(x=>x&&x[0]!='#').pop().trim();const b=new Uint8Array(await(await fetch(new URL(seg,u))).arrayBuffer());const D=await dec(b);P(d.title+' bytes '+b.length+' frames '+D.o.length+' '+Math.round(D.ms)+'ms '+D.i.slice(0,150));for(const n of [2,3]){const jp=D.o[n*3];const im=await T.RawImage.fromBlob(new Blob([jp],{type:'image/jpeg'}));const t0=performance.now();const o=(await det(im,{threshold:.3})).filter(x=>['car','truck','bus','motorcycle'].includes(x.label));const ms=Math.round(performance.now()-t0);
 const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im.toCanvas(),0,0);g.strokeStyle='#fe0';g.lineWidth=2;g.font='12px sans-serif';g.fillStyle='#fe0';o.forEach(({box:b,score})=>{g.strokeRect(b.xmin,b.ymin,b.xmax-b.xmin,b.ymax-b.ymin);g.fillText(score.toFixed(2),b.xmin,b.ymin)});g.fillText(k+' '+o.length+' '+ms+'ms',10,20);c.style.width='245px';document.getElementById('dbg').append(c)}
-}catch(e){P(k+' '+e+' '+lg.slice(-2))}}catch(e){P('FF '+e)}
+}catch(e){P(k+' '+e)}}catch(e){P('FF '+e)}
 P('finished');</script></body>
 </html>
