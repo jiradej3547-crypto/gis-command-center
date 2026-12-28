@@ -14,7 +14,7 @@ html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 "Noto Sans Thai",sa
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 h2,h3{margin:0;line-height:1.4;font-weight:600}h2{font-size:20px}h3{font-size:16px}p{margin:0}a{color:var(--link)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg:where(:not(.leaflet-zoom-animated)){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .soft{color:var(--soft)}.sm{font-size:14px}
 #mapw{position:fixed;inset:0;overflow:hidden;background:light-dark(#e8ecef,#0e1626)}#map{position:absolute;inset:0}
 #sky{position:fixed;z-index:3;top:0;left:0;right:0;height:215px;pointer-events:none;background:linear-gradient(var(--s1),var(--s2) 62%,transparent)}
@@ -313,7 +313,7 @@ async function refresh() {   // ช่วงใกล้ตัวเปลี่
 function jams() { const l = []; for (const g of segs) { const p = l[l.length - 1]; if (!(g.lv > 0)) continue; if (p && p.b === g.a && p.lv === g.lv) { p.v = (p.v * (p.b - p.a) + g.v * (g.b - g.a)) / (g.b - p.a); p.b = g.b; } else l.push({ ...g }); } return l.filter(g => g.b > meS()); }
 function drawBar() { if (total) remain();
   const L = len(); if (!L) { $('bar').innerHTML = '<button class="cx" style="flex:1" aria-label="กำลังคำนวณ"></button>'; $('ticks').innerHTML = $('jams').innerHTML = ''; $('say').innerHTML = '<span class="soft">กำลังคำนวณเส้นทาง</span>'; return; }
-  const S0 = goneS(), W = L - S0 || 1; $('bar').innerHTML = segs.map((g, i) => g.b <= S0 ? '' : `<button class="${g.lv >= 0 ? 'c' + g.lv : 'cx'}" data-g="${i}" style="width:${(g.b - Math.max(g.a, S0)) / W * 100}%" aria-label="${place((g.a + g.b) / 2)} ${g.lv >= 0 ? LV[g.lv] : 'กำลังเช็ก'}"></button>`).join('') + `<span class="car" ${me ? '' : 'hidden'} style="left:${Math.min(98, Math.max(2, (meS() - S0) / W * 100))}%">${CAR}</span>`;
+  const S0 = goneS(), W = L - S0 || 1; $('bar').innerHTML = segs.map((g, i) => g.b <= S0 ? '' : `<button class="${g.lv >= 0 ? 'c' + g.lv : 'cx'}" data-g="${i}" style="width:${(g.b - Math.max(g.a, S0)) / W * 100}%" aria-label="${place((g.a + g.b) / 2)} ${g.lv >= 0 ? LV[g.lv] : g.none ? 'ไม่มีข้อมูลรถติด' : 'กำลังเช็ก'}"></button>`).join('') + `<span class="car" ${me ? '' : 'hidden'} style="left:${Math.min(98, Math.max(2, (meS() - S0) / W * 100))}%">${CAR}</span>`;
   drawScale(); drawInfo();
   const done = segs.filter(g => g.lv >= 0 || g.none).length, known = segs.filter(g => g.lv >= 0).length, j = jams(), w = [...j].sort((a, b) => b.lv - a.lv || a.v / a.free - b.v / b.free)[0], busy = !scanned;
   const ahead = g => g.a <= meS() ? 'ช่วงนี้เลย' : 'อีก ' + far(g.a - meS());
