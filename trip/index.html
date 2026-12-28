@@ -1602,7 +1602,7 @@ async function boot() {
 }
 /* ---------- แผนที่เปิด OpenStreetMap ใช้เมื่อไม่มีคีย์ Longdo เรียกใช้แบบเดียวกัน ---------- */
 async function openMap() {
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'; document.head.append(css); if (!window.L) await script('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js');
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'leaflet.css'; document.head.append(css); if (!window.L) await script('leaflet.js');
   const ll = p => [p.lat, p.lon], box = $('map'); box.classList.add('lf');
   class Layer { constructor(n, o) { this.n = n; this.o = o; } make() { return this.l ||= new (L.TileLayer.extend({ getTileUrl: c => this.o.url(0, { u: c.x, v: c.y }, c.z) }))('', { maxNativeZoom: this.o.max || 18, maxZoom: 20, className: this.o.cls || '' }); } }
   const osm = cls => new Layer('osm' + cls, { cls, max: 19, url: (_, t, z) => `https://tile.openstreetmap.org/${z}/${t.u}/${t.v}.png` }), traf = new Layer('traffic', { url: (_, t, z) => `https://api.tomtom.com/traffic/map/4/tile/flow/relative0/${z}/${t.u}/${t.v}.png?key=${TT()}` });
