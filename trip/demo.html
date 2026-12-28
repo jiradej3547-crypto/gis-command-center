@@ -1344,8 +1344,8 @@ function drawPt() {
   el.innerHTML = `<div class="opt" id="ptP">${[['all', 'ทั้งหมด'], ['rail', 'รถไฟฟ้า'], ['bus', 'รถเมล์'], ['train', 'รถไฟ']].map(([k, t]) => `<button data-pp="${k}" aria-pressed="${ptPref === k}">${t}</button>`).join('')}</div>` +
     (ptL.length > 1 ? ptL.map((x, i) => `<button class="ptw" data-pi="${i}" aria-pressed="${i === ptI}"><span class="ptf">${sum(x)}</span><span class="ptt"><b>${dur(x.train ? x.legs[1].duration : (Date.parse(x.endTime) - Date.parse(x.startTime)) / 1000)}</b><small>${x.train ? dayW(x.legs[1].startTime) + hhmm(x.legs[1].startTime) + '–' + hhmm(x.legs[1].endTime) : hhmm(x.startTime) + '–' + hhmm(x.endTime)}</small></span></button>`).join('') : '') +
     `<h3 style="margin-top:16px">วิธีไป</h3>` + it.legs.map(l => foot(l) ? `<div class="ptl"><time>${hhmm(l.startTime)}</time><i style="background:#8d9298"></i><div>${goW(l)} ${l.mode === 'GO' ? 'ราว ' : ''}${dur(l.duration)}${l.distance ? ` · ${far(l.distance / 1000)}` : ''}<small>ไป${l.to.name === 'END' ? esc(end.name) : ' ' + esc(th1(l.to.name))}</small></div></div>` :
-      `<div class="ptl"><time>${hhmm(l.startTime)}</time><i style="background:#${/^[0-9a-f]{6}$/i.test(l.routeColor || '') ? l.routeColor : '5b6066'}"></i><div>${lineTag(l)} <b>${esc(lineName(l).split(' ')[0] === 'รถเมล์สาย' ? 'รถเมล์' : '')}</b>ไปทาง ${esc(th1(l.headsign))}<small>ขึ้นที่ ${esc(th1(l.from.name))}</small><small>ลงที่ <b>${esc(th1(l.to.name))}</b> ${hhmm(l.endTime)} น.</small><details><summary>${l.train ? (l.halt === undefined ? 'สถานีระหว่างทาง' : `จอดระหว่างทาง ${l.halt} สถานี`) : `${(l.intermediateStops || []).length + 1} ${RAIL.test(l.mode) ? 'สถานี' : 'ป้าย'}`} · ${dur(l.duration)}</summary><small>${(l.intermediateStops || []).filter(s => !s.pass).map(s => esc(th1(s.name))).join(' › ') || 'ไม่จอดสถานีหลักระหว่างทาง'}</small></details></div></div>`).join('') +
-    (it.train ? `<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.dticket.railway.co.th/">จองตั๋ว รฟท.</a><a class="btn" href="tel:1690">โทร 1690</a></div><p class="soft sm" style="margin-top:12px">ตารางเดินรถของการรถไฟฯ จาก <a href="https://datagov.mot.go.th" target="_blank" rel="noopener">ข้อมูลเปิดกระทรวงคมนาคม</a> ไม่ใช่เวลาจริง ไม่มีค่าโดยสารและที่นั่งว่าง บางขบวนอาจไม่วิ่งทุกวัน เส้นบนแผนที่ลากผ่านสถานีหลัก</p>` : `<p class="soft sm" style="margin-top:12px">เวลาตามตาราง ไม่ใช่ตำแหน่งรถจริง รถเมล์อาจช้าหรือเร็วกว่านี้มาก ไม่มีข้อมูลค่าโดยสาร ข้อมูลจาก สนข. ผ่าน <a href="https://transitous.org/sources/" target="_blank" rel="noopener">Transitous</a> · <a href="https://github.com/jiradej3547-crypto/gis-command-center" target="_blank" rel="noopener">ผู้ทำเว็บ</a></p>`);
+      `<div class="ptl"><time>${hhmm(l.startTime)}</time><i style="background:#${/^[0-9a-f]{6}$/i.test(l.routeColor || '') ? l.routeColor : '5b6066'}"></i><div>${lineTag(l)} <b>${esc(lineName(l).split(' ')[0] === 'รถเมล์สาย' ? 'รถเมล์' : '')}</b>ไปทาง ${esc(th1(l.headsign))}<small>ขึ้นที่ ${esc(th1(l.from.name))}</small><small>ลงที่ <b>${esc(th1(l.to.name))}</b> ${hhmm(l.endTime)} น.</small><details><summary>${l.train ? (l.halt === undefined ? 'สถานีระหว่างทาง' : `จอดสถานีหลัก ${l.halt} แห่ง`) : `${(l.intermediateStops || []).length + 1} ${RAIL.test(l.mode) ? 'สถานี' : 'ป้าย'}`} · ${dur(l.duration)}</summary><small>${(l.intermediateStops || []).filter(s => !s.pass).map(s => esc(th1(s.name))).join(' › ') || 'ไม่จอดสถานีหลักระหว่างทาง'}</small></details></div></div>`).join('') +
+    (it.train ? `<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.dticket.railway.co.th/">จองตั๋ว รฟท.</a><a class="btn" href="tel:1690">โทร 1690</a></div><p class="soft sm" style="margin-top:12px">ตารางเดินรถของการรถไฟฯ ฉบับพฤศจิกายน 2569 เฉพาะขบวนทางไกลและสถานีหลัก จาก <a href="https://datagov.mot.go.th" target="_blank" rel="noopener">ข้อมูลเปิดกระทรวงคมนาคม</a> ไม่ใช่เวลาจริง ไม่มีค่าโดยสารและที่นั่งว่าง บางขบวนอาจไม่วิ่งทุกวัน เส้นบนแผนที่ลากผ่านสถานีหลัก</p>` : `<p class="soft sm" style="margin-top:12px">เวลาตามตาราง ไม่ใช่ตำแหน่งรถจริง รถเมล์อาจช้าหรือเร็วกว่านี้มาก ไม่มีข้อมูลค่าโดยสาร ข้อมูลจาก สนข. ผ่าน <a href="https://transitous.org/sources/" target="_blank" rel="noopener">Transitous</a> · <a href="https://github.com/jiradej3547-crypto/gis-command-center" target="_blank" rel="noopener">ผู้ทำเว็บ</a></p>`);
 }
 function setPref(p) { ptPref = p; mem.set('ptPref', p); if (end && veh === 'pt') { leftSecs = 0; route(); } }
 $('pt').onclick = async e => { const p = e.target.closest('[data-pp]'), w = e.target.closest('[data-pi]'); if (p) return setPref(p.dataset.pp); if (w && +w.dataset.pi !== ptI) { ptI = +w.dataset.pi; const x = ptL[ptI]; await trainStops(x); if (ptL[ptI] !== x) return; lineFor++; apply(ptTrip(ptL[ptI]), true); fold(false); } };
@@ -1371,23 +1371,124 @@ async function stopTalk(k) {   // ป้ายหรือสถานีใก�
   const q = d.slice(0, 4).map(o => `${lineName(o.l)} ไปทาง${o.to} ${sClock(Date.parse(o.t[0]))}`).join(' '), r = await askYou(`${s.rail ? 'สถานี' : 'ป้าย'}ใกล้สุดคือ ${s.name} ห่าง ${sFar(s.d)} ครับ${q ? ` รอบถัดไป ${q}` : ''} ให้พาไปไหมครับ`, ['พาไป', 'ไม่เป็นไร']); if (!r || /ไม่/.test(r)) return any('ได้ครับ', 'โอเคครับ'); if (isYes(r) || /พาไป/.test(r)) { if (s.d < 2) setVeh('walk', true); return setEnd({ name: s.name, p: s.p }); } return 'ได้ครับ';
 }
 /* ---------- รถไฟ: ตารางเดินรถจริงของการรถไฟฯ จาก datagov.mot.go.th ---------- */
-const STN = [['BSJ','กรุงเทพอภิวัฒน์',100.5417,13.804],['BKK','กรุงเทพ (หัวลำโพง)',100.5167,13.7393],['TBR.','ธนบุรี',100.48,13.76],['DMU','ดอนเมือง',100.602,13.918],['RSI','รังสิต',100.602,13.99],['AYY','อยุธยา',100.5832,14.3567],['SRR','สระบุรี',100.9162,14.5274],['LBR','ลพบุรี',100.6154,14.7985],['BTK','บ้านตาคลี',100.3515,15.2529],['NKS','นครสวรรค์',100.1583,15.6644],['TPH','ตะพานหิน',100.4241,16.2207],['PIC','พิจิตร',100.3466,16.4478],['PSL','พิษณุโลก',100.2657,16.815],['SWL','สวรรคโลก',99.8324,17.3147],['UTD','อุตรดิตถ์',100.0973,17.6204],['SLA','ศิลาอาสน์',100.101,17.6393],['DCH','เด่นชัย',100.0462,17.9806],['NKL','ลำปาง',99.4727,18.2796],['KHT','ขุนตาน',99.2653,18.5005],['LMP','ลำพูน',99.0211,18.5938],['CGM','เชียงใหม่',99.0168,18.7835],['KKJ','แก่งคอย',101.0053,14.5875],['PAC','ปากช่อง',101.4101,14.7047],['NRS','นครราชสีมา',102.0789,14.9723],['BRR','บุรีรัมย์',103.1079,15.0033],['SUR','สุรินทร์',103.494,14.8916],['SSK','ศรีสะเกษ',104.3274,15.1163],['UBR','อุบลราชธานี',104.8586,15.2007],['CTR','จัตุรัส',101.84,15.5557],['BYJ','บัวใหญ่',102.4287,15.5875],['PHI','บ้านไผ่',102.7255,16.0595],['KHK','ขอนแก่น',102.8257,16.4268],['UTN','อุดรธานี',102.8056,17.4042],['NKI','หนองคาย',102.7309,17.8644],['CHJ','ฉะเชิงเทรา',101.0589,13.6956],['PCB','ปราจีนบุรี',101.3737,14.0709],['KBB','กบินทร์บุรี',101.7227,13.9895],['SKA','สระแก้ว',102.0752,13.8272],['ARP','อรัญประเทศ',102.5052,13.6927],['COB','ชลบุรี',100.9983,13.3422],['SRC','ศรีราชา',100.9459,13.1562],['PTY','พัทยา',100.9094,12.9402],['NPT','นครปฐม',100.0587,13.8245],['SPB','สุพรรณบุรี',100.095,14.4656],['KCB','กาญจนบุรี',99.5256,14.0342],['NAT','น้ำตก',99.0679,14.2321],['RBR','ราชบุรี',99.8241,13.5299],['PBR','เพชรบุรี',99.9412,13.1165],['HHI','หัวหิน',99.9552,12.5646],['PAB','ปราณบุรี',99.9262,12.3764],['PKK','ประจวบคีรีขันธ์',99.7937,11.8078],['BSY','บางสะพานใหญ่',99.5089,11.2133],['CUP','ชุมพร',99.1759,10.5034],['LSU','หลังสวน',99.0764,9.9493],['CIY','ไชยา',99.1953,9.3885],['SRN','สุราษฎร์ธานี',99.2304,9.1042],['TSJ','ทุ่งสง',99.6795,8.1707],['NST','นครศรีธรรมราช',99.9596,8.4395],['TRG','ตรัง',99.6045,7.5544],['PTL','พัทลุง',100.0857,7.621],['HYJ','หาดใหญ่',100.4673,7.0039],['PTN','ปัตตานี (โคกโพธิ์)',101.0945,6.7291],['YLA','ยะลา',101.2931,6.5605],['SGK','สุไหงโก-ลก',101.9649,6.026]].map(([c, n, x, y]) => ({ c, n, p: [x, y] }));
-const tMin = t => { const m = String(t || '').match(/^(?:(\d)\s+)?(\d{1,2}):(\d{2})/); return m ? (+(m[1] || 0)) * 1440 + +m[2] * 60 + +m[3] : null; }, trKind = n => n < 51 ? 'ด่วนพิเศษ' : n < 100 ? 'ด่วน' : n < 200 ? 'เร็ว' : 'ธรรมดา';
-async function srt(filters, fields) { const r = await fetch(`https://datagov.mot.go.th/api/3/action/datastore_search?resource_id=da06de08-1c8d-4ecd-88f1-67652f65cb95&limit=4000&records_format=csv&include_total=false&sort=_id&fields=${encodeURIComponent(fields.join())}&filters=${encodeURIComponent(JSON.stringify(filters))}`, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('SRT ' + r.status); return (await r.json()).result.records.trim().split('\n').map(l => l.split(',')); }
-const BKKS = /^(BSJ|BKK|TBR\.)$/, SF = ['หมายเลขขบวนรถ', 'อักษรย่อ', 'arrival_time', 'departure_time', 'stop_type'];
-async function trainPlan(a, b) {   // สถานีใกล้ต้นทางและปลายทาง แล้วหาขบวนที่ผ่านทั้งสองที่
+const STN = [['BSJ','กรุงเทพอภิวัฒน์',100.5417,13.804],['BKK','กรุงเทพ (หัวลำโพง)',100.5167,13.7393],['TBR.','ธนบุรี',100.48,13.76],['AYY','อยุธยา',100.5832,14.3567],['SRR','สระบุรี',100.9162,14.5274],['LBR','ลพบุรี',100.6154,14.7985],['NKS','นครสวรรค์',100.1583,15.6644],['TPH','ตะพานหิน',100.4241,16.2207],['PIC','พิจิตร',100.3466,16.4478],['PSL','พิษณุโลก',100.2657,16.815],['SWL','สวรรคโลก',99.8324,17.3147],['UTD','อุตรดิตถ์',100.0973,17.6204],['SLA','ศิลาอาสน์',100.101,17.6393],['DCH','เด่นชัย',100.0462,17.9806],['NKL','ลำปาง',99.4727,18.2796],['KHT','ขุนตาน',99.2653,18.5005],['LMP','ลำพูน',99.0211,18.5938],['CGM','เชียงใหม่',99.0168,18.7835],['KKJ','แก่งคอย',101.0053,14.5875],['PAC','ปากช่อง',101.4101,14.7047],['NRS','นครราชสีมา',102.0789,14.9723],['BRR','บุรีรัมย์',103.1079,15.0033],['SUR','สุรินทร์',103.494,14.8916],['SSK','ศรีสะเกษ',104.3274,15.1163],['UBR','อุบลราชธานี',104.8586,15.2007],['CTR','จัตุรัส',101.84,15.5557],['BYJ','บัวใหญ่',102.4287,15.5875],['PHI','บ้านไผ่',102.7255,16.0595],['KHK','ขอนแก่น',102.8257,16.4268],['UTN','อุดรธานี',102.8056,17.4042],['NKI','หนองคาย',102.7309,17.8644],['CHJ','ฉะเชิงเทรา',101.0589,13.6956],['PCB','ปราจีนบุรี',101.3737,14.0709],['KBB','กบินทร์บุรี',101.7227,13.9895],['SKA','สระแก้ว',102.0752,13.8272],['ARP','อรัญประเทศ',102.5052,13.6927],['COB','ชลบุรี',100.9983,13.3422],['SRC','ศรีราชา',100.9459,13.1562],['PTY','พัทยา',100.9094,12.9402],['NPT','นครปฐม',100.0587,13.8245],['SPB','สุพรรณบุรี',100.095,14.4656],['KCB','กาญจนบุรี',99.5256,14.0342],['NAT','น้ำตก',99.0679,14.2321],['RBR','ราชบุรี',99.8241,13.5299],['PBR','เพชรบุรี',99.9412,13.1165],['HHI','หัวหิน',99.9552,12.5646],['PKK','ประจวบคีรีขันธ์',99.7937,11.8078],['BSY','บางสะพานใหญ่',99.5089,11.2133],['CUP','ชุมพร',99.1759,10.5034],['LSU','หลังสวน',99.0764,9.9493],['SRN','สุราษฎร์ธานี',99.2304,9.1042],['TSJ','ทุ่งสง',99.6795,8.1707],['NST','นครศรีธรรมราช',99.9596,8.4395],['TRG','ตรัง',99.6045,7.5544],['PTL','พัทลุง',100.0857,7.621],['HYJ','หาดใหญ่',100.4673,7.0039],['YLA','ยะลา',101.2931,6.5605],['SGK','สุไหงโก-ลก',101.9649,6.026]].map(([c, n, x, y]) => ({ c, n, p: [x, y] }));
+const trKind = n => n < 51 ? 'ด่วนพิเศษ' : n < 100 ? 'ด่วน' : n < 200 ? 'เร็ว' : 'ธรรมดา';
+const BKKS = /^(BSJ|BKK|TBR\.)$/, TT0 = {};   // ขบวน → สถานี → นาทีนับจากเที่ยงคืนวันออก
+for (const l of `208 NKS500 LBR706 AYY826 BSJ954
+407 NKS500 TPH617 PIC648 PSL729 UTD907 SLA917 DCH1013 NKL1236 KHT1330 LMP1416 CGM1435
+212 TPH530 NKS701 LBR918 AYY1027 BSJ1149
+409 AYY600 LBR715
+401 LBR600 NKS811 TPH936 PIC1010 PSL1055
+202 PSL605 PIC646 TPH718 NKS835 LBR1056 AYY1214 BSJ1344
+102 CGM630 LMP652 KHT736 NKL837 DCH1046 SLA1147 UTD1153 PSL1318 PIC1402 TPH1428 NKS1556 LBR1806 AYY1916 BSJ2025
+112 DCH730 SLA827 UTD833 PSL1003 PIC1042 TPH1112 NKS1242 LBR1439 AYY1559 BSJ1720
+111 BSJ730 AYY838 LBR944 NKS1124 TPH1242 PIC1308 PSL1345 UTD1524 SLA1529 DCH1630
+106 SLA730 UTD735 PSL855 PIC928 TPH952 NKS1049 LBR1220 AYY1311 BSJ1410
+8 CGM850 LMP905 KHT947 NKL1041 DCH1239 SLA1326 UTD1332 PSL1444 PIC1509 TPH1532 NKS1622 LBR1728 AYY1806 BSJ1855
+7 BSJ905 AYY955 LBR1029 NKS1140 TPH1226 PIC1246 PSL1322 UTD1427 SLA1433 DCH1524 NKL1733 KHT1823 LMP1915 CGM1930
+201 BSJ1003 AYY1128 LBR1241 NKS1511 TPH1640 PIC1709 PSL1755
+408 CGM930 LMP1000 KHT1103 NKL1202 DCH1419 SLA1533 UTD1538 PSL1724 PIC1811 TPH1841 NKS1955
+3 BSJ1120 AYY1216 LBR1300 NKS1407 TPH1457 PIC1525 PSL1604 SWL1801 UTD1912 SLA1915
+211 BSJ1317 AYY1432 LBR1538 NKS1753 TPH1915
+402 PSL1345 PIC1426 TPH1458 NKS1630 LBR1845
+207 BSJ1434 AYY1558 LBR1727 NKS1935
+109 BSJ1415 AYY1519 LBR1623 NKS1827 TPH1937 PIC2000 PSL2037 UTD2223 SLA2237 DCH2342 NKL204 KHT258 LMP344 CGM405
+52 CGM1530 LMP1548 KHT1650 NKL1804 DCH2026 SLA2130 UTD2137 PSL2301 PIC2343 TPH007 NKS114 LBR245 AYY357 BSJ510
+410 SLA1630 UTD1633 PSL1810
+14 CGM1700 LMP1720 KHT1824 NKL1927 DCH2141 SLA2236 UTD2242 PSL001 PIC041 NKS159 LBR339 AYY454 BSJ610
+10 CGM1800 LMP1820 KHT1921 NKL2017 DCH2236 SLA2333 PSL050 NKS241 LBR409 AYY529 BSJ650
+4 SWL1801 SLA1950 UTD2000 PSL2140 PIC2210 TPH2239 NKS006 LBR130 AYY227 BSJ330
+9 BSJ1840 AYY1945 LBR2042 NKS2217 PSL018 SLA154 DCH251 NKL501 KHT606 LMP651 CGM715
+108 DCH1905 SLA2012 UTD2019 PSL2209 PIC2248 TPH2320 NKS048 LBR228 AYY321 BSJ430
+13 BSJ2005 AYY2107 LBR2200 NKS2331 PIC107 PSL149 UTD308 SLA321 DCH419 NKL633 KHT737 LMP821 CGM840
+107 BSJ2045 AYY2148 LBR2239 NKS006 TPH130 PIC200 PSL238 UTD405 SLA418 DCH515
+105 BSJ2145 AYY2243 LBR2335 NKS137 TPH246 PIC310 PSL347 UTD511 SLA515
+51 BSJ2230 AYY2336 LBR031 NKS224 TPH337 PIC402 PSL440 UTD606 SLA620 DCH720 NKL1001 KHT1105 LMP1150 CGM1210
+234 SUR520 BRR607 NRS822 PAC1009 KKJ1136 SRR1151 AYY1240 BSJ1404
+72 UBR540 SSK624 SUR749 BRR835 NRS1018 PAC1127 KKJ1228 SRR1243 AYY1324 BSJ1430
+21 BSJ610 AYY659 SRR734 KKJ745 PAC853 NRS1011 BRR1137 SUR1211 SSK1320 UBR1400
+136 UBR700 SSK804 SUR939 BRR1027 NRS1233 PAC1400 KKJ1530 SRR1545 AYY1637 BSJ1755
+135 BSJ710 AYY828 SRR918 KKJ930 PAC1056 NRS1224 BRR1422 SUR1510 SSK1703 UBR1800
+76 NKI745 UTN816 KHK932 PHI957 BYJ1045 CTR1138 KKJ1444 SRR1455 AYY1535 BSJ1635
+75 BSJ845 AYY942 SRR1018 KKJ1030 CTR1315 BYJ1414 PHI1502 KHK1532 UTN1658 NKI1730
+146 UBR930 SSK1038 SUR1217 BRR1308 NRS1523 PAC1656 KKJ1816 SRR1831 AYY1930 BSJ2045
+71 BSJ1035 AYY1131 SRR1206 KKJ1216 PAC1327 NRS1443 BRR1617 SUR1711 SSK1843 UBR1950
+233 BSJ1154 AYY1307 SRR1353 KKJ1406 PAC1524 NRS1700 BRR1916 SUR2000
+22 UBR1450 SSK1531 SUR1641 BRR1715 NRS1847 PAC1948 KKJ2053 SRR2105 AYY2142 BSJ2235
+145 BSJ1550 AYY1657 SRR1801 KKJ1815 PAC1949 NRS2125 BRR2341 SUR032 SSK221 UBR335
+142 UBR1735 SSK1841 SUR2022 BRR2117 NRS2325 PAC103 KKJ216 SRR229 AYY307 BSJ410
+78 NKI1830 UTN1905 KHK2026 PHI2055 BYJ2140 NRS2253 PAC031 KKJ157 SRR210 AYY250 BSJ350
+134 NKI1850 UTN1938 KHK2112 PHI2145 BYJ2246 CTR2343 KKJ300 SRR317 AYY414 BSJ530
+24 UBR1900 SSK1956 SUR2123 BRR2204 NRS2359 PAC131 SRR300 AYY342 BSJ450
+77 BSJ1905 AYY2004 SRR2043 KKJ2054 PAC2210 NRS2328 BYJ035 PHI120 KHK150 UTN313 NKI345
+139 BSJ1925 AYY2026 SRR2110 KKJ2124 PAC2249 NRS023 BRR226 SUR317 SSK509 UBR615
+68 UBR1930 SSK2028 SUR2201 BRR2245 NRS036 PAC217 KKJ350 SRR410 AYY513 BSJ630
+26 NKI1940 UTN2020 KHK2149 PHI2222 BYJ2317 KKJ322 SRR339 AYY433 BSJ550
+25 BSJ2025 AYY2139 SRR2223 KKJ2235 BYJ250 PHI340 KHK412 UTN544 NKI625
+140 UBR2030 SSK2124 SUR2256 BRR2344 NRS142 PAC303 KKJ432 SRR450 AYY550 BSJ710
+23 BSJ2105 AYY2202 SRR2236 PAC010 NRS146 BRR334 SUR414 SSK539 UBR635
+133 BSJ2125 AYY2230 SRR2311 KKJ2322 CTR243 BYJ357 PHI449 KHK522 UTN707 NKI755
+67 BSJ2205 AYY2304 SRR2339 KKJ2349 PAC105 NRS246 BRR429 SUR510 SSK644 UBR750
+141 BSJ2305 AYY017 SRR059 KKJ115 PAC259 NRS429 BRR634 SUR729 SSK908 UBR1020
+252 PKK450 HHI634 PBR747 RBR851 NPT1023 TBR1145
+445 CUP615 LSU739 SRN959 TSJ1246 PTL1458 HYJ1700
+254 LSU620 CUP755 BSY943 PKK1112 HHI1309 PBR1432 RBR1545 NPT1715 TBR1830
+447 SRN620 TSJ850 PTL1047 HYJ1246 YLA1527 SGK1740
+448 SGK630 YLA835 HYJ1115 PTL1316 TSJ1531 SRN1755
+446 HYJ635 PTL829 TSJ1045 SRN1331 LSU1537 CUP1705
+255 TBR730 NPT843 RBR955 PBR1122 HHI1249 PKK1501 BSY1646 CUP1901 LSU2020
+43 BSJ810 NPT911 RBR1013 PBR1101 HHI1209 PKK1340 BSY1504 CUP1636 LSU1728 SRN1850
+261 BSJ941 NPT1057 RBR1209 PBR1258 HHI1415
+40 SRN1025 LSU1144 CUP1236 BSY1352 PKK1500 HHI1623 PBR1719 RBR1813 NPT1922 BSJ2030
+172 SGK1200 YLA1353 HYJ1550 PTL1700 TSJ1853 SRN2116 LSU2255 CUP014 BSY203 PKK334 HHI529 PBR649 RBR758 NPT920 BSJ1030
+170 YLA1235 HYJ1431 PTL1551 TSJ1739 SRN1941 LSU2113 CUP2220 BSY022 PKK202 HHI343 PBR456 RBR558 NPT710 BSJ826
+174 NST1245 TSJ1404 SRN1623 LSU1804 CUP1910 BSY2047 PKK2236 HHI015 PBR132 RBR232 NPT349 BSJ510
+168 TRG1319 TSJ1447 SRN1708 LSU1847 CUP2003 BSY2158 PKK2343 HHI137 PBR305 RBR413 NPT538 BSJ700
+171 BSJ1310 NPT1411 RBR1512 PBR1624 HHI1739 PKK1853 BSY2000 CUP2210 LSU2332 SRN138 TSJ344 PTL520 HYJ705 YLA906 SGK1050
+251 TBR1310 NPT1419 RBR1527 PBR1650 HHI1816 PKK2000
+38 SGK1420 YLA1611 HYJ1815 PTL1934 TSJ2118 SRN2314 CUP142 BSY342 PKK519 HHI709 PBR833 RBR934 NPT1053 BSJ1205
+262 HHI1430 PBR1554 RBR1717 NPT1829 BSJ1957
+31 BSJ1450 NPT1553 RBR1649 PBR1754 HHI1907 CUP2319 SRN243 TSJ437 PTL607 HYJ725
+42 YLA1510 HYJ1638 PTL1745 TSJ1913 SRN2105 LSU2234 CUP2334 BSY131 PKK303 HHI430 PBR540 RBR632 NPT735 BSJ845
+86 NST1520 TSJ1635 SRN1852 LSU2021 CUP2125 BSY2308 PKK035 HHI240 PBR405 RBR512 NPT636 BSJ745
+37 BSJ1535 NPT1646 RBR1747 PBR1852 HHI1955 PKK2109 BSY2211 CUP021 SRN349 TSJ545 PTL723 HYJ906 YLA1055 SGK1230
+169 BSJ1610 NPT1712 RBR1814 PBR1915 HHI2038 PKK2202 BSY2342 CUP147 LSU247 SRN437 TSJ645 PTL828 HYJ1002 YLA1145
+84 TRG1700 TSJ1820 SRN2014 CUP2251 BSY046 HHI413 PBR529 RBR655 NPT816 BSJ925
+83 BSJ1730 NPT1834 RBR1934 PBR2038 HHI2152 BSY020 CUP240 SRN538 TSJ741 TRG850
+32 HYJ1745 PTL1859 TSJ2040 SRN2227 CUP105 HHI555 PBR710 RBR817 NPT939 BSJ1050
+173 BSJ1810 NPT1921 RBR2032 PBR2133 HHI2241 PKK001 BSY131 CUP420 LSU520 SRN710 TSJ931 NST1050
+167 BSJ1850 NPT2009 RBR2113 PBR2217 HHI2339 PKK119 BSY254 CUP500 LSU604 SRN757 TSJ1019 TRG1142
+85 BSJ2010 NPT2113 RBR2218 PBR2330 HHI049 PKK223 BSY404 CUP553 LSU700 SRN842 TSJ1058 NST1205
+41 BSJ2220 NPT2320 RBR004 PBR058 HHI218 PKK335 BSY517 CUP712 LSU804 SRN930 TSJ1115 PTL1228 HYJ1327 YLA1445
+275 BKK555 CHJ740 PCB846 KBB933 SKA1018 ARP1111
+279 BKK1305 CHJ1421 PCB1514 KBB1550 SKA1631 ARP1721
+281 BKK800 CHJ932 PCB1046 KBB1135
+277 BKK1525 CHJ1644 PCB1741 KBB1820
+371 BKK1740 CHJ1924 PCB2032
+283 BKK655 CHJ859 COB949 SRC1013 PTY1035
+284 PTY1421 SRC1452 COB1521 CHJ1620 BKK1815
+280 ARP705 SKA756 KBB839 PCB919 CHJ1022 BKK1205
+276 ARP1400 SKA1500 KBB1549 PCB1640 CHJ1800 BKK1940
+278 KBB630 PCB719 CHJ831 BKK1015
+282 KBB1325 PCB1416 CHJ1534 BKK1715
+372 PCB500 CHJ619 BKK815
+257 TBR745 NPT852 KCB1035 NAT1235
+259 TBR1355 NPT1503 KCB1626 NAT1830
+258 NAT1255 KCB1448 NPT1631 TBR1740
+260 NAT520 KCB721 NPT843 TBR945
+355 BKK1640 NPT1809 SPB2006
+356 SPB406 NPT625 BKK805`.split('\n')) { const [n, ...q] = l.split(' '); let p = 0, d = 0; TT0[n] = q.map(x => { const c = x.slice(0, 3), v = +x.slice(3); let t = Math.floor(v / 100) * 60 + v % 100 + d; if (t < p) { d += 1440; t += 1440; } p = t; return [c === 'TBR' ? 'TBR.' : c, t]; }); }
+async function trainPlan(a, b) {   // สถานีใกล้ต้นทางและปลายทาง แล้วหาขบวนที่จอดทั้งสองที่
   const cand = (p, o) => { const l = STN.map(s => ({ ...s, d: km(p, s.p) })).filter(s => s.d < km(o, s.p)).sort((x, y) => x.d - y.d); return l.length && l[0].d < 130 ? l.filter(s => s.d < Math.max(60, l[0].d + 50) || BKKS.test(s.c) && s.d < 110).slice(0, 9) : []; };
-  const A = cand(a, b), B = cand(b, a); if (!A.length || !B.length) return []; const T = {}, get = R0 => { for (const [n, c, ar, de, st] of R0) if (/^\d{1,3}$/.test(n) && +n < 500) (T[n] ||= {})[c] = { ar: tMin(ar), de: tMin(de), st }; }; get(await srt({ 'อักษรย่อ': [...A, ...B].map(s => s.c) }, SF));
-  const hits = []; for (const n in T) { let best = null; for (const q of A) for (const w of B) { const x = T[n][q.c], y = T[n][w.c]; if (!x || !y || x.de === null || y.ar === null || y.ar <= x.de) continue; const sure = /^Sch/.test(x.st) || BKKS.test(q.c), c = q.d + w.d; if (!best || c < best.c) best = { s: q, e: w, m0: x.de, m1: y.ar, c, sure }; } if (best) hits.push({ n, ...best }); }
-  const un = hits.filter(h => !h.sure).map(h => h.n); if (un.length) { const first = {}; try { for (const [n, c] of await srt({ 'หมายเลขขบวนรถ': un }, SF.slice(0, 2))) first[n] ||= c; } catch (e) { console.warn(e); } for (const h of hits) if (!h.sure) h.sure = first[h.n] === h.s.c; }   // ขบวนที่เริ่มต้นจากสถานีนี้
+  const A = cand(a, b), B = cand(b, a); if (!A.length || !B.length) return []; const hits = [];
+  for (const n in TT0) { const T = Object.fromEntries(TT0[n]); let best = null; for (const q of A) for (const w of B) { const x = T[q.c], y = T[w.c]; if (x === undefined || y === undefined || y <= x) continue; const c = q.d + w.d; if (!best || c < best.c) best = { s: q, e: w, m0: x, m1: y, c, sure: true }; } if (best) hits.push({ n, ...best }); }
   const min = Math.min(...hits.filter(h => h.sure).map(h => h.c)), day0 = Date.parse(new Date(Date.now() + 252e5).toISOString().slice(0, 10)) - 252e5, iso = t => new Date(t).toISOString(), leg0 = (f, t) => { const d = km(f, t) * 1.3; return { mode: 'GO', distance: d * 1000, duration: Math.max(120, d / (d > 25 ? 60 : 30) * 3600) }; }, out = [];
   for (const h of hits) { if (!h.sure || h.c > min + 45) continue; const g = leg0(a, h.s.p), w = leg0(h.e.p, b); let t = day0 + (h.m0 % 1440) * 6e4; while (t < Date.now() + g.duration * 1000) t += 864e5; const t2 = t + (h.m1 - h.m0) * 6e4, z = q => ({ name: 'สถานีรถไฟ' + q.n, lon: q.p[0], lat: q.p[1] }), S = z(h.s), E = z(h.e), n = +h.n;
     out.push({ train: h.n, next: [], transfers: 0, startTime: iso(t - g.duration * 1000), endTime: iso(t2 + w.duration * 1000), legs: [{ ...g, startTime: iso(t - g.duration * 1000), endTime: iso(t), from: { name: 'START', lon: a[0], lat: a[1] }, to: S }, { mode: 'TRAIN', train: h.n, c0: h.s.c, c1: h.e.c, routeId: 'srt' + n, displayName: h.n, routeLongName: `${trKind(n)} ${n}`, routeColor: n < 51 ? '7a1f2b' : n < 200 ? 'a34a18' : '3c6e47', routeTextColor: 'ffffff', headsign: h.e.n, startTime: iso(t), endTime: iso(t2), duration: (t2 - t) / 1000, from: S, to: E }, { ...w, startTime: iso(t2), endTime: iso(t2 + w.duration * 1000), from: E, to: { name: 'END', lon: b[0], lat: b[1] } }] }); }
   return out.sort((x, y) => Date.parse(x.endTime) - Date.parse(y.endTime)).slice(0, 9);
 }
 async function trainStops(it) {   // ลากเส้นผ่านสถานีหลักที่ขบวนนี้จอด
-  const l = it?.legs.find(l => l.mode === 'TRAIN'); if (!l || l.intermediateStops) return; l.intermediateStops = []; try { const q = await srt({ 'หมายเลขขบวนรถ': l.train }, SF.slice(1)), i = q.findIndex(r => r[0] === l.c0), n = q.slice(i + 1).findIndex(r => r[0] === l.c1), m = n < 0 ? q.slice(i + 1) : q.slice(i + 1, i + 1 + n);
-    l.halt = m.filter(r => /^Sch/.test(r[3])).length; l.intermediateStops = m.map(r => ({ r, s: STN.find(s => s.c === r[0]) })).filter(x => x.s).map(({ r, s }) => ({ name: s.n, pass: !/^Sch/.test(r[3]), lon: s.p[0], lat: s.p[1] })); } catch (e) { console.warn(e); }
+  const l = it?.legs.find(l => l.mode === 'TRAIN'); if (!l || l.intermediateStops) return; const q = TT0[l.train], i = q.findIndex(r => r[0] === l.c0), n = q.findIndex(r => r[0] === l.c1); l.intermediateStops = q.slice(i + 1, n).map(r => STN.find(s => s.c === r[0])).map(s => ({ name: s.n, lon: s.p[0], lat: s.p[1] })); l.halt = l.intermediateStops.length;
 }
 async function ptAny(a, b, pref = ptPref) {
   if (pref === 'train') return trainPlan(a, b); const far = km(a, b) > 90; if (pref !== 'all' || !far) return ptPlan(a, b, pref); if (km(a, b) > 250) { const l = await trainPlan(a, b).catch(() => []); if (l.length) return l; } const [x, y] = await Promise.allSettled([ptPlan(a, b, pref), trainPlan(a, b)]), l = [...(x.value || []), ...(y.value || []).slice(0, 6)]; if (!l.length && x.status === 'rejected') throw x.reason; return l.sort((p, q) => Date.parse(p.endTime) - Date.parse(q.endTime)).slice(0, 8);
@@ -1454,7 +1555,7 @@ async function trainTalk(k) {   // รถไฟระหว่างเมือ
   if (m) { A = cut(m[1]); B = cut(m[2]); } else if (m = w.match(/ไป(.+?)จาก(.+)$/)) { B = cut(m[1]); A = cut(m[2]); } else { const x = w.match(/(?:ไป|ถึง|กลับ)(?!ยัง)(.+)$/); B = x ? cut(x[1]) : ''; }
   let b = B && B.length > 1 ? await findPlace(B) : end; if (!b && B && B.length > 1) return b === null ? `หา${B}ไม่เจอครับ` : 'ได้ครับ'; if (!b) { const r = await askYou('นั่งรถไฟไปไหนดีครับ', ['เชียงใหม่', 'พิษณุโลก', 'หัวหิน', 'ยกเลิก'], 'opt'); if (!r || /ยกเลิก/.test(r)) return 'ได้ครับ'; b = await findPlace(destOf(r) || cleanT(r)); if (!b) return 'หาไม่เจอครับ'; }
   let a = A && !/^(ที่)?(นี่|ตรงนี้)$/.test(A) ? await findPlace(A) : null; if (A && !a && !/^(ที่)?(นี่|ตรงนี้)$/.test(A)) return `หา${A}ไม่เจอครับ`; if (!a) { if (start.wait && !await locate(true)) return 'บอกต้นทางด้วยครับ เช่น รถไฟจากกรุงเทพไป' + b.name; a = me ? mine() : start; }
-  $('talkS').textContent = 'กำลังดูตารางรถไฟ'; let l; try { l = await trainPlan(a.p, b.p); } catch (e) { console.warn(e); return 'ดึงตารางรถไฟไม่ได้ตอนนี้ครับ ลองใหม่อีกที หรือโทรถามการรถไฟที่ 1690'; } if (!l.length) return `ไม่เจอรถไฟที่วิ่งตรงจากแถวนั้นไป${b.name}ครับ อาจต้องต่อรถหรือใช้รถทัวร์`;
+  $('talkS').textContent = 'กำลังดูตารางรถไฟ'; let l; try { l = await trainPlan(a.p, b.p); } catch (e) { console.warn(e); return 'เปิดตารางรถไฟไม่ได้ครับ โทรถามการรถไฟที่ 1690 ได้'; } if (!l.length) return `ไม่เจอรถไฟที่วิ่งตรงจากแถวนั้นไป${b.name}ครับ อาจต้องต่อรถหรือใช้รถทัวร์`;
   const q = [...l].sort((x, y) => Date.parse(x.legs[1].startTime) - Date.parse(y.legs[1].startTime)), L = q[0].legs[1], r = await askYou(`รถไฟไป${b.name} มี ${q.length} ขบวนใน 24 ชั่วโมงนี้ ขึ้นที่สถานี${STN.find(s => s.c === L.c0).n} ${q.slice(0, 3).map(itSay).join(' ')} ให้เปิดดูทั้งหมดไหมครับ`, ['เปิดดู', 'ไว้ก่อน'], 'opt'); if (!r || !isYes(r) && !/เปิด|ดู/.test(r)) return 'ได้ครับ เช็กที่นั่งและตั๋วกับการรถไฟก่อนไปนะครับ';
   ptPref = 'train'; mem.set('ptPref', 'train'); setVeh('pt', true); start = a; end = null; vias = []; target = 'end'; leftSecs = 0; put({ name: b.name, p: b.p }); return routeLine();
 }
