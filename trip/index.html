@@ -1595,7 +1595,7 @@ let gateV = ''; function tollPlan(o = mainO) {
   return { l, lo: pay.reduce((n, x) => n + x.fare[0], 0), hi: pay.reduce((n, x) => n + x.fare[1], 0), pay: pay.length, free: l.filter(x => x.free).length, km: km0 };
 }
 const baht = (a, b = a) => a === b ? `${a} บาท` : `${a}–${b} บาท`, bahtS = (a, b = a) => a === b ? `${a} บาท` : `${a} ถึง ${b} บาท`;
-const tollLine = o => { const t = tollPlan(o); return !t || !t.l.length ? t && t.km > 1 ? `มีทางเก็บเงิน ${far(t.km)}` : '' : !t.pay ? 'ทางด่วนฟรีช่วงนี้' : `ค่าทางราว ${baht(t.lo, t.hi)}`; };
+const tollLine = o => { const t = tollPlan(o); return !t || !t.l.length ? t && t.km > 1 ? `มีทางเก็บเงิน ${far(t.km)}` : '' : !t.pay ? 'ทางด่วนฟรีช่วงนี้' : o && o !== mainO ? 'มีค่าทาง แตะเพื่อดูราคา' : `ค่าทางราว ${baht(t.lo, t.hi)}`; };
 let payBy = mem.get('payBy', 'cash'); const PAY = { cash: 'เงินสด', pass: 'Easy Pass / M-Pass', flow: 'M-Flow' };
 function laneFor(g) {   // ควรเข้าช่องไหน
   if (g.free) return 'ขับผ่านช้าๆ ดูไฟและป้ายที่ด่าน'; if (SHUT.includes(g.y) && !g.fare) return g.y === 'm81' ? 'ขาเข้าผ่านได้เลย จ่ายตอนออก' : payBy === 'pass' ? 'เข้าช่อง Easy Pass หรือ M-Pass จ่ายตอนออก' : 'รับบัตรที่ช่องเงินสด จ่ายตอนออก';
