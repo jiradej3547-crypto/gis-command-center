@@ -907,11 +907,14 @@ let vehH = ''; function drawVeh() { const h = Object.entries(VT).map(([k, o]) =>
 const sVeh = s => { const m = Math.max(1, Math.round(s / 60)), h = Math.floor(m / 60); return h > 23 ? Math.round(h / 24 * 10) / 10 + ' วัน' : h ? h + ':' + String(m % 60).padStart(2, '0') + ' ชม.' : m + ' นาที'; };
 function setVeh(v, quiet) { if (v === veh) return; if (total && leftSecs) vt[veh] = leftSecs; veh = v; document.body.classList.toggle('ptm', v === 'pt'); $('pt').hidden = $('ptS').hidden = true; mem.set('veh', v); pin = null; leftSecs = 0; drawVeh(); if (!quiet) { toast('เปลี่ยนเป็น' + VT[v].n); if (end) route(); } }
 const TTM = { KEEP_RIGHT:23, BEAR_RIGHT:9, TURN_RIGHT:10, SHARP_RIGHT:11, KEEP_LEFT:24, BEAR_LEFT:16, TURN_LEFT:15, SHARP_LEFT:14, MAKE_UTURN:12, TRY_MAKE_UTURN:12, ENTER_MOTORWAY:40, ENTER_FREEWAY:40, ENTER_HIGHWAY:40, ENTRANCE_RAMP:40, TAKE_EXIT:41, MOTORWAY_EXIT_LEFT:21, MOTORWAY_EXIT_RIGHT:20, SWITCH_PARALLEL_ROAD:42, SWITCH_MAIN_ROAD:43, ROUNDABOUT_CROSS:26, ROUNDABOUT_LEFT:26, ROUNDABOUT_RIGHT:26, ROUNDABOUT_BACK:26, ARRIVE:4, ARRIVE_RIGHT:5, ARRIVE_LEFT:6 };
-async function tomtom(avoid) {
+async function tomtom(avoid, more) {
   const m = pinOn() ? mids() : std() ? (preset === 'kp' ? mids().slice(-1) : []) : mids(), q = new URLSearchParams({ key: TT(), traffic: 'true', routeType: mode === 'Distance' ? 'short' : 'fastest', sectionType: 'traffic', instructionsType: 'coded' }); q.append('sectionType', 'tollRoad'); if (mode === 'Easy') q.append('avoid', 'unpavedRoads');
-  ttVeh(q); if (start.me && speedNow > 3) q.set('vehicleHeading', Math.round((head + 360) % 360));
+  ttVeh(q); if (start.me && speedNow > 3) q.set('vehicleHeading', Math.round((head + 360) % 360)); if (more) q.set('maxAlternatives', more);
   const r = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${[start.p, ...m.map(x => x[0]), end.p].map(p => p[1] + ',' + p[0]).join(':')}/json?${q}`, { signal: AbortSignal.timeout(20000), ...(avoid?.length ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ avoidAreas: { rectangles: avoid } }) } : {}) }); if (!r.ok) throw new Error('TomTom ' + r.status);
-  const o = (await r.json()).routes[0], line = o.legs.flatMap(l => l.points.map(p => [p.longitude, p.latitude])), k = o.summary.lengthInMeters / 1000, I = o.guidance?.instructions || [], idx = [0]; for (let i = 1; i < line.length; i++) idx.push(idx[i-1] + km(line[i-1], line[i]));
+  const J = (await r.json()).routes; return more ? J.map(ttTrip) : ttTrip(J[0]);
+}
+function ttTrip(o) {
+  const line = o.legs.flatMap(l => l.points.map(p => [p.longitude, p.latitude])), k = o.summary.lengthInMeters / 1000, I = o.guidance?.instructions || [], idx = [0]; for (let i = 1; i < line.length; i++) idx.push(idx[i-1] + km(line[i-1], line[i]));
   const st = I.map((g, i) => ({ from: g.routeOffsetInMeters / 1000, to: (I[i+1]?.routeOffsetInMeters ?? o.summary.lengthInMeters) / 1000, type: TTM[g.maneuver] || 0, name: thName(roadName([...(g.roadNumbers || []), g.street])) }));
   const jam = (o.sections || []).filter(x => x.sectionType === 'TRAFFIC').map(x => ({ a: idx[x.startPointIndex], b: idx[x.endPointIndex], v: x.effectiveSpeedInKmh, late: x.delayInSeconds || 0, m: x.magnitudeOfDelay, k: x.simpleCategory, p: line[x.startPointIndex] }));
   const tolls = (o.sections || []).filter(x => /^TOLL/.test(x.sectionType)).map(x => ({ a: idx[x.startPointIndex], b: idx[x.endPointIndex] }));
@@ -940,13 +943,13 @@ async function roadClass(l, c, a, b) {   // ชั้นถนนจริงจ
 async function rate(o) {   // ให้คะแนนเส้นทาง: ถนนเล็กกี่ กม. โค้งเยอะกี่ กม. และช่วงไหนควรเลี่ยง
   if (o.q) return o.q; const l = o.line, c = cumOf(l), L = c[c.length - 1], f = L / (o.steps.length ? o.steps[o.steps.length - 1].to || L : L), S = o.steps.map(q => ({ a: q.from * f, b: q.to * f, n: +(/^ทล\.(\d+)$/.exec(q.name || '') || [])[1] || 0, t: q.type }));
   const big = S.map(q => q.n > 0 && q.n < 1000 || (o.tolls || []).some(t => q.a >= t.a - .3 && q.b <= t.b + .3)), sus = []; S.forEach((q, i) => { if (big[i] || q.n || q.b - q.a < .01) return; const p = sus[sus.length - 1]; if (p && q.a - p.b < .6) p.b = q.b; else sus.push({ a: q.a, b: q.b }); });
-  const R = S.filter((q, i) => q.n && !big[i] && q.b > q.a).map(q => ({ a: q.a, b: q.b, r: 'secondary', u: false })), C = []; for (const u of sus.filter(u => u.b - u.a > 1.2)) for (let a = u.a; a < u.b - .05; a += 60) C.push([a, Math.min(u.b, a + 60)]);
-  C.sort((x, y) => y[1] - y[0] - x[1] + x[0]); const got = await Promise.all(C.map(([a, b], i) => i < 3 ? roadClass(l, c, a, b) : null)); for (const [i, [a, b]] of C.entries()) { const r = got[i]; if (r) R.push(...r); else for (const q of S) { const x = Math.max(a, q.a), y = Math.min(b, q.b); if (y > x && !big[S.indexOf(q)]) q.n || R.push({ a: x, b: y, r: 'primary', u: false }); } }
+  const R = S.filter((q, i) => q.n && !big[i] && q.b > q.a).map(q => ({ a: q.a, b: q.b, r: 'secondary', u: false })), C = []; let unk = 0; for (const u of sus.filter(u => u.b - u.a > 1.2)) for (let a = u.a; a < u.b - .05; a += 60) C.push([a, Math.min(u.b, a + 60)]);
+  C.sort((x, y) => y[1] - y[0] - x[1] + x[0]); const got = await Promise.all(C.map(([a, b], i) => i < 3 ? roadClass(l, c, a, b) : null)); for (const [i, [a, b]] of C.entries()) { const r = got[i]; if (r) R.push(...r); else { unk += b - a; for (const q of S) { const x = Math.max(a, q.a), y = Math.min(b, q.b); if (y > x && !big[S.indexOf(q)]) q.n || R.push({ a: x, b: y, r: 'primary', u: false }); } } }
   const E = Math.min(2, L * .15), Z = [], bad = [], put = (a, b, k, w) => { a = Math.max(a, E); b = Math.min(b, L - E); if (b <= a) return; Z.push({ a, b, k, w: w * (b - a) }); };
   for (const r of R) { const w = (SMALL[r.r] ?? 0) + (r.u ? 150 : 0); if (w >= 12) put(r.a, r.b, TINY.includes(r.r) || r.u ? 'n' : 's', w); }
   const B = bends(l, c, S.filter(q => TURN[q.t] && q.t > 6).map(q => q.a)); for (let i = 0; i < B.length; i++) if (B[i] > 110 && (B[i - 1] > 80 || B[i + 1] > 80)) put(i, i + 1, 'c', Math.min(90, (B[i] - 80) * .13));
   Z.sort((a, b) => a.a - b.a); for (const z of Z) { const p = bad[bad.length - 1]; if (p && z.a - p.b < 1.2) { p.b = Math.max(p.b, z.b); p.w += z.w; } else bad.push({ a: z.a, b: z.b, w: z.w }); }
-  const sum = k => Z.filter(z => z.k === k).reduce((s, z) => s + z.b - z.a, 0); return o.q = { pen: Z.reduce((s, z) => s + z.w, 0), small: sum('n') + sum('s'), curve: sum('c'), L, bad: bad.filter(b => b.w > 45).sort((a, b) => b.w - a.w), c };
+  const sum = k => Z.filter(z => z.k === k).reduce((s, z) => s + z.b - z.a, 0); return o.q = { pen: Z.reduce((s, z) => s + z.w, 0), small: sum('n') + sum('s'), curve: sum('c'), unk, L, bad: bad.filter(b => b.w > 45).sort((a, b) => b.w - a.w), c };
 }
 function boxes(o, bad) {   // กรอบเล็กๆ คร่อมช่วงที่ควรเลี่ยง ไม่ให้โดนถนนใหญ่ของเส้นเดียวกัน
   const l = o.line, c = o.q.c, out = []; for (const b of bad) { const n = b.b - b.a > 40 ? 3 : b.b - b.a > 12 ? 2 : 1; for (let i = 0; i < n; i++) { const s = b.a + (b.b - b.a) * (i + .5) / n, p = onLine(l, c, s); let r = Math.min(.25, (b.b - b.a) / 4); for (let k = 0; k < l.length; k += 2) if (c[k] < b.a || c[k] > b.b) r = Math.min(r, km(p, l[k]) * .6); if (r < .03) continue; const y = r / 111.2, x = y / Math.cos(p[1] * Math.PI / 180); out.push({ southWestCorner: { latitude: p[1] - y, longitude: p[0] - x }, northEastCorner: { latitude: p[1] + y, longitude: p[0] + x } }); } } return out;
@@ -963,9 +966,9 @@ async function easyRoute() {
     if (!ok) break; }
   if (best !== A) best.fast = A; else best.stuck = best.q.small + best.q.curve > 5; easyM = { k, S, t: Date.now(), q: best.q }; return best;
 }
-const qOf = o => o?.q || o?.q0, easyTxt = q => !q ? '' : q.small < 2 && q.curve < 2 ? 'ถนนใหญ่ ขับง่าย' : [q.small >= 2 ? `ถนนสายรอง ${far(q.small)}` : '', q.curve >= 2 ? `โค้งเยอะ ${far(q.curve)}` : ''].filter(Boolean).join(' · ');
+const qOf = o => o?.q || o?.q0, easyTxt = q => !q ? '' : q.small < 2 && q.curve < 2 ? (q.unk > 3 ? 'โค้งน้อย · เช็กขนาดถนนได้ไม่ครบ' : 'ถนนใหญ่ ขับง่าย') : [q.small >= 2 ? `ถนนสายรอง ${far(q.small)}` : '', q.curve >= 2 ? `โค้งเยอะ ${far(q.curve)}` : ''].filter(Boolean).join(' · ');
 async function rateAlts() { const id = altId; for (const o of alts) { if (qOf(o) || veh === 'pt') continue; try { await rate(o); } catch (e) { console.warn(e); } if (id !== altId) return; drawWays(); await sleep(400); }
-  const M = mainO, q = qOf(M); if (mode !== 'Easy' || !q || pin || follow || vias.length || veh === 'pt') return; const c = o => o.noTime || !o.q ? Infinity : o.secs + o.q.pen, b = alts.filter(o => o !== M.fast && !o.timed).sort((x, y) => c(x) - c(y))[0];
+  const M = mainO, q = qOf(M); if (mode !== 'Easy' || !q || pin || follow || vias.length || veh === 'pt') return; const c = o => o.noTime || !o.q ? Infinity : o.secs + o.q.pen, b = alts.filter(o => !o.isFast).sort((x, y) => c(x) - c(y))[0];
   if (b && c(b) < M.secs0 + q.pen - 180) { takeAlt(b); toast('เจอเส้นที่ขับง่ายกว่า เปลี่ยนให้แล้ว'); } }
 async function findRoute() {
   if (veh === 'pt') { source = ''; return ptRoute(); }
@@ -1138,10 +1141,10 @@ function apart(a, b) {
 async function loadAlts() {
   const id = ++altId, me0 = mainO; if (!ready || !me0) return; const now = std() ? preset : ''; const jobs = [];
   if (std()) for (const k in PRESET) if (k !== now || pin) jobs.push(() => askWay(PRESET[k][1].filter(([p]) => p[1] > start.p[1] + .1), !noToll).then(r => [{ ...tripOf(r.trip), set: () => { pin = null; preset = k; mem.set('way', k); }, tag: PRESET[k][0] }]));
-  if (me0.fast) jobs.push(async () => [{ ...me0.fast, timed: true }]); if (!vias.length) jobs.push(() => askWay([], !noToll, { alternates: 2 }).then(r => [r.trip, ...(r.alternates || []).map(a => a.trip)].filter(Boolean).map(t => ({ ...tripOf(t), free: true }))));
+  if (me0.fast) jobs.push(async () => [{ ...me0.fast, timed: true, isFast: true, tag: undefined }]); if (source === 'TomTom' && !vias.length && !pin) jobs.push(async () => (await tomtom(null, 2)).map(o => ({ ...o, timed: true, free: true }))); else if (!vias.length) jobs.push(() => askWay([], !noToll, { alternates: 2 }).then(r => [r.trip, ...(r.alternates || []).map(a => a.trip)].filter(Boolean).map(t => ({ ...tripOf(t), free: true }))));
   const got = []; for (const j of jobs) { try { got.push(...await j()); } catch (e) { console.warn(e); } if (id !== altId || mainO !== me0) return; }
   const keep = []; for (const o of got.sort((a, b) => (a.free ? 1 : 0) - (b.free ? 1 : 0) || a.secs - b.secs)) {
-    if (keep.length > 2 || o.free && o.secs > me0.secs0 * 1.3) continue; o.runs = apart(o.line, me0.line); const d = o.runs.reduce((s, r) => s + r.km, 0); if (d < (o.timed ? 1.5 : Math.max(4, o.km * .06))) continue; if (keep.some(q => apart(o.line, q.line).reduce((s, r) => s + r.km, 0) < Math.max(4, o.km * .06))) continue; keep.push(o); await sleep(0);
+    if (keep.length > 2 || o.free && o.secs > me0.secs0 * 1.3) continue; o.runs = apart(o.line, me0.line); const d = o.runs.reduce((s, r) => s + r.km, 0); if (d < (o.isFast ? 1.5 : Math.max(4, o.km * .06))) continue; if (keep.some(q => apart(o.line, q.line).reduce((s, r) => s + r.km, 0) < Math.max(4, o.km * .06))) continue; keep.push(o); await sleep(0);
   }
   // เวลาของทุกเส้นต้องมาจากแหล่งเดียวกัน ไม่งั้นเทียบกันไม่ได้
   if (source === 'TomTom') for (const o of keep) { if (o.timed) continue; const r = o.runs.reduce((a, b) => b.km > a.km ? b : a), v = r.l[Math.floor(r.l.length / 2)]; o.noTime = true;
